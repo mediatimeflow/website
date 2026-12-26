@@ -113,6 +113,7 @@
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
+      position: relative;
       height: 62px;
       display: flex;
       align-items: center;
@@ -127,6 +128,13 @@
       font-size: 14.5px;
       letter-spacing: 0.04em;
     }
+    .brand-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
     .brand-icon {
       width: 28px;
       height: 28px;
@@ -134,6 +142,134 @@
       border: 1px solid var(--line-strong);
       object-fit: cover;
       background: #18191e;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .brand-icon-wrap:hover .brand-icon,
+    .brand-icon-wrap.speaking .brand-icon {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .brand-icon-wrap.pop .brand-icon {
+      animation: sahiHop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-sahi-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--bg);
+      transition: transform 0.2s ease;
+    }
+    .brand-icon-wrap.speaking .brand-sahi-dot {
+      transform: scale(1.18);
+    }
+    @keyframes sahiHop {
+      0%   { transform: translateY(0) scale(1); }
+      35%  { transform: translateY(-3px) scale(1.08) rotate(-4deg); }
+      70%  { transform: translateY(1px) scale(0.98) rotate(2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0); }
+    }
+
+    /* ── 左上角 Sahi 招呼氣泡（比照軟體內 Sahi 相簿小管家） ── */
+    .sahi-bubble {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 28px;
+      max-width: min(430px, calc(100vw - 56px));
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.11);
+      font-size: 13px;
+      line-height: 1.6;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body[data-theme="dark"] .sahi-bubble {
+      background: #1b1b20;
+      border-color: rgba(224, 155, 72, 0.42);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+    }
+    .sahi-bubble::before,
+    .sahi-bubble::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+    .sahi-bubble::before {
+      top: -7px;
+      border-width: 0 6px 7px 6px;
+      border-color: transparent transparent color-mix(in srgb, var(--accent) 45%, var(--line-strong)) transparent;
+    }
+    body[data-theme="dark"] .sahi-bubble::before {
+      border-color: transparent transparent rgba(224, 155, 72, 0.42) transparent;
+    }
+    .sahi-bubble::after {
+      top: -5.5px;
+      left: 10px;
+      border-width: 0 5px 6px 5px;
+      border-color: transparent transparent var(--surface) transparent;
+    }
+    body[data-theme="dark"] .sahi-bubble::after {
+      border-color: transparent transparent #1b1b20 transparent;
+    }
+    .sahi-bubble.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .sahi-bubble-tag {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-radius: 5px;
+      padding: 1px 6px;
+      margin-top: 2px;
+    }
+    .sahi-bubble-text {
+      flex: 1;
+      min-width: 0;
+      color: var(--ink);
+    }
+    .sahi-bubble-close {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--ink-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sahi-bubble-close:hover {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-icon-wrap.pop .brand-icon { animation: none; }
+      .sahi-bubble { transition: opacity 0.15s ease; }
     }
     .brand-ver {
       font-family: var(--font-mono);
@@ -832,26 +968,6 @@
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
     }
 
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 26px;
-      transform: translateX(-50%) translateY(14px);
-      opacity: 0;
-      pointer-events: none;
-      background: var(--ink);
-      color: var(--bg);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      z-index: 120;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     /* ── 4.5 支援列表（極簡規格表：作業系統與媒體格式） ── */
     .support-list {
       display: flex;
@@ -933,10 +1049,18 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="#top">
-        <img class="brand-icon" src="data:image/png;base64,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" alt="Media Timeflow" />
+        <span class="brand-icon-wrap" id="navSahiTrigger" title="點一下和 Sahi 打招呼">
+          <img class="brand-icon" id="navSahiIcon" src="data:image/png;base64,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" alt="Media Timeflow" />
+          <span class="brand-sahi-dot" aria-hidden="true"></span>
+        </span>
         <span><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></span>
         <span class="brand-ver">v2.12.7</span>
       </a>
+      <div class="sahi-bubble" id="sahiBubble" role="status" aria-live="polite" aria-hidden="true">
+        <span class="sahi-bubble-tag">Sahi</span>
+        <span class="sahi-bubble-text" id="sahiBubbleText"></span>
+        <button type="button" class="sahi-bubble-close" id="sahiBubbleClose" aria-label="關閉">&times;</button>
+      </div>
       <nav class="nav-links" aria-label="主導覽">
         <a href="#origin" data-i18n="nav_origin">緣起</a>
         <a href="#features" data-i18n="nav_feat">功能</a>
@@ -974,7 +1098,7 @@
           </blockquote>
 
           <p class="hero-desc" data-i18n="hero_desc">
-            一款為本機相片及影片而寫的瀏覽及資料整理工具。以 SHA-512 特徵碼比對驗證檔案完整、省去重複備份、原地無損校正照片與影片方向，並用時間軸與離線 GPS 地圖，把不同相機拍下的日常收攏成一條清晰的時間流。
+            專為本機相片與影片打造的瀏覽與資料整理工具。以 SHA-512 特徵碼驗證檔案完整、省去重複備份、原地無損校正相片與影片方向，並透過時間軸與離線 GPS 地圖，將不同相機拍下的日常收攏成一條清晰的時間流。
           </p>
 
           <div class="hero-actions">
@@ -1016,8 +1140,8 @@
         <div class="origin-grid">
           <div class="origin-item">
             <span class="origin-idx">01</span>
-            <h3 data-i18n="o1_t">傳檔到一半中斷，始終不確定有沒有漏</h3>
-            <p data-i18n="o1_d">手機接上 Windows 匯入常讀到一半失敗，重傳怕重複、停下又怕漏掉珍貴畫面，只好一張張核對。</p>
+            <h3 data-i18n="o1_t">匯入回報成功，卻仍無法確定檔案是否完整</h3>
+            <p data-i18n="o1_d">手機接上 Windows 匯入時常遇讀取錯誤，重試多次後即便系統顯示成功，存下來的檔案卻未必可靠——有的完好無缺，有的卻內容缺損、根本打不開。正因結果難以預期，往往只能一再重複匯出，直到確認所有相片與影片都完整無誤。</p>
           </div>
           <div class="origin-item">
             <span class="origin-idx">02</span>
@@ -1026,8 +1150,8 @@
           </div>
           <div class="origin-item">
             <span class="origin-idx">03</span>
-            <h3 data-i18n="o3_t">自動翻轉常常失靈，手動存檔又怕傷畫質</h3>
-            <p data-i18n="o3_d">橫躺的照片與影片總得事後慢慢轉正，卻又擔心一般修圖軟體重新壓縮，毀掉原本的細節與拍攝時間。</p>
+            <h3 data-i18n="o3_t">自動翻轉常常失靈，相片與影片都該能無損轉正</h3>
+            <p data-i18n="o3_d">匯入時明明勾選了自動翻轉，畫面卻依舊歪斜。在大量相片與影片中逐一挑出並手動調正，既費時又磨人；藉助現代離線 AI 訓練模型的協助，這件繁瑣的小事得以瞬間完成，同時全程保留原始畫質無損。</p>
           </div>
           <div class="origin-item">
             <span class="origin-idx">04</span>
@@ -1037,7 +1161,7 @@
         </div>
 
         <p class="origin-bridge" data-i18n="ori_bridge">
-          於是有了 Media Timeflow：不幫你接管檔案、不要求註冊帳號，只在你需要時安靜驗證、歸整、守護原檔。
+          於是我們親手打造了 Media Timeflow：不幫你接管檔案、不要求註冊會員帳號，只在你需要時安靜驗證、歸納整理、守護原始相片和影片檔案。
         </p>
 
         <figure class="editorial-interlude">
@@ -1323,8 +1447,8 @@
               <p data-i18n="q3_d">不會。外接硬碟離線時相簿僅灰顯標示未連接，下次插回硬碟即刻恢復瀏覽，所有標籤與喜愛紀錄都會完整保留。</p>
             </details>
             <details class="faq-item">
-              <summary data-i18n="q4_t">離線 AI 模組如何取得？會自動下載嗎？</summary>
-              <p data-i18n="q4_d">所有 AI 模組（方向偵測與 RapidOCR）均採自主選裝，不會私自下載。主程式與壓縮包未重打包第三方模型權重，各開源模型之 MIT／Apache-2.0 授權與出處皆清楚列於軟體「關於本程式」中。</p>
+              <summary data-i18n="q4_t">離線 AI 模組如何取得？個人資料、相片及影片會被上傳嗎？</summary>
+              <p data-i18n="q4_d">所有 AI 模組（方向偵測與 RapidOCR）均由您在軟體「擴充模組管理」中自主選裝，絕不會私自背景下載，主程式亦未重打包第三方模型權重。模組安裝後即 100% 於您的電腦本機離線運算，全程不會上傳任何個人資料、相片或影片至雲端或外部伺服器；各開源模型之 MIT／Apache-2.0 授權與出處皆清楚列於「關於本程式」中。</p>
             </details>
           </div>
         </div>
@@ -1350,8 +1474,6 @@
   <div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="實機畫面放大預覽">
     <img id="imgModalPic" src="" alt="Media Timeflow 實機放大預覽" />
   </div>
-
-  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
     const SAHI_IMGS = {
@@ -1401,7 +1523,7 @@
         nav_origin: "Origin", nav_feat: "Craft", nav_support: "Support", nav_dl: "Download", nav_notes: "Colophon",
         hero_note: "Free for personal use on Windows · 100% Local · Zero monthly rent for originals",
         hero_quote: "“Cloud backups are still worth having, yet original quality leaves no room for compromise—keep your fullest photos and videos safely on your own drive.”",
-        hero_desc: "A local browsing and organization tool built for your photos and videos. Verify file integrity with SHA-512 content hashes, eliminate duplicate backups, losslessly fix tilted photos and videos in place, and revisit trips through a local timeline and GPS map.",
+        hero_desc: "A local browsing and organization tool crafted for your photos and videos. Verify file integrity with SHA-512 hashes, eliminate duplicate backups, losslessly correct tilted photos and videos in place, and gather everyday shots from different cameras into one clear timeline and offline GPS map.",
         hero_cta_dl: "Download v2.12.7", hero_cta_view: "View screenshots",
         rel_summary: "v2.12.7 Release Notes (2026-12-26)",
         rel_1: "My Albums & Primary Album: focus straight on your main library, safely keeping records even when external drives are unplugged.",
@@ -1411,15 +1533,15 @@
         rel_5: "Persistent cache & lazy AI loading for noticeably faster startups.",
         ori_title: "Why we built a quieter photo tool",
         ori_sub: "Years of organizing local photo drives kept bringing up the same small, exhausting frustrations.",
-        o1_t: "Transfers drop midway, leaving quiet uncertainty",
-        o1_d: "Copying photos from phones to Windows often stalls halfway—re-importing risks duplicates, while stopping leaves you wondering what was missed.",
+        o1_t: "Even when import reports success, file integrity stays uncertain",
+        o1_d: "Importing from phones on Windows often runs into read errors. Even after several retries when the system reports success, the saved files remain unreliable—some arrive intact, while others are silently corrupted and unopenable. Because the outcome is unpredictable, you end up repeating the export until you are sure every photo and video came through cleanly.",
         o2_t: "Saving whole copies 'just in case' eats expensive storage",
         o2_d: "Over the years it gets hard to tell what was already backed up, and identically named files with different images feel too risky to overwrite.",
-        o3_t: "Auto-rotate fails, yet re-saving risks losing quality",
-        o3_d: "Sideways photos and clips end up needing manual fixes, but standard editors often re-compress originals or strip timestamps.",
+        o3_t: "Auto-rotate often fails, yet photos and videos deserve lossless fixing",
+        o3_d: "Even with auto-rotate checked during import, shots still end up sideways. Hunting them down one by one across a large library of photos and videos is slow and tiring—with the help of modern local AI models, that tedious chore finishes in moments while preserving full original quality.",
         o4_t: "Cloud backups are reassuring, yet full-quality plans grow costly",
         o4_d: "Keeping compressed copies in the cloud makes a great safety net, but storing years of full-resolution photos and 4K videos online carries steep monthly fees—while local drives still lack a calm timeline and map viewer.",
-        ori_bridge: "So we created Media Timeflow: no accounts, no cloud lock-in—just calm verification, organization, and care for your originals.",
+        ori_bridge: "So we built Media Timeflow by hand: no taking over your files, no membership accounts required—just quiet verification, tidy organization, and steady protection for your original photo and video files whenever you need it.",
         feat_title: "Six things done quietly well",
         feat_sub: "Select any item on the left to inspect the actual application screen. Click the image to enlarge.",
         f1_t: "Offline Timeline & Interactive GPS Map",
@@ -1474,15 +1596,15 @@
         q2_d: "No. Orientation updates modify metadata/display matrices in place without re-encoding, and cleanup only sends redundant files to the system Recycle Bin while protecting favorites.",
         q3_t: "What happens if I unplug an external drive?",
         q3_d: "Offline albums stay safely recorded in a dimmed state and resume automatically the next time the drive is connected.",
-        q4_t: "Are AI modules downloaded automatically?",
-        q4_d: "Never. Both optional local ONNX modules (orientation detection and RapidOCR) are strictly opt-in, with full MIT / Apache-2.0 attributions listed inside the app.",
+        q4_t: "How do I get the offline AI modules? Will my personal data, photos, or videos be uploaded?",
+        q4_d: "Never uploaded. Both optional AI modules (orientation detection and RapidOCR) are strictly opt-in from the in-app Extension Manager—never silently downloaded, and never bundled inside the release package. Once installed, all AI inference runs 100% locally on your PC, so no personal data, photos, or videos ever leave your device. Full MIT / Apache-2.0 licenses and attributions are listed inside About.",
         footer_legal: "Disclaimer: Independent freeware for personal use. All third-party OS, open-source project, and media format names belong to their respective owners."
       },
       ja: {
         nav_origin: "きっかけ", nav_feat: "機能", nav_support: "対応形式", nav_dl: "ダウンロード", nav_notes: "あとがき",
         hero_note: "Windows 個人向けフリーウェア · 100% ローカル動作 · オリジナル画質に月額不要",
         hero_quote: "「クラウドバックアップは今も大切です。ただ、最高の画質を残したい気持ちだけは妥協できない——いちばん完全な写真と動画を、自分のハードディスクにきちんと残そう。」",
-        hero_desc: "ローカルの写真・動画のために作られた閲覧＆データ整理ツールです。SHA-512 ハッシュ値でファイルの完全性を検証し、重複バックアップを防ぎ、写真と動画の向きを無劣化で補正。年表とオフライン GPS マップで、さまざまなカメラの記録を一本の時間軸に束ねます。",
+        hero_desc: "ローカルの写真と動画のために仕上げた閲覧・データ整理ツールです。SHA-512 ハッシュ値でファイルの完全性を検証し、重複バックアップを防ぎ、写真と動画の向きを無劣化で補正。時間軸とオフライン GPS マップで、さまざまなカメラの日常を一本の流れに束ねます。",
         hero_cta_dl: "v2.12.7 を無料ダウンロード", hero_cta_view: "実機画面を見る",
         rel_summary: "v2.12.7 更新ノート（2026-12-26）",
         rel_1: "マイアルバムとメインアルバム：起動時にメインアルバムへ直結し、外付け HDD を外しても記録を安全に保持。",
@@ -1492,15 +1614,15 @@
         rel_5: "単一ファイル永続キャッシュ：Sahi 起動画面と AI 遅延読み込みにより、2 回目以降の起動を大幅に高速化。",
         ori_title: "なぜ自分で整理ツールを作ろうと思ったのか",
         ori_sub: "長年ハードディスクの写真を整理するなかで、小さくも積み重なる困りごとに何度も出会いました。",
-        o1_t: "転送が途中で止まり、抜けがないか確信できない",
-        o1_d: "スマートフォンから Windows へ取り込む途中で読み込みが止まると、やり直せば重複し、止めれば大切な思い出を逃した気がして、結局一枚ずつ確認することになります。",
+        o1_t: "取り込みが成功と表示されても、ファイルが無事とは限らない",
+        o1_d: "スマートフォンから Windows へ取り込む際に読み込みエラーが起きると、何度もやり直して成功と表示されても安心できません。無事なファイルもあれば、中身が破損して開けないものも混ざります。結果が予測できないため、すべての写真と動画が確実に書き出せるまで何度も繰り返すことになります。",
         o2_t: "失くすのが怖くて丸ごと再保存し、容量が圧迫される",
         o2_d: "年月が経つとどれを保存済みか分からなくなり、同じファイル名で中身が違う写真の上書きも怖くて、重複ファイルが静かにディスク容量を食い潰していきます。",
-        o3_t: "自動回転が効かず、保存し直すと画質劣化が心配",
-        o3_d: "横向きや逆さまの写真・動画は後から直すしかありませんが、一般的な編集ソフトで再保存すると画質が落ちたり撮影日時が消えたりする不安が残ります。",
+        o3_t: "自動回転はよく外れる——写真も動画も無劣化でまっすぐに",
+        o3_d: "取り込み時に自動回転を選んでも、向きが傾いたまま残ることがよくあります。大量の写真と動画から一枚ずつ見つけ出して直すのは手間も気力も奪われますが、現代のローカル AI モデルの力を借りれば、その煩わしい作業も無劣化のまま一瞬で片付きます。",
         o4_t: "クラウドは心強いけれど、原画質プランの負担は重い",
         o4_d: "圧縮コピーをクラウドに預ける保険はとても便利です。ただ、何年分ものオリジナル写真と 4K 動画をそのままクラウドに置くと月額コストが膨らみます。自分の HDD に原画質を残しつつ、年表と地図で穏やかに振り返れる道具が欲しかったのです。",
-        ori_bridge: "そうして生まれたのが Media Timeflow です。アカウント登録もクラウドへの囲い込みもなしに、必要なときだけ静かに検証し、整え、オリジナルを守ります。",
+        ori_bridge: "そこで私たちは Media Timeflow を自らの手で作りました。ファイルの管理権を奪うことも、会員登録を求めることもなく、必要なときだけ静かに検証し、整理整頓し、大切なオリジナル写真と動画ファイルを守ります。",
         feat_title: "静かに丁寧に仕上げた 6 つのこと",
         feat_sub: "左の項目をクリックすると右側に実機画面が表示されます。画像クリックで拡大表示できます。",
         f1_t: "オフライン年表 × インタラクティブ GPS マップ",
@@ -1555,15 +1677,15 @@
         q2_d: "ありません。回転は画質を再圧縮せずヘッダや表示行列のみを書き換え、整理時の削除は必ずシステムのごみ箱へ移動し、お気に入り項目を優先保護します。",
         q3_t: "外付けハードディスクを抜くと「マイアルバム」の設定は消えますか？",
         q3_d: "消えません。未接続のアルバムはグレー表示で安全に保持され、次回ハードディスクを繋ぐとタグもお気に入りもそのまま復帰します。",
-        q4_t: "オフライン AI モジュールは勝手にダウンロードされますか？",
-        q4_d: "いいえ。向き判定や RapidOCR モジュールは完全にユーザーの任意導入です。本体や ZIP に第三者モデルを勝手に同梱しておらず、各オープンソースモデルの MIT／Apache-2.0 ライセンスと出典はアプリ内「このアプリについて」に明記しています。",
+        q4_t: "オフライン AI モジュールはどう取得しますか？個人情報や写真・動画はアップロードされますか？",
+        q4_d: "一切アップロードされません。方向判定や RapidOCR の各 AI モジュールは、アプリ内の「拡張モジュール管理」からユーザーの任意で選択導入する方式です（無断での自動ダウンロードや本体への同梱は行いません）。導入後の AI 推論はすべてお使いの PC 内で 100% オフライン実行されるため、個人情報・写真・動画が外部へ送信されることはありません。各オープンソースモデルの MIT／Apache-2.0 ライセンスと出典は「このアプリについて」に明記しています。",
         footer_legal: "免責事項：本ソフトは個人利用向けの独立フリーウェアです。ページ内に記載された OS・オープンソースプロジェクト・メディア形式の名称は各権利者に帰属します。"
       },
       ko: {
         nav_origin: "시작", nav_feat: "기능", nav_support: "지원 목록", nav_dl: "다운로드", nav_notes: "제작 노트",
         hero_note: "Windows 개인 무료 프리웨어 · 100% 로컬 오프라인 · 원본 화질 구독료 없음",
         hero_quote: "“클라우드 백업은 여전히 가치 있지만, 최상의 원본 화질을 지키고 싶은 마음만은 타협할 수 없습니다—가장 온전한 사진과 영상을 내 하드디스크에 차분히 보관하세요.”",
-        hero_desc: "로컬 사진과 영상을 위해 만든 탐색 및 데이터 정리 도구입니다. SHA-512 해시값으로 파일 무결성을 검증해 중복 백업을 줄이고, 사진과 영상의 방향을 무손실로 바로잡으며, 타임라인과 오프라인 GPS 지도로 여러 카메라의 기록을 하나의 시간 흐름으로 모아줍니다.",
+        hero_desc: "로컬 사진과 영상을 위해 다듬은 탐색 및 데이터 정리 도구입니다. SHA-512 해시값으로 파일 무결성을 검증하고 중복 백업을 줄이며, 사진과 영상의 방향을 무손실로 바로잡고, 타임라인과 오프라인 GPS 지도로 여러 카메라의 일상을 하나의 시간 흐름으로 모아줍니다.",
         hero_cta_dl: "v2.12.7 무료 다운로드", hero_cta_view: "실제 화면 보기",
         rel_summary: "v2.12.7 업데이트 노트 (2026-12-26)",
         rel_1: "내 앨범 & 기본 앨범: 실행 시 기본 앨범에 바로 집중하며, 외장 하드를 분리해도 기록을 안전하게 유지합니다.",
@@ -1573,15 +1695,15 @@
         rel_5: "단일 파일 영구 캐시: Sahi 시작 화면과 AI 지연 로딩으로 두 번째 실행부터 빠르게 열립니다.",
         ori_title: "왜 직접 정리 도구를 만들게 되었을까",
         ori_sub: "오랜 세월 하드디스크 속 사진을 정리하면서, 작지만 반복되는 피로감을 자주 마주했습니다.",
-        o1_t: "전송이 중간에 끊겨 빠진 파일이 없는지 늘 불안함",
-        o1_d: "스마트폰에서 Windows로 사진을 옮길 때 중간에 멈추는 일이 잦습니다. 다시 옮기자니 중복이 걱정되고, 멈추자니 소중한 순간을 놓쳤을까 봐 결국 한 장씩 확인하게 됩니다.",
+        o1_t: "가져오기가 성공해도 파일이 온전하다고 장담할 수 없음",
+        o1_d: "스마트폰에서 Windows로 가져올 때 읽기 오류가 자주 발생하며, 여러 번 다시 시도해 성공으로 표시되어도 안심할 수 없습니다. 온전한 파일도 있지만 내용이 손상되어 열리지 않는 파일이 섞이기 때문입니다. 결과를 예측하기 어려워 모든 사진과 영상이 완전히 내보내질 때까지 몇 번이나 되풀이하게 됩니다.",
         o2_t: "혹시 몰라 통째로 다시 백업하다 보니 커지는 용량 부담",
         o2_d: "시간이 흐르면 어떤 폴더를 이미 백업했는지 헷갈리고, 같은 이름에 다른 사진일지 몰라 덮어쓰기도 망설여져 중복 파일이 디스크 공간을 조용히 차지합니다.",
-        o3_t: "자동 회전은 자주 빗나가고, 다시 저장하면 화질 저하가 걱정됨",
-        o3_d: "옆으로 눕거나 거꾸로 찍힌 사진과 영상을 직접 돌려야 하는데, 일반 편집 프로그램으로 재저장하면 압축 손실이나 촬영 시각 유실이 생길까 봐 선뜻 손대기 어렵습니다.",
+        o3_t: "자동 회전은 자주 실패하고, 사진과 영상 모두 무손실로 바로잡고 싶음",
+        o3_d: "가져올 때 자동 회전을 켜 두어도 여전히 기울어진 채 남는 경우가 잦습니다. 수많은 사진과 영상에서 하나씩 골라내어 방향을 맞추는 일은 번거롭고 지치지만, 최신 로컬 AI 모델의 도움을 받으면 이 성가신 작업을 원본 화질 손실 없이 순식간에 끝낼 수 있습니다.",
         o4_t: "클라우드 백업은 든든하지만 원본 화질 요금제는 부담이 큼",
         o4_d: "압축 사본을 클라우드에 두는 안전망은 훌륭하지만, 수년 치 원본 사진과 4K 영상을 모두 올리려면 월 비용이 만만치 않습니다. 내 하드디스크에 원본을 온전히 간직하면서도 타임라인과 지도로 여유롭게 되돌아볼 도구가 필요했습니다.",
-        ori_bridge: "그래서 Media Timeflow를 만들었습니다. 회원가입도, 클라우드 종속도 없이 필요할 때만 조용히 검증하고 정리하며 원본을 지켜줍니다.",
+        ori_bridge: "그래서 우리는 직접 Media Timeflow를 만들었습니다. 파일의 주도권을 빼앗지도, 회원가입을 요구하지도 않으며, 필요할 때만 조용히 검증하고 체계적으로 정리하며 원본 사진과 영상 파일을 지켜줍니다.",
         feat_title: "조용하지만 단단하게 완성한 6가지",
         feat_sub: "왼쪽 항목을 누르면 오른쪽에 실제 프로그램 화면이 표시됩니다. 이미지를 클릭하면 크게 볼 수 있습니다.",
         f1_t: "오프라인 타임라인 × 인터랙티브 GPS 지도",
@@ -1636,8 +1758,8 @@
         q2_d: "손상시키지 않습니다. 회전은 화질을 재압축하지 않고 메타데이터나 표시 행렬만 제자리에서 수정하며, 중복 정리 시 삭제되는 파일은 반드시 휴지통으로 이동하고 즐겨찾기는 우선 보호합니다.",
         q3_t: "외장 하드를 분리하면 ‘내 앨범’ 설정이 사라지나요?",
         q3_d: "사라지지 않습니다. 연결이 해제된 앨범은 흐리게 표시된 채 안전하게 보관되며, 다음에 드라이브를 다시 연결하면 모든 태그와 즐겨찾기 기록이 그대로 복구됩니다.",
-        q4_t: "오프라인 AI 모듈은 자동으로 다운로드되나요?",
-        q4_d: "절대 자동으로 받지 않습니다. 방향 감지 및 RapidOCR 모듈은 모두 사용자가 직접 선택해 설치하며, 제3자 모델 가중치를 임의로 재포장하지 않습니다. 각 오픈소스 모델의 MIT/Apache-2.0 라이선스와 출처는 앱 내 ‘정보’ 화면에 투명하게 공개되어 있습니다.",
+        q4_t: "오프라인 AI 모듈은 어떻게 설치하나요? 개인 정보와 사진·영상이 업로드되나요?",
+        q4_d: "절대 업로드되지 않습니다. 방향 감지 및 RapidOCR AI 모듈은 모두 앱 내 ‘확장 모듈 관리’에서 사용자가 직접 선택해 설치하며, 무단 자동 다운로드나 배포 파일 내 임의 동봉을 하지 않습니다. 설치 후 모든 AI 연산은 사용자 PC 내부에서 100% 오프라인으로 실행되므로 개인 정보나 사진·영상이 외부 서버로 전송될 일이 없습니다. 각 오픈소스 모델의 MIT/Apache-2.0 라이선스와 출처는 ‘정보’ 화면에 투명하게 공개되어 있습니다.",
         footer_legal: "면책 고지: 본 소프트웨어는 개인용 무료 독립 프로젝트입니다. 페이지에 언급된 운영체제, 오픈소스 프로젝트 및 미디어 형식 명칭의 권리는 각 소유자에게 있습니다."
       }
     };
@@ -1654,7 +1776,10 @@
     const shotStrip = document.getElementById("shotStrip");
     const imgModal = document.getElementById("imgModal");
     const imgModalPic = document.getElementById("imgModalPic");
-    const toastBox = document.getElementById("toastBox");
+    const sahiBubble = document.getElementById("sahiBubble");
+    const sahiBubbleText = document.getElementById("sahiBubbleText");
+    const sahiBubbleClose = document.getElementById("sahiBubbleClose");
+    const navSahiTrigger = document.getElementById("navSahiTrigger");
     const btnTheme = document.getElementById("btnThemeToggle");
     const selLang = document.getElementById("selLang");
 
@@ -1664,49 +1789,127 @@
         pageTitle: "Media Timeflow (MEOW) — 留在本機硬碟的離線相簿與時間流",
         darkBtn: "暗房模式",
         lightBtn: "象牙紙模式",
-        switched: "已切換為繁體中文",
-        sahiWink: "Sahi 向你眨了眨眼。",
-        copiedEmail: "已複製：support@mediatimeflow.com",
-        zoomAlt: "Media Timeflow 實機放大預覽"
+        switched: "已切換為繁體中文。你好，我是 Sahi。",
+        copiedEmail: "已複製信箱：support@mediatimeflow.com，歡迎隨時寫信聊聊。",
+        zoomAlt: "Media Timeflow 實機放大預覽",
+        greetMorning: "早安，我是 Sahi。歡迎來到 Media Timeflow，一起把硬碟裡的相片整理得清清爽爽吧。",
+        greetAfternoon: "午安，我是 Sahi。慢慢翻看沒關係，點我隨時可以打招呼喔。",
+        greetEvening: "晚安，我是 Sahi。歡迎來到 Media Timeflow，讓我陪你安靜守護原畫質相簿。",
+        sahiLines: [
+          "喵——把最完整的原畫質留在自己硬碟裡，隨時都能安心離線回味。",
+          "怕重複備份或誤覆蓋？SHA-512 特徵碼會默默幫你把關每一份相片與影片。",
+          "在軟體裡按 Ctrl+K 就能叫出我，幫你找大影片、看空間統計或播喜愛輪播喔。",
+          "往下滑可以看看我在軟體裡工作的真實畫面，點擊圖片就能放大細看。"
+        ]
       },
       ja: {
         htmlLang: "ja",
         pageTitle: "Media Timeflow (MEOW) — ローカル HDD に残すオフライン写真アルバム＆年表",
         darkBtn: "暗室モード",
         lightBtn: "生成り紙モード",
-        switched: "日本語に切り替えました",
-        sahiWink: "Sahi がそっとウィンクしました。",
-        copiedEmail: "コピーしました：support@mediatimeflow.com",
-        zoomAlt: "Media Timeflow 実機画面の拡大プレビュー"
+        switched: "日本語に切り替えました。こんにちは、Sahi です。",
+        copiedEmail: "メールアドレスをコピーしました：support@mediatimeflow.com",
+        zoomAlt: "Media Timeflow 実機画面の拡大プレビュー",
+        greetMorning: "おはようございます、Sahi です。Media Timeflow へようこそ。大切な写真をすっきり整えましょう。",
+        greetAfternoon: "こんにちは、Sahi です。ゆっくり見ていってくださいね。私をクリックすると挨拶しますよ。",
+        greetEvening: "こんばんは、Sahi です。Media Timeflow へようこそ。オリジナル画質のアルバムを静かに見守ります。",
+        sahiLines: [
+          "にゃあ——最高のオリジナル画質を自分の HDD に残せば、いつでもオフラインで振り返れます。",
+          "重複や上書きが心配ですか？SHA-512 ハッシュ値がすべてのファイルを静かに確認します。",
+          "アプリ内で Ctrl+K を押すと私が出てきます。大容量動画や容量統計もお任せください。",
+          "下にスクロールすると実際のアプリ画面が見られます。画像クリックで拡大できますよ。"
+        ]
       },
       ko: {
         htmlLang: "ko",
         pageTitle: "Media Timeflow (MEOW) — 내 하드디스크에 간직하는 오프라인 앨범 & 타임라인",
         darkBtn: "암실 모드",
         lightBtn: "아이보리 종이 모드",
-        switched: "한국어로 전환되었습니다",
-        sahiWink: "Sahi가 살며시 윙크했어요.",
-        copiedEmail: "복사됨: support@mediatimeflow.com",
-        zoomAlt: "Media Timeflow 실제 화면 확대 미리보기"
+        switched: "한국어로 전환되었어요. 안녕하세요, Sahi예요.",
+        copiedEmail: "이메일 주소를 복사했어요: support@mediatimeflow.com",
+        zoomAlt: "Media Timeflow 실제 화면 확대 미리보기",
+        greetMorning: "좋은 아침이에요, Sahi예요. Media Timeflow에 오신 걸 환영합니다.",
+        greetAfternoon: "안녕하세요, Sahi예요. 천천히 둘러보세요. 저를 누르면 언제든 인사할게요.",
+        greetEvening: "편안한 저녁이에요, Sahi예요. Media Timeflow에서 원본 화질 앨범을 조용히 지켜드릴게요.",
+        sahiLines: [
+          "야옹——가장 온전한 원본 화질은 내 하드디스크에 두고, 언제든 오프라인으로 감상하세요.",
+          "중복 백업이나 덮어쓰기가 걱정되나요? SHA-512 해시값이 모든 파일을 안전하게 지켜줍니다.",
+          "프로그램 안에서 Ctrl+K를 누르면 제가 바로 나타나요. 대용량 영상과 용량 통계도 맡겨주세요.",
+          "아래로 내리면 실제 프로그램 화면을 볼 수 있어요. 이미지를 누르면 크게 확대됩니다."
+        ]
       },
       en: {
         htmlLang: "en",
         pageTitle: "Media Timeflow (MEOW) — Quiet Local Photo Library & Offline Timeline",
         darkBtn: "Darkroom",
         lightBtn: "Ivory Paper",
-        switched: "Switched to English",
-        sahiWink: "Sahi says hello.",
-        copiedEmail: "Copied: support@mediatimeflow.com",
-        zoomAlt: "Media Timeflow full-size screenshot preview"
+        switched: "Switched to English. Hello, I’m Sahi.",
+        copiedEmail: "Copied support@mediatimeflow.com—feel free to write anytime.",
+        zoomAlt: "Media Timeflow full-size screenshot preview",
+        greetMorning: "Good morning, I’m Sahi. Welcome to Media Timeflow—let’s keep your local photo archive calm and tidy.",
+        greetAfternoon: "Hello, I’m Sahi. Take your time looking around, and click me anytime to say hi.",
+        greetEvening: "Good evening, I’m Sahi. Welcome to Media Timeflow—quietly watching over your original photos and videos.",
+        sahiLines: [
+          "Meow—keeping original-quality photos on your own drive means you can revisit them offline anytime.",
+          "Worried about duplicates or accidental overwrites? SHA-512 hashes verify every file before anything changes.",
+          "Inside the app, press Ctrl+K to summon me for oversized videos, storage insights, and favorite slideshows.",
+          "Scroll down to explore real app screens—click any screenshot to inspect it up close."
+        ]
       }
     };
 
-    let toastTimer = null;
-    function showToast(msg) {
-      toastBox.textContent = msg;
-      toastBox.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastBox.classList.remove("show"), 2200);
+    let sahiBubbleTimer = null;
+    let sahiHovering = false;
+    let sahiLineIdx = 0;
+
+    function hideSahiBubble() {
+      clearTimeout(sahiBubbleTimer);
+      if (sahiBubble) {
+        sahiBubble.classList.remove("show");
+        sahiBubble.setAttribute("aria-hidden", "true");
+      }
+      if (navSahiTrigger) navSahiTrigger.classList.remove("speaking");
+    }
+
+    function showSahiBubble(msg, durationMs = 6800) {
+      if (!sahiBubble || !sahiBubbleText) return;
+      sahiBubbleText.textContent = msg;
+      sahiBubble.classList.add("show");
+      sahiBubble.setAttribute("aria-hidden", "false");
+      if (navSahiTrigger) {
+        navSahiTrigger.classList.add("speaking");
+        navSahiTrigger.classList.remove("pop");
+        void navSahiTrigger.offsetWidth;
+        navSahiTrigger.classList.add("pop");
+      }
+      clearTimeout(sahiBubbleTimer);
+      if (durationMs > 0) {
+        sahiBubbleTimer = setTimeout(() => {
+          if (!sahiHovering) hideSahiBubble();
+        }, durationMs);
+      }
+    }
+
+    if (sahiBubble) {
+      sahiBubble.addEventListener("mouseenter", () => { sahiHovering = true; clearTimeout(sahiBubbleTimer); });
+      sahiBubble.addEventListener("mouseleave", () => {
+        sahiHovering = false;
+        sahiBubbleTimer = setTimeout(hideSahiBubble, 2600);
+      });
+    }
+    if (sahiBubbleClose) {
+      sahiBubbleClose.addEventListener("click", hideSahiBubble);
+    }
+
+    function getTimeGreeting(ui) {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return ui.greetMorning;
+      if (h >= 12 && h < 18) return ui.greetAfternoon;
+      return ui.greetEvening;
+    }
+
+    function showToast(msg, durationMs = 4800) {
+      showSahiBubble(msg, durationMs);
     }
 
     function renderShot(key) {
@@ -1821,7 +2024,7 @@
       };
     }
 
-    // Sahi gentle blink & click wink
+    // Sahi gentle blink, welcome greeting on enter & interactive chat
     const sahiImg = document.getElementById("sahiMascotImg");
     const sahiBox = document.getElementById("sahiMascotBox");
     function playSahiBlink(kind) {
@@ -1829,14 +2032,32 @@
       sahiImg.src = SAHI_IMGS[kind] || SAHI_IMGS.xx;
       setTimeout(() => { sahiImg.src = SAHI_IMGS.oo; }, kind === "xx" ? 420 : 320);
     }
+    function triggerSahiChat() {
+      playSahiBlink(Math.random() < 0.5 ? "ox" : "xo");
+      const ui = UI_STR[curLang] || UI_STR.zh;
+      const lines = ui.sahiLines || [ui.greetAfternoon];
+      const line = lines[sahiLineIdx % lines.length];
+      sahiLineIdx += 1;
+      showSahiBubble(line, 6200);
+    }
     if (sahiBox) {
-      sahiBox.onclick = () => {
-        playSahiBlink(Math.random() < 0.5 ? "ox" : "xo");
-        const ui = UI_STR[curLang] || UI_STR.zh;
-        showToast(ui.sahiWink);
+      sahiBox.onclick = triggerSahiChat;
+    }
+    if (navSahiTrigger) {
+      navSahiTrigger.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerSahiChat();
       };
     }
     setInterval(() => playSahiBlink(Math.random() < 0.7 ? "xx" : "ox"), 7200);
+
+    // Entering homepage: Sahi pops up from top-left logo & greets visitors warmly
+    setTimeout(() => {
+      playSahiBlink("ox");
+      const ui = UI_STR[curLang] || UI_STR.zh;
+      showSahiBubble(getTimeGreeting(ui), 7800);
+    }, 650);
 
     document.getElementById("btnCopyEmail").onclick = async () => {
       const email = "support@mediatimeflow.com";
