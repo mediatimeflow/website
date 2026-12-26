@@ -852,11 +852,76 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* ── 4.5 支援列表（極簡規格表：作業系統與媒體格式） ── */
+    .support-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-strong);
+    }
+    .support-row {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 20px 36px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .support-k {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .support-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .support-k h3 {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .support-v {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    .support-v p {
+      margin: 0;
+      line-height: 1.75;
+    }
+    .fmt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fmt-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .fmt-tag.accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     @media (max-width: 860px) {
       .nav-links { display: none; }
-      .hero-grid, .origin-grid, .gallery-layout, .dl-grid, .colophon-grid {
+      .hero-grid, .origin-grid, .gallery-layout, .dl-grid, .colophon-grid, .support-row {
         grid-template-columns: 1fr;
       }
+      .support-row { gap: 10px; }
       .hero-grid { gap: 32px; }
       .frame-col { position: static; }
       .hero { padding: 64px 0 56px; }
@@ -875,6 +940,7 @@
       <nav class="nav-links" aria-label="主導覽">
         <a href="#origin" data-i18n="nav_origin">緣起</a>
         <a href="#features" data-i18n="nav_feat">功能</a>
+        <a href="#support" data-i18n="nav_support">支援列表</a>
         <a href="#download" data-i18n="nav_dl">下載</a>
         <a href="#colophon" data-i18n="nav_notes">手札</a>
       </nav>
@@ -908,7 +974,7 @@
           </blockquote>
 
           <p class="hero-desc" data-i18n="hero_desc">
-            一款為本機相簿而寫的安靜工作台。以 SHA-512 特徵碼比對驗證檔案完整、省去重複備份、原地無損校正照片與影片方向，並用時間軸與離線 GPS 地圖，把不同相機拍下的日常收攏成一條清晰的時間流。
+            一款為本機相片及影片而寫的瀏覽及資料整理工具。以 SHA-512 特徵碼比對驗證檔案完整、省去重複備份、原地無損校正照片與影片方向，並用時間軸與離線 GPS 地圖，把不同相機拍下的日常收攏成一條清晰的時間流。
           </p>
 
           <div class="hero-actions">
@@ -1041,11 +1107,128 @@
       </div>
     </section>
 
-    <!-- 4. 下載與擺放 -->
-    <section class="section tinted" id="download">
+    <!-- 4. 支援列表（作業系統與媒體／無損翻轉／GPS 格式） -->
+    <section class="section tinted" id="support">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-num">03 / DOWNLOAD</div>
+          <div class="sec-num">03 / SUPPORT</div>
+          <h2 class="sec-title" data-i18n="sup_title">支援列表</h2>
+          <p class="sec-sub" data-i18n="sup_sub">清楚列出目前支援的作業系統、影像與影片瀏覽格式、原地無損翻轉與 GPS 定位格式。</p>
+        </div>
+
+        <div class="support-list">
+          <div class="support-row">
+            <div class="support-k">
+              <span class="support-idx">01</span>
+              <h3 data-i18n="sup_os_t">支援的作業系統</h3>
+            </div>
+            <div class="support-v">
+              <div class="fmt-tags">
+                <span class="fmt-tag accent">Windows 11 (64-bit)</span>
+                <span class="fmt-tag accent">Windows 10 (64-bit)</span>
+                <span class="fmt-tag">macOS (Source / Planned)</span>
+              </div>
+              <p data-i18n="sup_os_d">目前提供 <strong>Windows 10 / 11（64 位元）</strong> 綠色單檔免安裝版（使用系統內建 Edge WebView2 介面引擎）。原始碼層已具備 macOS 跨平台支援，預編譯版本規劃中。</p>
+            </div>
+          </div>
+
+          <div class="support-row">
+            <div class="support-k">
+              <span class="support-idx">02</span>
+              <h3 data-i18n="sup_img_t">瀏覽相片格式</h3>
+            </div>
+            <div class="support-v">
+              <div class="fmt-tags">
+                <span class="fmt-tag accent">JPG / JPEG</span>
+                <span class="fmt-tag accent">HEIC / HEIF</span>
+                <span class="fmt-tag accent">PNG</span>
+                <span class="fmt-tag accent">WEBP</span>
+                <span class="fmt-tag">AVIF</span>
+                <span class="fmt-tag">TIFF / TIF</span>
+                <span class="fmt-tag">BMP</span>
+                <span class="fmt-tag">GIF</span>
+                <span class="fmt-tag">CR2 / CR3 / CRW</span>
+                <span class="fmt-tag">NEF / NRW</span>
+                <span class="fmt-tag">ARW / SRF / SR2</span>
+                <span class="fmt-tag">DNG</span>
+                <span class="fmt-tag">ORF</span>
+                <span class="fmt-tag">RW2</span>
+                <span class="fmt-tag">RAF</span>
+                <span class="fmt-tag">PEF / PTX</span>
+                <span class="fmt-tag">SRW / X3F / 3FR / IIQ / RWL / KDC / DCR / MRW / RAW</span>
+              </div>
+              <p data-i18n="sup_img_d">支援常見手機／網路相片與主流數位相機 RAW 原檔（內嵌預覽快速解碼，並提供「RAW + JPG 整合顯示」模式避免畫面重複）。</p>
+            </div>
+          </div>
+
+          <div class="support-row">
+            <div class="support-k">
+              <span class="support-idx">03</span>
+              <h3 data-i18n="sup_vid_t">瀏覽影片格式</h3>
+            </div>
+            <div class="support-v">
+              <div class="fmt-tags">
+                <span class="fmt-tag accent">MP4</span>
+                <span class="fmt-tag accent">MOV</span>
+                <span class="fmt-tag accent">M4V</span>
+                <span class="fmt-tag accent">WEBM</span>
+                <span class="fmt-tag">AVI</span>
+                <span class="fmt-tag">MKV</span>
+                <span class="fmt-tag">MTS / M2TS</span>
+                <span class="fmt-tag">3GP</span>
+                <span class="fmt-tag">WMV</span>
+                <span class="fmt-tag">INSV</span>
+              </div>
+              <p data-i18n="sup_vid_d"><strong>MP4、MOV、M4V、WEBM</strong> 可直接於內建燈箱流暢播放；其餘專業或舊式封裝格式支援縮圖瀏覽、時間軸整理與一鍵以系統預設播放器開啟（遇特殊編碼亦會自動切換外部播放提示）。</p>
+            </div>
+          </div>
+
+          <div class="support-row">
+            <div class="support-k">
+              <span class="support-idx">04</span>
+              <h3 data-i18n="sup_rot_t">無損畫質翻轉格式</h3>
+            </div>
+            <div class="support-v">
+              <div class="fmt-tags">
+                <span class="fmt-tag accent">JPG / JPEG</span>
+                <span class="fmt-tag accent">WEBP</span>
+                <span class="fmt-tag accent">HEIC / HEIF</span>
+                <span class="fmt-tag accent">PNG</span>
+                <span class="fmt-tag accent">MP4</span>
+                <span class="fmt-tag accent">MOV</span>
+                <span class="fmt-tag accent">M4V</span>
+                <span class="fmt-tag">3GP / 3G2</span>
+              </div>
+              <p data-i18n="sup_rot_d">全數採用純 Python 原地無損改寫方向旗標（JPG / WEBP EXIF、HEIC <span class="code-inline">irot</span>、MP4 / MOV <span class="code-inline">tkhd</span> 36-byte 顯示矩陣，以及 PNG 無損轉置），<strong>零重新壓縮、免安裝 FFmpeg</strong>，影片翻轉後並即時刷新 Windows 檔案總管縮圖。</p>
+            </div>
+          </div>
+
+          <div class="support-row">
+            <div class="support-k">
+              <span class="support-idx">05</span>
+              <h3 data-i18n="sup_gps_t">GPS 支援格式</h3>
+            </div>
+            <div class="support-v">
+              <div class="fmt-tags">
+                <span class="fmt-tag accent">JPG / JPEG</span>
+                <span class="fmt-tag accent">HEIC / HEIF</span>
+                <span class="fmt-tag accent">MOV / MP4 / M4V</span>
+                <span class="fmt-tag">WEBP / TIFF / PNG / AVIF</span>
+                <span class="fmt-tag">RAW (EXIF GPS)</span>
+                <span class="fmt-tag">3GP</span>
+              </div>
+              <p data-i18n="sup_gps_d">讀取相片與 RAW 檔內的標準 EXIF GPS 座標，以及手機影片內嵌的 QuickTime / ISO 6709（<span class="code-inline">©xyz</span>）經緯度；對於未內建 GPS 的單眼相機相片，也支援依拍攝時間與同場手機相片自動對齊估算位置（不改原檔）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 下載與擺放 -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">04 / DOWNLOAD</div>
           <h2 class="sec-title" data-i18n="dl_title">免費下載與乾淨擺放</h2>
           <p class="sec-sub" data-i18n="dl_sub">個人免費使用（Freeware）、免安裝、無廣告、無帳號登入、不寫入系統登錄檔。</p>
         </div>
@@ -1088,11 +1271,11 @@
       </div>
     </section>
 
-    <!-- 5. 手札與問答（高度克制、保護隱私） -->
-    <section class="section" id="colophon">
+    <!-- 6. 手札與問答（高度克制、保護隱私） -->
+    <section class="section tinted" id="colophon">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-num">04 / COLOPHON &amp; FAQ</div>
+          <div class="sec-num">05 / COLOPHON &amp; FAQ</div>
           <h2 class="sec-title" data-i18n="col_title">創作手札與常見問答</h2>
         </div>
 
@@ -1215,10 +1398,10 @@
 
     const I18N = {
       en: {
-        nav_origin: "Origin", nav_feat: "Craft", nav_dl: "Download", nav_notes: "Colophon",
+        nav_origin: "Origin", nav_feat: "Craft", nav_support: "Support", nav_dl: "Download", nav_notes: "Colophon",
         hero_note: "Free for personal use on Windows · 100% Local · Zero monthly rent for originals",
         hero_quote: "“Cloud backups are still worth having, yet original quality leaves no room for compromise—keep your fullest photos and videos safely on your own drive.”",
-        hero_desc: "A quiet local workstation for personal photo libraries. Verify file integrity with SHA-512 content hashes, eliminate duplicate backups, losslessly fix tilted photos and videos in place, and revisit trips through a local timeline and GPS map.",
+        hero_desc: "A local browsing and organization tool built for your photos and videos. Verify file integrity with SHA-512 content hashes, eliminate duplicate backups, losslessly fix tilted photos and videos in place, and revisit trips through a local timeline and GPS map.",
         hero_cta_dl: "Download v2.12.7", hero_cta_view: "View screenshots",
         rel_summary: "v2.12.7 Release Notes (2026-12-26)",
         rel_1: "My Albums & Primary Album: focus straight on your main library, safely keeping records even when external drives are unplugged.",
@@ -1254,6 +1437,18 @@
         hero_cap: "Actual app screen · Offline Timeline & Interactive GPS Map",
         interlude_cap: "Actual app screen · My Albums, Physical Folder Tree & GPS Location",
         shot_zoom: "Click to enlarge",
+        sup_title: "Supported Platforms & Formats",
+        sup_sub: "Clear overview of supported operating systems, photo & video viewing, lossless in-place rotation, and GPS metadata.",
+        sup_os_t: "Operating Systems",
+        sup_os_d: "Currently released as a portable single executable for <strong>Windows 10 / 11 (64-bit)</strong> using the built-in Edge WebView2 runtime. The codebase already includes a macOS platform layer; prebuilt macOS packages are planned.",
+        sup_img_t: "Photo Viewing Formats",
+        sup_img_d: "Supports everyday phone/web photos plus major digital camera RAW formats with fast embedded-preview decoding and optional RAW + JPG pairing.",
+        sup_vid_t: "Video Viewing Formats",
+        sup_vid_d: "<strong>MP4, MOV, M4V, and WEBM</strong> play directly inside the built-in lightbox; other container formats support thumbnail browsing, timeline indexing, and one-click handoff to your default system player.",
+        sup_rot_t: "Lossless Rotation Formats",
+        sup_rot_d: "Pure-Python in-place orientation updates (EXIF Orientation for JPG/WEBP, ISOBMFF <span class=\"code-inline\">irot</span> for HEIC, 36-byte <span class=\"code-inline\">tkhd</span> matrix for MP4/MOV, and lossless transpose for PNG)—<strong>zero re-encoding, no FFmpeg required</strong>, with instant Windows Explorer thumbnail refresh.",
+        sup_gps_t: "GPS & Map Formats",
+        sup_gps_d: "Reads standard EXIF GPS tags from photos and RAW files plus embedded QuickTime / ISO 6709 (<span class=\"code-inline\">©xyz</span>) coordinates from phone videos. Cameras without GPS can also estimate location via timeline alignment with nearby phone shots without altering originals.",
         dl_title: "Free Download & Clean Setup",
         dl_sub: "Freeware for personal use. Portable single package—no installer, no ads, no accounts, no registry edits.",
         dl_name: "Media Timeflow Portable (Win64)",
@@ -1284,10 +1479,10 @@
         footer_legal: "Disclaimer: Independent freeware for personal use. All third-party OS, open-source project, and media format names belong to their respective owners."
       },
       ja: {
-        nav_origin: "きっかけ", nav_feat: "機能", nav_dl: "ダウンロード", nav_notes: "あとがき",
+        nav_origin: "きっかけ", nav_feat: "機能", nav_support: "対応形式", nav_dl: "ダウンロード", nav_notes: "あとがき",
         hero_note: "Windows 個人向けフリーウェア · 100% ローカル動作 · オリジナル画質に月額不要",
         hero_quote: "「クラウドバックアップは今も大切です。ただ、最高の画質を残したい気持ちだけは妥協できない——いちばん完全な写真と動画を、自分のハードディスクにきちんと残そう。」",
-        hero_desc: "ローカル写真ライブラリのために作られた、静かな整理ワークベンチ。SHA-512 ハッシュ値でファイルの完全性を検証し、重複バックアップを防ぎ、写真と動画の向きを無劣化で補正。年表とオフライン GPS マップで、さまざまなカメラの記録を一本の時間軸に束ねます。",
+        hero_desc: "ローカルの写真・動画のために作られた閲覧＆データ整理ツールです。SHA-512 ハッシュ値でファイルの完全性を検証し、重複バックアップを防ぎ、写真と動画の向きを無劣化で補正。年表とオフライン GPS マップで、さまざまなカメラの記録を一本の時間軸に束ねます。",
         hero_cta_dl: "v2.12.7 を無料ダウンロード", hero_cta_view: "実機画面を見る",
         rel_summary: "v2.12.7 更新ノート（2026-12-26）",
         rel_1: "マイアルバムとメインアルバム：起動時にメインアルバムへ直結し、外付け HDD を外しても記録を安全に保持。",
@@ -1323,6 +1518,18 @@
         hero_cap: "実機画面 · オフライン年表とインタラクティブ GPS マップ",
         interlude_cap: "実機画面 · マイアルバム、フォルダツリーと撮影地マップ",
         shot_zoom: "クリックで拡大",
+        sup_title: "対応環境とサポート形式",
+        sup_sub: "対応 OS、写真・動画の閲覧形式、無劣化回転、GPS 位置情報の読み取り対応一覧です。",
+        sup_os_t: "対応 OS",
+        sup_os_d: "現在は <strong>Windows 10 / 11（64-bit）</strong> 向けの単一ポータブル版を配布しています（標準搭載の Edge WebView2 を使用）。ソースコード層では macOS にも対応しており、ビルド済み版の提供を計画中です。",
+        sup_img_t: "閲覧対応の写真形式",
+        sup_img_d: "一般的なスマホ・Web 画像に加え、主要デジタルカメラの RAW 形式（内蔵プレビューの高速表示と「RAW + JPG 統合表示」対応）を幅広く閲覧できます。",
+        sup_vid_t: "閲覧対応の動画形式",
+        sup_vid_d: "<strong>MP4・MOV・M4V・WEBM</strong> は内蔵ライトボックスでそのまま再生できます。その他の形式もサムネイル表示・年表整理・システム既定プレイヤーでのワンクリック再生に対応しています。",
+        sup_rot_t: "無劣化回転の対応形式",
+        sup_rot_d: "すべて純 Python によるその場メタデータ書き換え（JPG / WEBP の EXIF、HEIC の <span class=\"code-inline\">irot</span>、MP4 / MOV の 36 バイト <span class=\"code-inline\">tkhd</span> 行列、PNG の無劣化転置）を採用。<strong>再圧縮ゼロ・FFmpeg 不要</strong>で、動画回転後は Windows エクスプローラーのサムネイルも即時更新されます。",
+        sup_gps_t: "GPS 位置情報の対応形式",
+        sup_gps_d: "写真・RAW の標準 EXIF GPS タグおよびスマホ動画内蔵の QuickTime / ISO 6709（<span class=\"code-inline\">©xyz</span>）座標を読み取ります。GPS 非搭載カメラの写真も、同時刻のスマホ写真と時間軸で照合して位置を推定できます（元ファイルは変更しません）。",
         dl_title: "無料ダウンロードとすっきりした配置",
         dl_sub: "個人利用無料（Freeware）・インストール不要・広告なし・ログイン不要・レジストリ変更なし。",
         dl_name: "Media Timeflow ポータブル単一版 (Win64)",
@@ -1333,8 +1540,8 @@
         st_2: "<strong>専用フォルダに展開</strong>：<span class=\"code-inline\">D:\\MediaTimeflow\\</span> などの固定フォルダへ展開してください。設定ファイルと索引が隣に作られるため、デスクトップ直置きは避けるのがおすすめです。",
         st_3: "<strong>デスクトップにショートカットを作成</strong>：<span class=\"code-inline\">MediaTimeflow.exe</span> を右クリック →「送る → デスクトップ（ショートカットを作成）」。将来の更新も実行ファイルを上書きするだけで履歴と設定を保てます。",
         col_title: "制作メモとよくある質問",
-        col_p1: "IT 業界に 20 年以上関わりながらも、プログラマーとして本格的にソフトを作るのは今回が初めてです。Antigravity と Gemini の力を借り、わずか 2 か月で以前は想像できなかった形に到達しました。誰かが理想のツールを作ってくれるのを待つより、自分の手で作り始めようと思ったのが出発点です。",
-        col_p2: "ビジュアルデザインはデジタルイラストが好きな長女の Miffy、ロゴの凛々しい猫は愛猫の Sahi です。大きな会社ではなく、仕事や休日の限られた時間で少しずつ磨いています。ご感想や不具合の報告をメールでいただければ、大切に拝見し改善を続けていきます。",
+        col_p1: "Media Timeflow は、余暇の時間を使って少しずつ磨き上げている独立した小さなツールです。理想のローカル写真整理ソフトが現れるのを待つのではなく、ファイルの主権を手元に取り戻し、写真整理の不安をなくすために一つひとつ丁寧に形にしました。",
+        col_p2: "プログラム、デザイン、そしていつも隣で見守る一匹の猫から生まれた作品です。週末の時間を少し節約できたり、大切な一枚を上書きから守れたりしたなら、ぜひ気軽にメールでお知らせください。",
         vis_head: "これから描いている小さな計画",
         vis_1: "オフライン旅日記：撮影時刻と GPS 足跡から、旅の日ごとの静かな記録帳を自動編集。",
         vis_2: "完全ローカル家族タイムライン：クラウドへ一切送信せず、子どもの成長記録を端末内だけで整理。",
@@ -1353,10 +1560,10 @@
         footer_legal: "免責事項：本ソフトは個人利用向けの独立フリーウェアです。ページ内に記載された OS・オープンソースプロジェクト・メディア形式の名称は各権利者に帰属します。"
       },
       ko: {
-        nav_origin: "시작", nav_feat: "기능", nav_dl: "다운로드", nav_notes: "제작 노트",
+        nav_origin: "시작", nav_feat: "기능", nav_support: "지원 목록", nav_dl: "다운로드", nav_notes: "제작 노트",
         hero_note: "Windows 개인 무료 프리웨어 · 100% 로컬 오프라인 · 원본 화질 구독료 없음",
         hero_quote: "“클라우드 백업은 여전히 가치 있지만, 최상의 원본 화질을 지키고 싶은 마음만은 타협할 수 없습니다—가장 온전한 사진과 영상을 내 하드디스크에 차분히 보관하세요.”",
-        hero_desc: "로컬 사진 보관함을 위해 만든 조용한 정리 워크벤치입니다. SHA-512 해시값으로 파일 무결성을 검증해 중복 백업을 줄이고, 사진과 영상의 방향을 무손실로 바로잡으며, 타임라인과 오프라인 GPS 지도로 여러 카메라의 기록을 하나의 시간 흐름으로 모아줍니다.",
+        hero_desc: "로컬 사진과 영상을 위해 만든 탐색 및 데이터 정리 도구입니다. SHA-512 해시값으로 파일 무결성을 검증해 중복 백업을 줄이고, 사진과 영상의 방향을 무손실로 바로잡으며, 타임라인과 오프라인 GPS 지도로 여러 카메라의 기록을 하나의 시간 흐름으로 모아줍니다.",
         hero_cta_dl: "v2.12.7 무료 다운로드", hero_cta_view: "실제 화면 보기",
         rel_summary: "v2.12.7 업데이트 노트 (2026-12-26)",
         rel_1: "내 앨범 & 기본 앨범: 실행 시 기본 앨범에 바로 집중하며, 외장 하드를 분리해도 기록을 안전하게 유지합니다.",
@@ -1392,6 +1599,18 @@
         hero_cap: "실제 화면 · 오프라인 타임라인과 인터랙티브 GPS 지도",
         interlude_cap: "실제 화면 · 내 앨범, 실제 폴더 트리 및 촬영 위치 지도",
         shot_zoom: "클릭하여 확대",
+        sup_title: "지원 환경 및 파일 형식",
+        sup_sub: "현재 지원하는 운영체제, 사진·영상 탐색 형식, 무손실 회전 및 GPS 위치 정보 지원 범위입니다.",
+        sup_os_t: "지원 운영체제",
+        sup_os_d: "현재 <strong>Windows 10 / 11 (64-bit)</strong> 용 무설치 단일 포터블 버전을 제공합니다(내장 Edge WebView2 런타임 사용). 소스 코드 수준에서 macOS 크로스 플랫폼 계층을 갖추고 있으며, macOS 사전 빌드 버전도 계획 중입니다.",
+        sup_img_t: "사진 탐색 형식",
+        sup_img_d: "일반 스마트폰·웹 사진은 물론 주요 디지털 카메라의 RAW 원본 파일까지 지원하며, 내장 미리보기 고속 디코딩과 ‘RAW + JPG 통합 표시’ 기능을 제공합니다.",
+        sup_vid_t: "영상 탐색 형식",
+        sup_vid_d: "<strong>MP4, MOV, M4V, WEBM</strong>은 내장 라이트박스에서 바로 재생할 수 있습니다. 그 밖의 컨테이너 형식도 썸네일 탐색, 타임라인 정리 및 시스템 기본 플레이어 원클릭 실행을 지원합니다.",
+        sup_rot_t: "무손실 화질 회전 형식",
+        sup_rot_d: "순수 Python으로 제자리에서 방향 메타데이터만 수정합니다(JPG/WEBP EXIF, HEIC <span class=\"code-inline\">irot</span>, MP4/MOV 36바이트 <span class=\"code-inline\">tkhd</span> 행렬, PNG 무손실 전치). <strong>재압축과 FFmpeg 설치가 전혀 필요 없으며</strong> 영상 회전 직후 Windows 탐색기 썸네일도 즉시 갱신됩니다.",
+        sup_gps_t: "GPS 지원 형식",
+        sup_gps_d: "사진과 RAW 파일의 표준 EXIF GPS 태그 및 스마트폰 영상에 담긴 QuickTime / ISO 6709(<span class=\"code-inline\">©xyz</span>) 좌표를 읽습니다. GPS가 없는 카메라 사진도 같은 시간대 스마트폰 사진과 타임라인을 맞춰 위치를 추정할 수 있습니다(원본 파일은 변경하지 않음).",
         dl_title: "무료 다운로드 및 깔끔한 설치 방법",
         dl_sub: "개인 사용자 무료(Freeware) · 무설치 포터블 · 광고 없음 · 로그인 없음 · 레지스트리 변경 없음.",
         dl_name: "Media Timeflow 포터블 단일 파일판 (Win64)",
@@ -1402,8 +1621,8 @@
         st_2: "<strong>전용 폴더에 압축 해제</strong>: <span class=\"code-inline\">D:\\MediaTimeflow\\</span> 같은 고정 폴더에 풀어 주세요. 설정 파일과 로컬 인덱스가 옆에 생성되므로 바탕화면에 실행 파일만 단독으로 두지 마세요.",
         st_3: "<strong>바탕화면 바로가기 만들기</strong>: <span class=\"code-inline\">MediaTimeflow.exe</span> 우클릭 → ‘보내기 → 바탕 화면(바로 가기 만들기)’. 추후 업데이트 시에도 실행 파일만 덮어쓰면 앨범과 즐겨찾기 기록이 그대로 유지됩니다.",
         col_title: "제작 노트 및 자주 묻는 질문",
-        col_p1: "IT 업계에서 20년 넘게 일해 왔지만 직접 프로그래머로 도구를 개발하는 것은 이번이 처음입니다. Antigravity와 Gemini의 도움으로 단 두 달 만에 예전에는 상상도 못 했던 결과물을 완성했습니다. 누군가 원하는 도구를 만들어 주길 기다리기보다 직접 만들어 보자는 마음으로 시작했습니다.",
-        col_p2: "시각 디자인은 디지털 드로잉을 좋아하는 큰딸 Miffy가 맡았고, 로고 속 당당한 고양이는 사랑하는 반려묘 Sahi입니다. 큰 회사가 아니라 퇴근 후와 주말의 제한된 시간에 조금씩 다듬고 있습니다. 사용 소감이나 불편한 점을 메일로 보내 주시면 귀 기울여 꾸준히 개선하겠습니다.",
+        col_p1: "Media Timeflow는 틈틈이 시간을 내어 차분히 다듬고 있는 독립 프로젝트입니다. 원하는 로컬 사진 정리 도구가 나타나기를 기다리기보다, 파일의 주권을 내 손에 되돌리고 사진 정리의 불안을 덜기 위해 직접 하나씩 채워 넣었습니다.",
+        col_p2: "코드와 디자인, 그리고 늘 곁에서 지켜보는 고양이 한 마리가 함께 만든 작은 도구입니다. 주말의 시간을 조금 아껴 주었거나 덮어쓸 뻔한 소중한 사진 한 장을 지켜 냈다면 언제든 편하게 메일로 이야기를 들려주세요.",
         vis_head: "앞으로 그려 가는 작은 계획",
         vis_1: "오프라인 여행기: 촬영 시간과 GPS 발자취를 엮어 날짜별 조용한 로컬 여행 기록으로 정리.",
         vis_2: "100% 로컬 가족 타임라인: 클라우드 업로드 없이 기기 안에서만 아이와 가족의 성장 기록을 모으기.",
