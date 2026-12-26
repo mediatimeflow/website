@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Media Timeflow (MEOW) — 留在本機硬碟的離線相簿與時間流</title>
-  <meta name="description" content="Media Timeflow (MEOW) v2.12.7 — Windows 免費本機離線相簿工具。雲端備份依然值得，但對原畫質的堅持不能妥協——以 SHA-512 特徵碼比對杜絕重複備份與誤刪，結合時間軸、互動 GPS 地圖與原地無損翻轉，把最完整的相片與影片好好留在自己的硬碟裡。" />
+  <meta name="description" content="Media Timeflow (MEOW) v2.13.0 — Windows 免費本機離線相簿工具。雲端備份依然值得，但對原畫質的堅持不能妥協——以 SHA-512 特徵碼比對杜絕重複備份與誤刪，結合時間軸、3D 地球與互動 GPS 地圖、四國語系與原地無損翻轉，把最完整的相片與影片好好留在自己的硬碟裡。" />
   <meta property="og:title" content="Media Timeflow (MEOW) — 留在本機硬碟的離線相簿與時間流" />
-  <meta property="og:description" content="雲端備份依然值得，但對原畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。SHA-512 內容驗證、原地無損翻轉、互動 GPS 地圖與時間軸。" />
+  <meta property="og:description" content="雲端備份依然值得，但對原畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。SHA-512 內容驗證、原地無損翻轉、3D 地球與 GPS 地圖、四國語系與時間軸。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mediatimeflow.com/" />
   <link rel="canonical" href="https://mediatimeflow.com/" />
@@ -822,6 +822,10 @@
       gap: 52px;
       align-items: start;
     }
+    .faq-list {
+      position: sticky;
+      top: 84px;
+    }
     .note-prose p {
       font-size: 14.5px;
       color: var(--ink-sub);
@@ -844,19 +848,112 @@
       font-family: var(--font-mono);
       color: var(--ink-muted);
       letter-spacing: 0.08em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-weight: 600;
     }
     .vision-mini ul {
       list-style: none;
       display: grid;
-      gap: 7px;
+      gap: 10px;
       font-size: 13.5px;
+      line-height: 1.78;
       color: var(--ink-sub);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 18px;
     }
     .vision-mini li::before {
       content: "— ";
       color: var(--accent);
+    }
+    .about-box {
+      margin-bottom: 24px;
+    }
+    .about-box h4 {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .about-box .sig-line {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      margin: 12px 0 0;
+      letter-spacing: 0.03em;
+      text-align: right;
+    }
+    .devlog-box {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-bottom: 24px;
+    }
+    .devlog-box h4 {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .devlog-entry {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 18px;
+    }
+    .devlog-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .devlog-entry p {
+      font-size: 13.5px;
+      line-height: 1.78;
+      color: var(--ink-sub);
+      margin-bottom: 11px;
+    }
+    .devlog-entry p:last-of-type {
+      margin-bottom: 0;
+    }
+    .devlog-sig {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-top: 10px;
+      text-align: right;
+    }
+    .devlog-archive {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 10px 14px;
+    }
+    .devlog-archive summary {
+      cursor: pointer;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .devlog-archive summary::-webkit-details-marker { display: none; }
+    .devlog-archive summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+    .devlog-archive[open] summary::after { content: "−"; }
+    .devlog-archive-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 12px;
     }
     .contact-row {
       display: flex;
@@ -881,11 +978,26 @@
     }
 
     .faq-list {
-      border-top: 1px solid var(--line);
+      position: sticky;
+      top: 84px;
+    }
+    .faq-head {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .faq-card {
+      padding: 4px 20px;
     }
     .faq-item {
       border-bottom: 1px solid var(--line);
-      padding: 16px 0;
+      padding: 15px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
     }
     .faq-item summary {
       cursor: pointer;
@@ -1039,7 +1151,7 @@
       }
       .support-row { gap: 10px; }
       .hero-grid { gap: 32px; }
-      .frame-col { position: static; }
+      .frame-col, .faq-list { position: static; }
       .hero { padding: 64px 0 56px; }
       .section { padding: 62px 0; }
     }
@@ -1054,7 +1166,7 @@
           <span class="brand-sahi-dot" aria-hidden="true"></span>
         </span>
         <span><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></span>
-        <span class="brand-ver">v2.12.7</span>
+        <span class="brand-ver">v2.13.0</span>
       </a>
       <div class="sahi-bubble" id="sahiBubble" role="status" aria-live="polite" aria-hidden="true">
         <span class="sahi-bubble-tag">Sahi</span>
@@ -1102,18 +1214,18 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#download" class="btn btn-primary" data-i18n="hero_cta_dl">免費下載 v2.12.7</a>
+            <a href="#download" class="btn btn-primary" data-i18n="hero_cta_dl">免費下載 v2.13.0</a>
             <a href="#features" class="text-link" data-i18n="hero_cta_view">查看實機畫面</a>
           </div>
 
           <details class="release-fold">
-            <summary data-i18n="rel_summary">v2.12.7 更新筆記（2026-12-26）</summary>
+            <summary data-i18n="rel_summary">v2.13.0 更新筆記（2026-12-27）</summary>
             <ul class="release-notes">
-              <li data-i18n="rel_1">我的相簿與主相簿：啟動直接聚焦主相簿，外接硬碟拔除仍妥善保留紀錄。</li>
-              <li data-i18n="rel_2">喜愛項目跨流程守護：按 F 收藏珍藏畫面，更名歸檔自動跟隨、清理優先保留。</li>
-              <li data-i18n="rel_3">滑動底片列快轉燈箱：支援滿版賞圖、資訊抽屜與幻燈片輪播。</li>
-              <li data-i18n="rel_4">無損翻轉同步強化：影片原地翻轉即時刷新檔案總管縮圖，並加入防連點互斥鎖。</li>
-              <li data-i18n="rel_5">單檔持久化快取：加入 Sahi 開機畫面與延遲載入，二次起快速開啟。</li>
+              <li data-i18n="rel_1">開放式四國語系（繁中／日／韓／英）：於偏好設定即時切換全介面與地圖地名，並附可自訂 lang.json。</li>
+              <li data-i18n="rel_2">3D 地球模式與 GPS 地圖：右上角點選地球符號即可切換 3D 球體視角，地名隨語系自動連動。</li>
+              <li data-i18n="rel_3">AI 翻轉全面支援影片：MP4／MOV 等影片與相片皆可離線 AI 偵測並原地無損翻轉，免裝 FFmpeg。</li>
+              <li data-i18n="rel_4">重複清理新增「手機截圖清理」：智慧篩出截圖並嚴格排除相機實拍，優先守護喜愛項目。</li>
+              <li data-i18n="rel_5">體驗全面升級：Sahi 暖色拍立得開機畫面、統一左上角小管家訊息、防誤觸關閉確認與跨夾並排比對。</li>
             </ul>
           </details>
         </div>
@@ -1359,12 +1471,12 @@
 
         <div class="dl-grid">
           <div class="dl-box">
-            <div class="dl-meta">Windows 10 / 11 (64-bit) · v2.12.7 · ~54 MB</div>
+            <div class="dl-meta">Windows 10 / 11 (64-bit) · v2.13.0 · ~54 MB · 繁中 / 日本語 / 한국어 / EN</div>
             <div class="dl-name" data-i18n="dl_name">Media Timeflow 綠色單檔版</div>
             <p class="dl-sub" data-i18n="dl_desc">由 GitHub Releases 提供下載。內建快取與離線設定，不需額外安裝套件。</p>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="https://github.com/mediatimeflow/website/releases/download/v2.12.7/MediaTimeflow_v2.12.7_Win64.zip" rel="noopener" data-i18n="dl_btn">下載 ZIP 壓縮包</a>
-              <a class="text-link" href="https://github.com/mediatimeflow/website/releases/tag/v2.12.7" target="_blank" rel="noopener" data-i18n="dl_gh">GitHub Releases</a>
+              <a class="btn btn-primary" href="https://github.com/mediatimeflow/website/releases/download/v2.13.0/MediaTimeflow_v2.13.0_Win64.zip" rel="noopener" data-i18n="dl_btn">下載 ZIP 壓縮包</a>
+              <a class="text-link" href="https://github.com/mediatimeflow/website/releases/tag/v2.13.0" target="_blank" rel="noopener" data-i18n="dl_gh">GitHub Releases</a>
             </div>
             <p class="dl-footnote" data-i18n="dl_smart">
               首次啟動註記：本工具為個人免費作品、未購買商用簽章憑證。若 Windows 顯示藍色保護提醒，點選「其他資訊 → 仍要執行」即可開啟。
@@ -1375,7 +1487,7 @@
             <li>
               <span class="step-n">01</span>
               <div class="step-body" data-i18n="st_1">
-                <strong>下載壓縮包</strong>：取得 <span class="code-inline">MediaTimeflow_v2.12.7_Win64.zip</span>。
+                <strong>下載壓縮包</strong>：取得 <span class="code-inline">MediaTimeflow_v2.13.0_Win64.zip</span>。
               </div>
             </li>
             <li>
@@ -1405,13 +1517,30 @@
 
         <div class="colophon-grid">
           <div class="note-prose">
-            <p data-i18n="col_p1">
-              這是一個利用業餘時間慢慢打磨的獨立小工具。與其等待理想中的本機相簿軟體再次出現，不如親手把在意的小細節一一補齊——讓檔案主權回到自己手裡，整理照片不再是一件焦慮的事。
-            </p>
-            <p data-i18n="col_p2">
-              程式、美術與那隻總是在旁邊監工的貓，組成了 Media Timeflow。如果它剛好幫你省下了一個週末，或替你救回一張差點被覆蓋的照片，歡迎隨時寫信聊聊。
-            </p>
-            <div class="sig-line">—— Rex · Miffy · Sahi &nbsp;&nbsp;@Taiwan</div>
+            <div class="about-box">
+              <h4 data-i18n="about_head">關於我們</h4>
+              <div class="devlog-entry">
+                <p data-i18n="col_p1">
+                  這是一個利用業餘時間慢慢打磨的獨立小工具。與其等待理想中的本機相簿軟體再次出現，不如親手把在意的小細節一一補齊——讓檔案主權回到自己手裡，整理照片不再是一件焦慮的事。
+                </p>
+                <p data-i18n="col_p2">
+                  程式、美術與那隻總是在旁邊監工的貓，組成了 Media Timeflow。如果它剛好幫你省下了一個週末，或替你救回一張差點被覆蓋的照片，歡迎隨時寫信聊聊。
+                </p>
+                <div class="sig-line">— Rex · Miffy · Sahi · Made in Taiwan</div>
+              </div>
+            </div>
+
+            <div class="devlog-box">
+              <h4 data-i18n="devlog_head">開發者日誌</h4>
+              <article class="devlog-entry">
+                <div class="devlog-date">2026/12/27</div>
+                <p data-i18n="devlog_1">日本和韓國是我目前最喜歡去旅行的國家，所以先增加這兩個地方的語系。</p>
+                <p data-i18n="devlog_2">和 Antigravity 許願說，地圖模式想升級為地球模式，沒想到它一下就完成了，太令人感到興奮了！</p>
+                <p data-i18n="devlog_3">目前程式諸多功能都還在內部測試除蟲中，屬於 Beta 階段；如果有重要資料要歸檔，建議用「安全複製」模式工作。</p>
+                <p data-i18n="devlog_4">感謝您愛用我們這套工具程式！</p>
+                <div class="devlog-sig">— Rex</div>
+              </article>
+            </div>
 
             <div class="vision-mini">
               <h4 data-i18n="vis_head">寫在筆記本裡的下一步</h4>
@@ -1424,12 +1553,14 @@
 
             <div class="contact-row">
               <button type="button" class="copy-pill" id="btnCopyEmail" title="點擊複製信箱">support@mediatimeflow.com</button>
-              <a class="text-link" href="mailto:support@mediatimeflow.com?subject=Media%20Timeflow%20v2.12.7%20Feedback" data-i18n="ct_mail">寄信聯絡</a>
+              <a class="text-link" href="mailto:support@mediatimeflow.com?subject=Media%20Timeflow%20v2.13.0%20Feedback" data-i18n="ct_mail">寄信聯絡</a>
               <a class="text-link" href="https://github.com/mediatimeflow/website/issues" target="_blank" rel="noopener">GitHub Issues</a>
             </div>
           </div>
 
           <div class="faq-list">
+            <h4 class="faq-head" data-i18n="faq_head">常見問答</h4>
+            <div class="devlog-entry faq-card">
             <details class="faq-item" open>
               <summary data-i18n="q1_t">真的完全離線、不會上傳我的照片嗎？</summary>
               <p data-i18n="q1_d">是的。所有相簿索引、SHA-512 特徵碼比對、無損翻轉、喜愛標記與 Sahi 小管家全數在您的電腦本機執行，沒有帳號登入，也不收集或上傳任何檔案與個資。</p>
@@ -1450,6 +1581,7 @@
               <summary data-i18n="q4_t">離線 AI 模組如何取得？個人資料、相片及影片會被上傳嗎？</summary>
               <p data-i18n="q4_d">所有 AI 模組（方向偵測與 RapidOCR）均由您在軟體「擴充模組管理」中自主選裝，絕不會私自背景下載，主程式亦未重打包第三方模型權重。模組安裝後即 100% 於您的電腦本機離線運算，全程不會上傳任何個人資料、相片或影片至雲端或外部伺服器；各開源模型之 MIT／Apache-2.0 授權與出處皆清楚列於「關於本程式」中。</p>
             </details>
+            </div>
           </div>
         </div>
       </div>
@@ -1461,7 +1593,7 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <img src="data:image/png;base64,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" alt="Media Timeflow" />
-          <span><strong class="serif"><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></strong> · v2.12.7 · Freeware · 100% Offline</span>
+          <span><strong class="serif"><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></strong> · v2.13.0 · Freeware · 100% Offline</span>
         </div>
         <div>© 2026 Rex · Miffy · Sahi · <a href="https://mediatimeflow.com/" class="hl">mediatimeflow.com</a></div>
       </div>
@@ -1524,13 +1656,13 @@
         hero_note: "Free for personal use on Windows · 100% Local · Zero monthly rent for originals",
         hero_quote: "“Cloud backups are still worth having, yet original quality leaves no room for compromise—keep your fullest photos and videos safely on your own drive.”",
         hero_desc: "A local browsing and organization tool crafted for your photos and videos. Verify file integrity with SHA-512 hashes, eliminate duplicate backups, losslessly correct tilted photos and videos in place, and gather everyday shots from different cameras into one clear timeline and offline GPS map.",
-        hero_cta_dl: "Download v2.12.7", hero_cta_view: "View screenshots",
-        rel_summary: "v2.12.7 Release Notes (2026-12-26)",
-        rel_1: "My Albums & Primary Album: focus straight on your main library, safely keeping records even when external drives are unplugged.",
-        rel_2: "Cross-workflow Favorites: press F to protect cherished shots across renaming, archiving, and deduplication.",
-        rel_3: "Filmstrip Lightbox: scrub smoothly through thumbnails with full-screen viewing, info drawer, and slideshow.",
-        rel_4: "Lossless Video Rotate Sync: instant Windows Explorer thumbnail refresh with anti-double-click rotation lock.",
-        rel_5: "Persistent cache & lazy AI loading for noticeably faster startups.",
+        hero_cta_dl: "Download v2.13.0", hero_cta_view: "View screenshots",
+        rel_summary: "v2.13.0 Release Notes (2026-12-27)",
+        rel_1: "Open 4-Language UI (ZH/JA/KO/EN): switch full interface and map place names live in Preferences, with an editable lang.json.",
+        rel_2: "3D Globe Mode & GPS Map: toggle a spinning 3D Earth right from the map toolbar with localized city and country labels.",
+        rel_3: "AI Video Auto-Rotate: opt-in offline AI orientation detection now supports MP4/MOV videos as well as photos—lossless and FFmpeg-free.",
+        rel_4: "Phone Screenshots Cleanup: new 4th deduplication rule spots mobile screenshots while protecting real camera shots and Favorites.",
+        rel_5: "Refined experience: Warm Polaroid Sahi splash, unified top-left Sahi notices, accidental-close confirmation, and cross-folder compare.",
         ori_title: "Why we built a quieter photo tool",
         ori_sub: "Years of organizing local photo drives kept bringing up the same small, exhausting frustrations.",
         o1_t: "Even when import reports success, file integrity stays uncertain",
@@ -1575,19 +1707,26 @@
         dl_sub: "Freeware for personal use. Portable single package—no installer, no ads, no accounts, no registry edits.",
         dl_name: "Media Timeflow Portable (Win64)",
         dl_desc: "Hosted securely on GitHub Releases. Everything stays self-contained inside one folder.",
-        dl_btn: "Download ZIP (v2.12.7)", dl_gh: "GitHub Releases",
+        dl_btn: "Download ZIP (v2.13.0)", dl_gh: "GitHub Releases",
         dl_smart: "First-run note: as an independent free project without a paid commercial certificate, Windows SmartScreen may appear once. Click “More info → Run anyway” to launch.",
-        st_1: "<strong>Download the archive</strong>: grab <span class=\"code-inline\">MediaTimeflow_v2.12.7_Win64.zip</span>.",
+        st_1: "<strong>Download the archive</strong>: grab <span class=\"code-inline\">MediaTimeflow_v2.13.0_Win64.zip</span>.",
         st_2: "<strong>Extract into a dedicated folder</strong>: e.g. <span class=\"code-inline\">D:\\MediaTimeflow\\</span>. Config and local index stay beside the executable—avoid placing the .exe directly on Desktop.",
         st_3: "<strong>Create a Desktop shortcut</strong>: right-click <span class=\"code-inline\">MediaTimeflow.exe</span> → Send to Desktop. Future upgrades simply replace the binary while keeping your history intact.",
         col_title: "Colophon & FAQ",
+        about_head: "ABOUT US",
         col_p1: "Media Timeflow is an independent side project refined slowly in spare hours. Rather than waiting for the local photo organizer we wished existed, we started crafting one focused on file sovereignty and calm clarity.",
         col_p2: "Code, artwork, and one supervising cat—if this small tool saves your weekend or protects an irreplaceable photo, we would love to hear from you.",
+        devlog_head: "DEVELOPER LOG",
+        devlog_1: "Japan and South Korea are my favorite travel destinations right now, so I added Japanese and Korean language support first.",
+        devlog_2: "I made a wish to Antigravity to upgrade Map View into a 3D Globe mode—and before I knew it, it came to life right away. What an exciting moment!",
+        devlog_3: "Many features are still being tested and refined in this Public Beta stage. When archiving important photos or videos, I recommend using Safe Copy mode.",
+        devlog_4: "Thank you for using and enjoying our little tool!",
         vis_head: "NOTES FOR WHAT COMES NEXT",
         vis_1: "Offline Travelogue: weave trips from timestamps and GPS into quiet local journals.",
         vis_2: "100% Local People Timeline: group cherished portraits entirely on-device without cloud uploads.",
         vis_3: "Subtle Sahi micro-animations to make organizing feel a little lighter.",
         ct_mail: "Send email",
+        faq_head: "FAQ",
         q1_t: "Is it truly 100% offline with zero uploads?",
         q1_d: "Yes. Indexing, SHA-512 verification, lossless rotation, favorites, and Sahi run completely locally on your PC. No login, no telemetry, no cloud transfer.",
         q_sha_t: "What is a SHA-512 hash? Does it store any personal data?",
@@ -1605,13 +1744,13 @@
         hero_note: "Windows 個人向けフリーウェア · 100% ローカル動作 · オリジナル画質に月額不要",
         hero_quote: "「クラウドバックアップは今も大切です。ただ、最高の画質を残したい気持ちだけは妥協できない——いちばん完全な写真と動画を、自分のハードディスクにきちんと残そう。」",
         hero_desc: "ローカルの写真と動画のために仕上げた閲覧・データ整理ツールです。SHA-512 ハッシュ値でファイルの完全性を検証し、重複バックアップを防ぎ、写真と動画の向きを無劣化で補正。時間軸とオフライン GPS マップで、さまざまなカメラの日常を一本の流れに束ねます。",
-        hero_cta_dl: "v2.12.7 を無料ダウンロード", hero_cta_view: "実機画面を見る",
-        rel_summary: "v2.12.7 更新ノート（2026-12-26）",
-        rel_1: "マイアルバムとメインアルバム：起動時にメインアルバムへ直結し、外付け HDD を外しても記録を安全に保持。",
-        rel_2: "お気に入り保護：F キーで登録した大切な一枚は、リネームや整理でも自動追従し、重複削除時に優先保護。",
-        rel_3: "フィルムストリップ・ライトボックス：下部サムネイルをなぞって高速切替、全画面表示・情報ドロワー・スライドショー対応。",
-        rel_4: "無劣化回転の同期強化：動画回転後に Windows エクスプローラーのサムネイルを即時更新し、連打防止ロックを追加。",
-        rel_5: "単一ファイル永続キャッシュ：Sahi 起動画面と AI 遅延読み込みにより、2 回目以降の起動を大幅に高速化。",
+        hero_cta_dl: "v2.13.0 を無料ダウンロード", hero_cta_view: "実機画面を見る",
+        rel_summary: "v2.13.0 更新ノート（2026-12-27）",
+        rel_1: "4 言語リアルタイム切替（繁中／日／韓／英）：設定画面から全 UI と地図地名を即時変更可能、編集可能な lang.json を同梱。",
+        rel_2: "3D 地球モード＆GPS マップ：マップ右上の地球アイコンから 3D 球体表示へ切替、国名・都市名も表示言語に自動連動。",
+        rel_3: "動画対応 AI 自動回転：MP4／MOV 動画と写真の向きをオフライン AI で判定し、FFmpeg 不要のまま無劣化で補正。",
+        rel_4: "スマホスクリーンショット整理：重複整理に第 4 ルールを追加。実写カメラ写真を除外し、お気に入りを優先保護。",
+        rel_5: "使い心地を全面改善：Sahi ポラロイド起動画面、左上の Sahi 通知一元化、終了前確認、フォルダ横断の並べて比較に対応。",
         ori_title: "なぜ自分で整理ツールを作ろうと思ったのか",
         ori_sub: "長年ハードディスクの写真を整理するなかで、小さくも積み重なる困りごとに何度も出会いました。",
         o1_t: "取り込みが成功と表示されても、ファイルが無事とは限らない",
@@ -1656,19 +1795,26 @@
         dl_sub: "個人利用無料（Freeware）・インストール不要・広告なし・ログイン不要・レジストリ変更なし。",
         dl_name: "Media Timeflow ポータブル単一版 (Win64)",
         dl_desc: "GitHub Releases から安全に配信。設定もキャッシュも同じフォルダ内にすっきり収まります。",
-        dl_btn: "ZIP をダウンロード (v2.12.7)", dl_gh: "GitHub Releases",
+        dl_btn: "ZIP をダウンロード (v2.13.0)", dl_gh: "GitHub Releases",
         dl_smart: "初回起動時のご案内：商用コード署名証明書を持たない個人フリーウェアのため、初回のみ Windows SmartScreen が表示される場合があります。「詳細情報 → 実行」で起動できます。",
-        st_1: "<strong>ZIP をダウンロード</strong>：<span class=\"code-inline\">MediaTimeflow_v2.12.7_Win64.zip</span> を取得します。",
+        st_1: "<strong>ZIP をダウンロード</strong>：<span class=\"code-inline\">MediaTimeflow_v2.13.0_Win64.zip</span> を取得します。",
         st_2: "<strong>専用フォルダに展開</strong>：<span class=\"code-inline\">D:\\MediaTimeflow\\</span> などの固定フォルダへ展開してください。設定ファイルと索引が隣に作られるため、デスクトップ直置きは避けるのがおすすめです。",
         st_3: "<strong>デスクトップにショートカットを作成</strong>：<span class=\"code-inline\">MediaTimeflow.exe</span> を右クリック →「送る → デスクトップ（ショートカットを作成）」。将来の更新も実行ファイルを上書きするだけで履歴と設定を保てます。",
         col_title: "制作メモとよくある質問",
+        about_head: "私たちについて",
         col_p1: "Media Timeflow は、余暇の時間を使って少しずつ磨き上げている独立した小さなツールです。理想のローカル写真整理ソフトが現れるのを待つのではなく、ファイルの主権を手元に取り戻し、写真整理の不安をなくすために一つひとつ丁寧に形にしました。",
         col_p2: "プログラム、デザイン、そしていつも隣で見守る一匹の猫から生まれた作品です。週末の時間を少し節約できたり、大切な一枚を上書きから守れたりしたなら、ぜひ気軽にメールでお知らせください。",
+        devlog_head: "開発者ログ",
+        devlog_1: "日本と韓国は今いちばん好きな旅行先なので、まずこの 2 つの言語対応から追加しました。",
+        devlog_2: "Antigravity に「マップ表示を 3D 地球モードへ進化させたい」とお願いしたところ、あっという間に実現してくれて本当にワクワクしました！",
+        devlog_3: "現在も多くの機能をテスト・デバッグ中の Beta 段階です。大切なデータを整理する際は「安全コピー」モードでのご利用をおすすめします。",
+        devlog_4: "いつもこのツールをご愛用いただきありがとうございます！",
         vis_head: "これから描いている小さな計画",
         vis_1: "オフライン旅日記：撮影時刻と GPS 足跡から、旅の日ごとの静かな記録帳を自動編集。",
         vis_2: "完全ローカル家族タイムライン：クラウドへ一切送信せず、子どもの成長記録を端末内だけで整理。",
         vis_3: "さりげない Sahi マイクロアニメーション：整理の合間に少し心が和む表現を追加予定。",
         ct_mail: "メールで連絡",
+        faq_head: "よくある質問",
         q1_t: "本当に 100% オフラインで、写真は一切アップロードされませんか？",
         q1_d: "はい。索引作成、SHA-512 照合、無劣化回転、お気に入り、Sahi アシスタントまですべてお使いの PC 内で完結します。アカウント登録やデータ送信は一切ありません。",
         q_sha_t: "SHA-512 ハッシュ値とは何ですか？個人情報は含まれますか？",
@@ -1686,13 +1832,13 @@
         hero_note: "Windows 개인 무료 프리웨어 · 100% 로컬 오프라인 · 원본 화질 구독료 없음",
         hero_quote: "“클라우드 백업은 여전히 가치 있지만, 최상의 원본 화질을 지키고 싶은 마음만은 타협할 수 없습니다—가장 온전한 사진과 영상을 내 하드디스크에 차분히 보관하세요.”",
         hero_desc: "로컬 사진과 영상을 위해 다듬은 탐색 및 데이터 정리 도구입니다. SHA-512 해시값으로 파일 무결성을 검증하고 중복 백업을 줄이며, 사진과 영상의 방향을 무손실로 바로잡고, 타임라인과 오프라인 GPS 지도로 여러 카메라의 일상을 하나의 시간 흐름으로 모아줍니다.",
-        hero_cta_dl: "v2.12.7 무료 다운로드", hero_cta_view: "실제 화면 보기",
-        rel_summary: "v2.12.7 업데이트 노트 (2026-12-26)",
-        rel_1: "내 앨범 & 기본 앨범: 실행 시 기본 앨범에 바로 집중하며, 외장 하드를 분리해도 기록을 안전하게 유지합니다.",
-        rel_2: "즐겨찾기 전 과정 보호: F 키로 찜한 소중한 사진은 이름 변경과 정리 시에도 따라가며 중복 정리에서 우선 보호됩니다.",
-        rel_3: "필름스트립 고속 라이트박스: 하단 썸네일을 눌러 빠르게 훑고 전체 화면 감상, 정보 서랍, 슬라이드쇼를 지원합니다.",
-        rel_4: "무손실 회전 동기화 강화: 영상 회전 직후 Windows 탐색기 썸네일을 즉시 갱신하고 연타 방지 잠금을 적용했습니다.",
-        rel_5: "단일 파일 영구 캐시: Sahi 시작 화면과 AI 지연 로딩으로 두 번째 실행부터 빠르게 열립니다.",
+        hero_cta_dl: "v2.13.0 무료 다운로드", hero_cta_view: "실제 화면 보기",
+        rel_summary: "v2.13.0 업데이트 노트 (2026-12-27)",
+        rel_1: "개방형 4개 국어 지원(번체 중문/일본어/한국어/영어): 설정에서 전체 UI와 지도 지명을 즉시 전환하며 lang.json 직접 편집 가능.",
+        rel_2: "3D 지구본 모드 & GPS 지도: 지도 우측 상단 지구 아이콘으로 3D 지구본 전환, 표시 언어에 맞춰 국가·도시명 자동 연동.",
+        rel_3: "영상 AI 자동 회전: MP4/MOV 영상과 사진 모두 오프라인 AI 방향 판별 및 FFmpeg 없는 무손실 회전을 지원합니다.",
+        rel_4: "모바일 스크린샷 정리 추가: 중복 정리 4번째 규칙으로 실제 카메라 사진은 제외하고 즐겨찾기를 우선 보호합니다.",
+        rel_5: "사용성 전면 개선: Sahi 폴라로이드 시작 화면, 좌측 상단 Sahi 알림 일원화, 종료 전 확인 창 및 폴더 간 나란히 비교 지원.",
         ori_title: "왜 직접 정리 도구를 만들게 되었을까",
         ori_sub: "오랜 세월 하드디스크 속 사진을 정리하면서, 작지만 반복되는 피로감을 자주 마주했습니다.",
         o1_t: "가져오기가 성공해도 파일이 온전하다고 장담할 수 없음",
@@ -1737,19 +1883,26 @@
         dl_sub: "개인 사용자 무료(Freeware) · 무설치 포터블 · 광고 없음 · 로그인 없음 · 레지스트리 변경 없음.",
         dl_name: "Media Timeflow 포터블 단일 파일판 (Win64)",
         dl_desc: "GitHub Releases에서 안전하게 배포됩니다. 설정과 캐시가 모두 한 폴더 안에 깔끔히 저장됩니다.",
-        dl_btn: "ZIP 다운로드 (v2.12.7)", dl_gh: "GitHub Releases",
+        dl_btn: "ZIP 다운로드 (v2.13.0)", dl_gh: "GitHub Releases",
         dl_smart: "첫 실행 안내: 상용 코드 서명 인증서가 없는 개인 무료 프로젝트이므로 처음 실행 시 Windows SmartScreen 안내가 뜰 수 있습니다. ‘추가 정보 → 실행’을 눌러 실행하세요.",
-        st_1: "<strong>압축 파일 다운로드</strong>: <span class=\"code-inline\">MediaTimeflow_v2.12.7_Win64.zip</span> 파일을 내려받습니다.",
+        st_1: "<strong>압축 파일 다운로드</strong>: <span class=\"code-inline\">MediaTimeflow_v2.13.0_Win64.zip</span> 파일을 내려받습니다.",
         st_2: "<strong>전용 폴더에 압축 해제</strong>: <span class=\"code-inline\">D:\\MediaTimeflow\\</span> 같은 고정 폴더에 풀어 주세요. 설정 파일과 로컬 인덱스가 옆에 생성되므로 바탕화면에 실행 파일만 단독으로 두지 마세요.",
         st_3: "<strong>바탕화면 바로가기 만들기</strong>: <span class=\"code-inline\">MediaTimeflow.exe</span> 우클릭 → ‘보내기 → 바탕 화면(바로 가기 만들기)’. 추후 업데이트 시에도 실행 파일만 덮어쓰면 앨범과 즐겨찾기 기록이 그대로 유지됩니다.",
         col_title: "제작 노트 및 자주 묻는 질문",
+        about_head: "소개",
         col_p1: "Media Timeflow는 틈틈이 시간을 내어 차분히 다듬고 있는 독립 프로젝트입니다. 원하는 로컬 사진 정리 도구가 나타나기를 기다리기보다, 파일의 주권을 내 손에 되돌리고 사진 정리의 불안을 덜기 위해 직접 하나씩 채워 넣었습니다.",
         col_p2: "코드와 디자인, 그리고 늘 곁에서 지켜보는 고양이 한 마리가 함께 만든 작은 도구입니다. 주말의 시간을 조금 아껴 주었거나 덮어쓸 뻔한 소중한 사진 한 장을 지켜 냈다면 언제든 편하게 메일로 이야기를 들려주세요.",
+        devlog_head: "개발자 일지",
+        devlog_1: "일본과 한국은 지금 가장 좋아하는 여행지여서, 두 나라의 언어 지원부터 먼저 추가했습니다.",
+        devlog_2: "Antigravity에게 지도 모드를 3D 지구본 모드로 업그레이드해 달라고 소원을 빌었는데, 순식간에 완성되어 정말 신이 났습니다!",
+        devlog_3: "현재 여러 기능이 아직 내부 테스트 및 디버깅 중인 Beta 단계입니다. 중요한 자료를 정리할 때는 ‘안전 복사’ 모드로 작업하시길 권장합니다.",
+        devlog_4: "저희 프로그램을 아껴 주시고 사용해 주셔서 감사합니다!",
         vis_head: "앞으로 그려 가는 작은 계획",
         vis_1: "오프라인 여행기: 촬영 시간과 GPS 발자취를 엮어 날짜별 조용한 로컬 여행 기록으로 정리.",
         vis_2: "100% 로컬 가족 타임라인: 클라우드 업로드 없이 기기 안에서만 아이와 가족의 성장 기록을 모으기.",
         vis_3: "은은한 Sahi 마이크로 애니메이션: 사진 정리 시간을 조금 더 즐겁게 만들어 주는 소소한 반응.",
         ct_mail: "이메일 문의",
+        faq_head: "자주 묻는 질문",
         q1_t: "정말 100% 오프라인으로 동작하며 사진이 업로드되지 않나요?",
         q1_d: "네. 인덱싱, SHA-512 검증, 무손실 회전, 즐겨찾기, Sahi 도우미까지 모두 사용자 PC 안에서만 실행됩니다. 로그인이나 데이터 수집, 클라우드 전송이 전혀 없습니다.",
         q_sha_t: "SHA-512 해시값이 무엇인가요? 개인 정보가 담기나요?",
