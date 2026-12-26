@@ -222,29 +222,28 @@
     }
     .hero-photo-frame,
     .interlude-frame {
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      background: var(--frame-bg);
       box-shadow: var(--shadow);
+      cursor: zoom-in;
+      position: relative;
     }
-    .hero-photo-frame img {
+    .hero-photo-frame img,
+    .interlude-frame img {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
+      height: auto;
       display: block;
-      transition: filter 0.35s ease;
+      transition: transform 0.35s ease;
+    }
+    .hero-photo-frame:hover img,
+    .interlude-frame:hover img {
+      transform: scale(1.012);
     }
     .editorial-interlude {
       margin: 44px auto 0;
-      max-width: 820px;
-    }
-    .interlude-frame img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-      transition: filter 0.35s ease;
+      max-width: 880px;
     }
     .photo-cap {
       margin-top: 10px;
@@ -255,10 +254,6 @@
     }
     .editorial-interlude .photo-cap {
       text-align: center;
-    }
-    body[data-theme="dark"] .hero-photo-frame img,
-    body[data-theme="dark"] .interlude-frame img {
-      filter: brightness(0.84) contrast(1.04) saturate(0.92);
     }
     .hero-note {
       font-size: 12.5px;
@@ -434,7 +429,7 @@
       border-top: 1px solid var(--line);
     }
 
-    /* ── 4. 五件安靜做好的事（左精煉目錄 × 右實機截圖畫框） ── */
+    /* ── 4. 六件安靜做好的事（左精煉目錄 × 右實機截圖畫框） ── */
     .gallery-layout {
       display: grid;
       grid-template-columns: 340px minmax(0, 1fr);
@@ -888,10 +883,11 @@
         </div>
 
         <figure class="hero-visual">
-          <div class="hero-photo-frame">
-            <img src="images/hero_desk.jpg" alt="本機硬碟、時間流相片與離線地圖書桌意象" />
+          <div class="hero-photo-frame zoomable-shot" id="heroShotFrame" title="點擊放大檢視實機畫面">
+            <img src="screenshots/1.png" alt="Media Timeflow 實機畫面：離線時間軸與互動 GPS 地圖" />
+            <span class="shot-zoom-tip" data-i18n="shot_zoom">點擊放大</span>
           </div>
-          <figcaption class="photo-cap" data-i18n="hero_cap">本機硬碟 · 時間流 · 離線地圖</figcaption>
+          <figcaption class="photo-cap" data-i18n="hero_cap">實機畫面 · 離線時間軸與互動 GPS 地圖</figcaption>
         </figure>
       </div>
     </section>
@@ -933,20 +929,21 @@
         </p>
 
         <figure class="editorial-interlude">
-          <div class="interlude-frame">
-            <img src="images/craft_flatlay.jpg" alt="檢視原畫質、核對特徵碼與守護喜愛相片意象" />
+          <div class="interlude-frame zoomable-shot" id="originShotFrame" title="點擊放大檢視實機畫面">
+            <img src="screenshots/3-1.png" alt="Media Timeflow 實機畫面：我的相簿、實體磁碟目錄樹與地點定位" />
+            <span class="shot-zoom-tip" data-i18n="shot_zoom">點擊放大</span>
           </div>
-          <figcaption class="photo-cap" data-i18n="interlude_cap">逐張檢視、核對特徵碼、溫柔守護每一份喜愛原檔</figcaption>
+          <figcaption class="photo-cap" data-i18n="interlude_cap">實機畫面 · 我的相簿、實體資料夾樹與拍攝地點定位</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 3. 五件安靜做好的事（實機截圖展示） -->
+    <!-- 3. 六件安靜做好的事（實機截圖展示） -->
     <section class="section" id="features">
       <div class="container">
         <div class="sec-head">
           <div class="sec-num">02 / CRAFT</div>
-          <h2 class="sec-title" data-i18n="feat_title">五件安靜做好的事</h2>
+          <h2 class="sec-title" data-i18n="feat_title">六件安靜做好的事</h2>
           <p class="sec-sub" data-i18n="feat_sub">點選左側任一項目，右側切換對應的真實軟體畫面，點擊圖片可放大細看。</p>
         </div>
 
@@ -975,6 +972,11 @@
             <button type="button" class="feat-btn" data-feat="report" role="tab" aria-selected="false">
               <div class="feat-hd"><span class="feat-idx">05</span><h3 data-i18n="f5_t">先出藍圖報表，非破壞性可還原</h3></div>
               <p data-i18n="f5_d">歸檔、更名、清理與同步一律先預覽並留下 HTML 報表；標籤只存本機資料庫，清理僅進資源回收桶。</p>
+            </button>
+
+            <button type="button" class="feat-btn" data-feat="sahi" role="tab" aria-selected="false">
+              <div class="feat-hd"><span class="feat-idx">06</span><h3 data-i18n="f6_t">100% 離線 Sahi 相簿小助手</h3></div>
+              <p data-i18n="f6_d">不連雲端、不上傳任何相片。主動盤點超大體積影片、缺少日期的老照片與空間佔用排行，並支援自然語言找圖與一鍵滿版喜愛輪播。</p>
             </button>
           </div>
 
@@ -1132,20 +1134,20 @@
 
     const SHOTS = {
       zh: [
-        { key: "timeline", src: "screenshots/1.png", title: "01 · 離線時間軸與互動 GPS 地圖", note: "依年份時間尺瀏覽，右側即時顯示拍攝地點小地圖" },
-        { key: "sha",      src: "screenshots/2.png", title: "02 · SHA-512 特徵碼並排核對", note: "重複檔案清楚比對識別碼，同名異檔絕不誤蓋" },
-        { key: "rotate",   src: "screenshots/3-2.png", title: "03 · 離線 AI 角度判別與無損翻轉", note: "相片與影片原地改寫方向，不重壓畫質" },
+        { key: "timeline", src: "screenshots/1.png",   title: "01 · 離線時間軸與互動 GPS 地圖", note: "依年份時間尺瀏覽，右側即時顯示拍攝地點小地圖" },
+        { key: "sha",      src: "screenshots/2.png",   title: "02 · SHA-512 特徵碼並排核對", note: "重複檔案清楚比對識別碼，同名異檔絕不誤蓋" },
+        { key: "rotate",   src: "screenshots/3-2.png", title: "03 · 離線 AI 角度判別與無損翻轉", note: "相片與影片原地改寫方向，不重壓畫質並同步刷新縮圖" },
         { key: "lightbox", src: "screenshots/3-3.png", title: "04 · 滑動底片列快轉燈箱", note: "滿版呈現拍攝時間與地點，底部底片列快速瀏覽" },
-        { key: "report",   src: "screenshots/4.png", title: "05 · 匯入歸檔藍圖與完整 HTML 報表", note: "清楚交代每一筆特徵碼、略過項目與路徑" },
-        { key: "albums",   src: "screenshots/3-1.png", title: "附錄 · 我的相簿與實體磁碟樹狀瀏覽", note: "左側直覺切換實體資料夾、喜愛精選與地點定位" }
+        { key: "report",   src: "screenshots/4.png",   title: "05 · 匯入歸檔藍圖與完整 HTML 報表", note: "清楚交代每一筆特徵碼、略過項目與路徑" },
+        { key: "sahi",     src: "screenshots/5.jpg",   title: "06 · 100% 離線 Sahi 相簿小助手", note: "主動洞察大體積影片、無日期老照片與空間排行，支援自然語言找圖與喜愛輪播" }
       ],
       en: [
-        { key: "timeline", src: "screenshots/1.png", title: "01 · Offline Timeline & Interactive GPS Map", note: "Browse by date ruler with an instant local mini-map" },
-        { key: "sha",      src: "screenshots/2.png", title: "02 · SHA-512 Side-by-Side Verification", note: "Confirm exact content hashes before skipping duplicates" },
+        { key: "timeline", src: "screenshots/1.png",   title: "01 · Offline Timeline & Interactive GPS Map", note: "Browse by date ruler with an instant local mini-map" },
+        { key: "sha",      src: "screenshots/2.png",   title: "02 · SHA-512 Side-by-Side Verification", note: "Confirm exact content hashes before skipping duplicates" },
         { key: "rotate",   src: "screenshots/3-2.png", title: "03 · Optional Offline AI & Lossless Rotate", note: "In-place orientation fix for photos & videos without re-encoding" },
         { key: "lightbox", src: "screenshots/3-3.png", title: "04 · Filmstrip Scrubbing Lightbox", note: "Full-bleed viewing with date, location, and quick filmstrip" },
-        { key: "report",   src: "screenshots/4.png", title: "05 · Archive Blueprint & HTML Report", note: "Full transparency on every hash, skipped copy, and target path" },
-        { key: "albums",   src: "screenshots/3-1.png", title: "Extra · My Albums & Physical Folder Tree", note: "Switch freely between real folders, favorites, and GPS pins" }
+        { key: "report",   src: "screenshots/4.png",   title: "05 · Archive Blueprint & HTML Report", note: "Full transparency on every hash, skipped copy, and target path" },
+        { key: "sahi",     src: "screenshots/5.jpg",   title: "06 · 100% Offline Sahi Album Assistant", note: "Spots oversized videos, undated old photos, top storage files, and natural-language search" }
       ]
     };
 
@@ -1173,7 +1175,7 @@
         o4_t: "Cloud backups are reassuring, yet full-quality plans grow costly",
         o4_d: "Keeping compressed copies in the cloud makes a great safety net, but storing years of full-resolution photos and 4K videos online carries steep monthly fees—while local drives still lack a calm timeline and map viewer.",
         ori_bridge: "So we created Media Timeflow: no accounts, no cloud lock-in—just calm verification, organization, and care for your originals.",
-        feat_title: "Five things done quietly well",
+        feat_title: "Six things done quietly well",
         feat_sub: "Select any item on the left to inspect the actual application screen. Click the image to enlarge.",
         f1_t: "Offline Timeline & Interactive GPS Map",
         f1_d: "Keep original quality on your own disk without paying for higher cloud tiers. Revisit trips locally via a date ruler and mini-map, with one-click Google Maps lookup.",
@@ -1185,8 +1187,10 @@
         f4_d: "Scrub through the filmstrip at full bleed with date and location captions; starred favorites stay protected across every workflow.",
         f5_t: "Blueprint Reports & Non-Destructive Safety",
         f5_d: "Every archive, rename, cleanup, and sync previews first and writes an HTML report. Tags live in local SQLite; deletions only go to Recycle Bin.",
-        hero_cap: "Local drive · Timeline · Offline map",
-        interlude_cap: "Careful inspection, hash verification, and quiet care for every favorite original",
+        f6_t: "100% Offline Sahi Album Assistant",
+        f6_d: "Runs entirely on your PC with zero cloud uploads. Spots oversized videos, undated old photos, and top storage consumers—with natural-language filtering and one-click favorite slideshows.",
+        hero_cap: "Actual app screen · Offline Timeline & Interactive GPS Map",
+        interlude_cap: "Actual app screen · My Albums, Physical Folder Tree & GPS Location",
         shot_zoom: "Click to enlarge",
         dl_title: "Free Download & Clean Setup",
         dl_sub: "Freeware for personal use. Portable single package—no installer, no ads, no accounts, no registry edits.",
@@ -1247,6 +1251,13 @@
       curKey = key;
       const list = SHOTS[curLang] || SHOTS.zh;
       const item = list.find(x => x.key === key) || list[0];
+      shotImg.onerror = () => {
+        if (item.fallback && !shotImg.dataset.fbUsed) {
+          shotImg.dataset.fbUsed = "1";
+          shotImg.src = item.fallback;
+        }
+      };
+      shotImg.dataset.fbUsed = "";
       shotImg.src = item.src;
       shotImg.alt = item.title;
       shotTitle.textContent = item.title;
@@ -1256,9 +1267,10 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
-      shotStrip.innerHTML = list.map(s =>
-        `<button type="button" class="strip-thumb ${s.key === item.key ? "active" : ""}" data-skey="${s.key}" title="${s.title}"><img src="${s.src}" alt="${s.title}" /></button>`
-      ).join("");
+      shotStrip.innerHTML = list.map(s => {
+        const fbAttr = s.fallback ? ` onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${s.fallback}';}"` : "";
+        return `<button type="button" class="strip-thumb ${s.key === item.key ? "active" : ""}" data-skey="${s.key}" title="${s.title}"><img src="${s.src}" alt="${s.title}"${fbAttr} /></button>`;
+      }).join("");
     }
 
     shotStrip.addEventListener("click", e => {
@@ -1269,10 +1281,20 @@
       b.onclick = () => renderShot(b.dataset.feat);
     });
 
-    document.getElementById("shotFrame").onclick = () => {
-      imgModalPic.src = shotImg.src;
+    function openZoomModal(src, alt) {
+      if (!src) return;
+      imgModalPic.src = src;
+      imgModalPic.alt = alt || "Media Timeflow 實機放大預覽";
       imgModal.classList.add("open");
-    };
+    }
+
+    document.getElementById("shotFrame").onclick = () => openZoomModal(shotImg.currentSrc || shotImg.src, shotImg.alt);
+    document.querySelectorAll(".zoomable-shot").forEach(box => {
+      box.onclick = () => {
+        const im = box.querySelector("img");
+        if (im) openZoomModal(im.currentSrc || im.src, im.alt);
+      };
+    });
     imgModal.onclick = () => imgModal.classList.remove("open");
     document.addEventListener("keydown", e => { if (e.key === "Escape") imgModal.classList.remove("open"); });
 
