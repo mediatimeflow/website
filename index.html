@@ -815,16 +815,15 @@
       color: var(--ink);
     }
 
-    /* ── 6. 關於手札與常見問答 ── */
+    /* ── 5. 創作手札 ── */
     .colophon-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 52px;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
       align-items: start;
     }
     .faq-list {
-      position: sticky;
-      top: 84px;
+      max-width: 860px;
     }
     .note-prose p {
       font-size: 14.5px;
@@ -888,8 +887,6 @@
       text-align: right;
     }
     .devlog-box {
-      border-top: 1px solid var(--line);
-      padding-top: 18px;
       margin-bottom: 24px;
     }
     .devlog-box h4 {
@@ -980,18 +977,6 @@
       border-color: var(--accent);
     }
 
-    .faq-list {
-      position: sticky;
-      top: 84px;
-    }
-    .faq-head {
-      font-size: 12px;
-      font-family: var(--font-mono);
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
     .faq-card {
       padding: 4px 20px;
     }
@@ -1204,6 +1189,7 @@
         <a href="#support" data-i18n="nav_support">支援列表</a>
         <a href="#download" data-i18n="nav_dl">下載</a>
         <a href="#colophon" data-i18n="nav_notes">手札</a>
+        <a href="#faq" data-i18n="nav_faq">常見問答</a>
       </nav>
       <div class="nav-tools">
         <button type="button" class="nav-tool-btn" id="btnThemeToggle" title="切換象牙紙／暗房模式">暗房模式</button>
@@ -1532,12 +1518,12 @@
       </div>
     </section>
 
-    <!-- 6. 手札與問答（高度克制、保護隱私） -->
+    <!-- 5. 創作手札（高度克制、保護隱私） -->
     <section class="section tinted" id="colophon">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-num">05 / COLOPHON &amp; FAQ</div>
-          <h2 class="sec-title" data-i18n="col_title">創作手札與常見問答</h2>
+          <div class="sec-num">05 / COLOPHON</div>
+          <h2 class="sec-title" data-i18n="col_title">創作手札</h2>
         </div>
 
         <div class="colophon-grid">
@@ -1553,31 +1539,6 @@
                 </p>
                 <div class="sig-line">— Rex &amp; Miffy &amp; Sahi</div>
               </div>
-            </div>
-
-            <div class="devlog-box">
-              <h4 data-i18n="devlog_head">開發者日誌</h4>
-              <article class="devlog-entry">
-                <div class="devlog-date">2026/12/27 · v2.13.1</div>
-                <p data-i18n="devlog_new_1">這陣子的日常就是不斷地檢查 Bug、清理 Bug，再檢查、再清理……把每一個順手與安心的小細節逐一打磨到位。</p>
-                <p data-i18n="devlog_new_2">這版也更貼近 Timeflow 的核心精神——現在滑動地圖下方的旅程時間軸，相片與影片會在地圖上串出移動路徑，將每一趟旅行的足跡活生生展現在眼前。</p>
-                <div class="devlog-standing">
-                  <p data-i18n="devlog_3">目前程式諸多功能都還在內部測試除蟲中，屬於 Beta 階段；如果有重要資料要歸檔，建議用「安全複製」模式工作。</p>
-                  <p data-i18n="devlog_4">感謝您愛用我們這套工具程式！</p>
-                </div>
-                <div class="devlog-sig">— Rex</div>
-              </article>
-              <details class="devlog-archive">
-                <summary data-i18n="devlog_prev_sum">先前的開發者日誌（2026/12/26 · v2.13.0）</summary>
-                <div class="devlog-archive-list">
-                  <article class="devlog-entry">
-                    <div class="devlog-date">2026/12/26 · v2.13.0</div>
-                    <p data-i18n="devlog_1">日本和韓國是我目前最喜歡去旅行的國家，所以先增加這兩個地方的語系。</p>
-                    <p data-i18n="devlog_2">和 Antigravity 許願說，地圖模式想升級為地球模式，沒想到它一下就完成了，太令人感到興奮了！</p>
-                    <div class="devlog-sig">— Rex</div>
-                  </article>
-                </div>
-              </details>
             </div>
 
             <div class="vision-mini">
@@ -1596,9 +1557,44 @@
             </div>
           </div>
 
-          <div class="faq-list">
-            <h4 class="faq-head" data-i18n="faq_head">常見問答</h4>
-            <div class="devlog-entry faq-card">
+          <div class="devlog-box">
+            <h4 data-i18n="devlog_head">開發者日誌</h4>
+            <article class="devlog-entry">
+              <div class="devlog-date">2026/12/27 · v2.13.1</div>
+              <p data-i18n="devlog_new_1">這陣子的日常就是不斷地檢查 Bug、清理 Bug，再檢查、再清理……把每一個順手與安心的小細節逐一打磨到位。</p>
+              <p data-i18n="devlog_new_2">這版也更貼近 Timeflow 的核心精神——現在滑動地圖下方的旅程時間軸，相片與影片會在地圖上串出移動路徑，將每一趟旅行的足跡活生生展現在眼前。</p>
+              <div class="devlog-standing">
+                <p data-i18n="devlog_3">目前程式諸多功能都還在內部測試除蟲中，屬於 Beta 階段；如果有重要資料要歸檔，建議用「安全複製」模式工作。</p>
+                <p data-i18n="devlog_4">感謝您愛用我們這套工具程式！</p>
+              </div>
+              <div class="devlog-sig">— Rex</div>
+            </article>
+            <details class="devlog-archive">
+              <summary data-i18n="devlog_prev_sum">先前的開發者日誌（2026/12/26 · v2.13.0）</summary>
+              <div class="devlog-archive-list">
+                <article class="devlog-entry">
+                  <div class="devlog-date">2026/12/26 · v2.13.0</div>
+                  <p data-i18n="devlog_1">日本和韓國是我目前最喜歡去旅行的國家，所以先增加這兩個地方的語系。</p>
+                  <p data-i18n="devlog_2">和 Antigravity 許願說，地圖模式想升級為地球模式，沒想到它一下就完成了，太令人感到興奮了！</p>
+                  <div class="devlog-sig">— Rex</div>
+                </article>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 常見問答（獨立區塊） -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">06 / FAQ</div>
+          <h2 class="sec-title" data-i18n="faq_head">常見問答</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="devlog-entry faq-card">
             <details class="faq-item" open>
               <summary data-i18n="q1_t">真的完全離線、不會上傳我的照片嗎？</summary>
               <p data-i18n="q1_d">是的。所有相簿索引、SHA-512 特徵碼比對、無損翻轉、喜愛標記與 Sahi 小管家全數在您的電腦本機執行，沒有帳號登入，也不收集或上傳任何檔案與個資。</p>
@@ -1619,7 +1615,6 @@
               <summary data-i18n="q4_t">離線 AI 模組如何取得？個人資料、相片及影片會被上傳嗎？</summary>
               <p data-i18n="q4_d">所有 AI 模組（方向偵測與 RapidOCR）均由您在軟體「擴充模組管理」中自主選裝，絕不會私自背景下載，主程式亦未重打包第三方模型權重。模組安裝後即 100% 於您的電腦本機離線運算，全程不會上傳任何個人資料、相片或影片至雲端或外部伺服器；各開源模型之 MIT／Apache-2.0 授權與出處皆清楚列於「關於本程式」中。</p>
             </details>
-            </div>
           </div>
         </div>
       </div>
@@ -1697,7 +1692,7 @@
 
     const I18N = {
       en: {
-        nav_origin: "Origin", nav_feat: "Craft", nav_support: "Support", nav_dl: "Download", nav_notes: "Colophon",
+        nav_origin: "Origin", nav_feat: "Craft", nav_support: "Support", nav_dl: "Download", nav_notes: "Colophon", nav_faq: "FAQ",
         hero_note: "Free for personal use on Windows · 100% Local · Zero monthly rent for originals",
         hero_quote: "“Cloud backups are still worth having, yet original quality leaves no room for compromise—keep your fullest photos and videos safely on your own drive.”",
         hero_desc: "A local browsing and organization tool crafted for your photos and videos. Verify file integrity with SHA-512 hashes, eliminate duplicate backups, losslessly correct tilted photos and videos in place, and gather everyday shots from different cameras into one clear timeline and offline GPS map.",
@@ -1757,7 +1752,7 @@
         st_1: "<strong>Download the archive</strong>: grab <span class=\"code-inline\">MediaTimeflow_v2.13.1_Win64.zip</span>.",
         st_2: "<strong>Extract into a dedicated folder</strong>: e.g. <span class=\"code-inline\">D:\\MediaTimeflow\\</span>. Config and local index stay beside the executable—avoid placing the .exe directly on Desktop.",
         st_3: "<strong>Create a Desktop shortcut</strong>: right-click <span class=\"code-inline\">MediaTimeflow.exe</span> → Send to Desktop. Future upgrades simply replace the binary while keeping your history intact.",
-        col_title: "Colophon & FAQ",
+        col_title: "Colophon",
         about_head: "ABOUT US",
         col_p1: "Media Timeflow is an independent side project refined slowly in spare hours. Rather than waiting for the local photo organizer we wished existed, we started crafting one focused on file sovereignty and calm clarity.",
         col_p2: "Code, artwork, and one supervising cat—if this small tool saves your weekend or protects an irreplaceable photo, we would love to hear from you.",
@@ -1774,7 +1769,7 @@
         vis_2: "100% Local People Timeline: group cherished portraits entirely on-device without cloud uploads.",
         vis_3: "Subtle Sahi micro-animations to make organizing feel a little lighter.",
         ct_mail: "Send email",
-        faq_head: "FAQ",
+        faq_head: "Frequently Asked Questions",
         q1_t: "Is it truly 100% offline with zero uploads?",
         q1_d: "Yes. Indexing, SHA-512 verification, lossless rotation, favorites, and Sahi run completely locally on your PC. No login, no telemetry, no cloud transfer.",
         q_sha_t: "What is a SHA-512 hash? Does it store any personal data?",
@@ -1791,7 +1786,7 @@
         footer_legal: "Disclaimer: Independent freeware for personal use. All third-party OS, open-source project, and media format names belong to their respective owners."
       },
       ja: {
-        nav_origin: "きっかけ", nav_feat: "機能", nav_support: "対応形式", nav_dl: "ダウンロード", nav_notes: "あとがき",
+        nav_origin: "きっかけ", nav_feat: "機能", nav_support: "対応形式", nav_dl: "ダウンロード", nav_notes: "あとがき", nav_faq: "Q&A",
         hero_note: "Windows 個人向けフリーウェア · 100% ローカル動作 · オリジナル画質に月額不要",
         hero_quote: "「クラウドバックアップは今も大切です。ただ、最高の画質を残したい気持ちだけは妥協できない——いちばん完全な写真と動画を、自分のハードディスクにきちんと残そう。」",
         hero_desc: "ローカルの写真と動画のために仕上げた閲覧・データ整理ツールです。SHA-512 ハッシュ値でファイルの完全性を検証し、重複バックアップを防ぎ、写真と動画の向きを無劣化で補正。時間軸とオフライン GPS マップで、さまざまなカメラの日常を一本の流れに束ねます。",
@@ -1851,7 +1846,7 @@
         st_1: "<strong>ZIP をダウンロード</strong>：<span class=\"code-inline\">MediaTimeflow_v2.13.1_Win64.zip</span> を取得します。",
         st_2: "<strong>専用フォルダに展開</strong>：<span class=\"code-inline\">D:\\MediaTimeflow\\</span> などの固定フォルダへ展開してください。設定ファイルと索引が隣に作られるため、デスクトップ直置きは避けるのがおすすめです。",
         st_3: "<strong>デスクトップにショートカットを作成</strong>：<span class=\"code-inline\">MediaTimeflow.exe</span> を右クリック →「送る → デスクトップ（ショートカットを作成）」。将来の更新も実行ファイルを上書きするだけで履歴と設定を保てます。",
-        col_title: "制作メモとよくある質問",
+        col_title: "制作メモ",
         about_head: "私たちについて",
         col_p1: "Media Timeflow は、余暇の時間を使って少しずつ磨き上げている独立した小さなツールです。理想のローカル写真整理ソフトが現れるのを待つのではなく、ファイルの主権を手元に取り戻し、写真整理の不安をなくすために一つひとつ丁寧に形にしました。",
         col_p2: "プログラム、デザイン、そしていつも隣で見守る一匹の猫から生まれた作品です。週末の時間を少し節約できたり、大切な一枚を上書きから守れたりしたなら、ぜひ気軽にメールでお知らせください。",
@@ -1885,7 +1880,7 @@
         footer_legal: "免責事項：本ソフトは個人利用向けの独立フリーウェアです。ページ内に記載された OS・オープンソースプロジェクト・メディア形式の名称は各権利者に帰属します。"
       },
       ko: {
-        nav_origin: "시작", nav_feat: "기능", nav_support: "지원 목록", nav_dl: "다운로드", nav_notes: "제작 노트",
+        nav_origin: "시작", nav_feat: "기능", nav_support: "지원 목록", nav_dl: "다운로드", nav_notes: "제작 노트", nav_faq: "FAQ",
         hero_note: "Windows 개인 무료 프리웨어 · 100% 로컬 오프라인 · 원본 화질 구독료 없음",
         hero_quote: "“클라우드 백업은 여전히 가치 있지만, 최상의 원본 화질을 지키고 싶은 마음만은 타협할 수 없습니다—가장 온전한 사진과 영상을 내 하드디스크에 차분히 보관하세요.”",
         hero_desc: "로컬 사진과 영상을 위해 다듬은 탐색 및 데이터 정리 도구입니다. SHA-512 해시값으로 파일 무결성을 검증하고 중복 백업을 줄이며, 사진과 영상의 방향을 무손실로 바로잡고, 타임라인과 오프라인 GPS 지도로 여러 카메라의 일상을 하나의 시간 흐름으로 모아줍니다.",
@@ -1945,7 +1940,7 @@
         st_1: "<strong>압축 파일 다운로드</strong>: <span class=\"code-inline\">MediaTimeflow_v2.13.1_Win64.zip</span> 파일을 내려받습니다.",
         st_2: "<strong>전용 폴더에 압축 해제</strong>: <span class=\"code-inline\">D:\\MediaTimeflow\\</span> 같은 고정 폴더에 풀어 주세요. 설정 파일과 로컬 인덱스가 옆에 생성되므로 바탕화면에 실행 파일만 단독으로 두지 마세요.",
         st_3: "<strong>바탕화면 바로가기 만들기</strong>: <span class=\"code-inline\">MediaTimeflow.exe</span> 우클릭 → ‘보내기 → 바탕 화면(바로 가기 만들기)’. 추후 업데이트 시에도 실행 파일만 덮어쓰면 앨범과 즐겨찾기 기록이 그대로 유지됩니다.",
-        col_title: "제작 노트 및 자주 묻는 질문",
+        col_title: "제작 노트",
         about_head: "소개",
         col_p1: "Media Timeflow는 틈틈이 시간을 내어 차분히 다듬고 있는 독립 프로젝트입니다. 원하는 로컬 사진 정리 도구가 나타나기를 기다리기보다, 파일의 주권을 내 손에 되돌리고 사진 정리의 불안을 덜기 위해 직접 하나씩 채워 넣었습니다.",
         col_p2: "코드와 디자인, 그리고 늘 곁에서 지켜보는 고양이 한 마리가 함께 만든 작은 도구입니다. 주말의 시간을 조금 아껴 주었거나 덮어쓸 뻔한 소중한 사진 한 장을 지켜 냈다면 언제든 편하게 메일로 이야기를 들려주세요.",
