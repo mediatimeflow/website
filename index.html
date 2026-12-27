@@ -955,20 +955,8 @@
       display: grid;
       gap: 12px;
     }
-    .devlog-footer {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-top: 1px dashed var(--line-strong);
-      font-size: 13px;
-      line-height: 1.78;
-      color: var(--ink-muted);
-    }
-    .devlog-footer p {
-      margin-bottom: 8px;
-    }
-    .devlog-footer p:last-child {
-      margin-bottom: 0;
-      color: var(--ink-sub);
+    .devlog-standing {
+      margin-top: 14px;
     }
     .contact-row {
       display: flex;
@@ -1573,23 +1561,23 @@
                 <div class="devlog-date">2026/12/27 · v2.13.1</div>
                 <p data-i18n="devlog_new_1">這陣子的日常就是不斷地檢查 Bug、清理 Bug，再檢查、再清理……把每一個順手與安心的小細節逐一打磨到位。</p>
                 <p data-i18n="devlog_new_2">這版也更貼近 Timeflow 的核心精神——現在滑動地圖下方的旅程時間軸，相片與影片會在地圖上串出移動路徑，將每一趟旅行的足跡活生生展現在眼前。</p>
+                <div class="devlog-standing">
+                  <p data-i18n="devlog_3">目前程式諸多功能都還在內部測試除蟲中，屬於 Beta 階段；如果有重要資料要歸檔，建議用「安全複製」模式工作。</p>
+                  <p data-i18n="devlog_4">感謝您愛用我們這套工具程式！</p>
+                </div>
                 <div class="devlog-sig">— Rex</div>
               </article>
               <details class="devlog-archive">
-                <summary data-i18n="devlog_prev_sum">先前的開發者日誌（2026/12/27 · v2.13.0）</summary>
+                <summary data-i18n="devlog_prev_sum">先前的開發者日誌（2026/12/26 · v2.13.0）</summary>
                 <div class="devlog-archive-list">
                   <article class="devlog-entry">
-                    <div class="devlog-date">2026/12/27 · v2.13.0</div>
+                    <div class="devlog-date">2026/12/26 · v2.13.0</div>
                     <p data-i18n="devlog_1">日本和韓國是我目前最喜歡去旅行的國家，所以先增加這兩個地方的語系。</p>
                     <p data-i18n="devlog_2">和 Antigravity 許願說，地圖模式想升級為地球模式，沒想到它一下就完成了，太令人感到興奮了！</p>
                     <div class="devlog-sig">— Rex</div>
                   </article>
                 </div>
               </details>
-              <div class="devlog-footer">
-                <p data-i18n="devlog_3">目前程式諸多功能都還在內部測試除蟲中，屬於 Beta 階段；如果有重要資料要歸檔，建議用「安全複製」模式工作。</p>
-                <p data-i18n="devlog_4">感謝您愛用我們這套工具程式！</p>
-              </div>
             </div>
 
             <div class="vision-mini">
@@ -1776,7 +1764,7 @@
         devlog_head: "DEVELOPER LOG",
         devlog_new_1: "Lately it has been an endless rhythm of hunting bugs, squashing bugs, hunting again, squashing again—quietly polishing every small detail so the whole app feels calm and dependable.",
         devlog_new_2: "And in the true spirit of Timeflow, photos and videos on the map now trace live movement paths as you scrub through time, bringing every journey's footsteps to life.",
-        devlog_prev_sum: "Earlier developer log (2026/12/27 · v2.13.0)",
+        devlog_prev_sum: "Earlier developer log (2026/12/26 · v2.13.0)",
         devlog_1: "Japan and South Korea are my favorite travel destinations right now, so I added Japanese and Korean language support first.",
         devlog_2: "I made a wish to Antigravity to upgrade Map View into a 3D Globe mode—and before I knew it, it came to life right away. What an exciting moment!",
         devlog_3: "Many features are still being tested and refined in this Public Beta stage. When archiving important photos or videos, I recommend using Safe Copy mode.",
@@ -1870,7 +1858,7 @@
         devlog_head: "開発者ログ",
         devlog_new_1: "ここ最近は、バグを見つけては直し、また見つけては直す……そんな地道な繰り返しのなかで、使い心地と安心感の細部を一つひとつ磨き上げました。",
         devlog_new_2: "Timeflow ならではの核となる発想もさらに深まり、マップ上で写真と動画を辿ると移動経路が浮かび上がり、旅の足跡がそのまま目の前に広がります。",
-        devlog_prev_sum: "過去の開発者ログ（2026/12/27 · v2.13.0）",
+        devlog_prev_sum: "過去の開発者ログ（2026/12/26 · v2.13.0）",
         devlog_1: "日本と韓国は今いちばん好きな旅行先なので、まずこの 2 つの言語対応から追加しました。",
         devlog_2: "Antigravity に「マップ表示を 3D 地球モードへ進化させたい」とお願いしたところ、あっという間に実現してくれて本当にワクワクしました！",
         devlog_3: "現在も多くの機能をテスト・デバッグ中の Beta 段階です。大切なデータを整理する際は「安全コピー」モードでのご利用をおすすめします。",
@@ -1964,7 +1952,7 @@
         devlog_head: "개발자 일지",
         devlog_new_1: "요즘은 버그를 찾고, 고치고, 다시 찾고 고치는 일의 연속이었습니다. 손에 익고 안심되는 작은 디테일까지 하나씩 차분히 다듬었습니다.",
         devlog_new_2: "Timeflow의 핵심 정신에도 한 걸음 더 가까워졌습니다. 이제 지도 위에서 사진과 영상을 따라가면 이동 경로가 이어지며 여행의 발자취가 눈앞에 생생히 펼쳐집니다.",
-        devlog_prev_sum: "이전 개발자 일지 (2026/12/27 · v2.13.0)",
+        devlog_prev_sum: "이전 개발자 일지 (2026/12/26 · v2.13.0)",
         devlog_1: "일본과 한국은 지금 가장 좋아하는 여행지여서, 두 나라의 언어 지원부터 먼저 추가했습니다.",
         devlog_2: "Antigravity에게 지도 모드를 3D 지구본 모드로 업그레이드해 달라고 소원을 빌었는데, 순식간에 완성되어 정말 신이 났습니다!",
         devlog_3: "현재 여러 기능이 아직 내부 테스트 및 디버깅 중인 Beta 단계입니다. 중요한 자료를 정리할 때는 ‘안전 복사’ 모드로 작업하시길 권장합니다.",
