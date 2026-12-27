@@ -114,11 +114,12 @@
     }
     .nav-inner {
       position: relative;
+      max-width: 1080px;
       height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
     .brand {
       display: inline-flex;
@@ -127,6 +128,8 @@
       font-weight: 600;
       font-size: 14.5px;
       letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-icon-wrap {
       position: relative;
@@ -280,26 +283,32 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 20px;
       font-size: 13.5px;
       color: var(--ink-sub);
+      min-width: 0;
     }
     .nav-links a {
       position: relative;
       padding: 4px 0;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: color 0.16s ease;
     }
     .nav-links a:hover { color: var(--accent); }
     .nav-tools {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       font-size: 12.5px;
       color: var(--ink-muted);
+      flex-shrink: 0;
     }
     .nav-tool-btn {
       padding: 4px 8px;
       border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: color 0.15s ease, background 0.15s ease;
     }
     .nav-tool-btn:hover {
@@ -314,6 +323,8 @@
       border: 1px solid var(--line-strong);
       border-radius: 6px;
       padding: 4px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       outline: none;
       transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -1152,6 +1163,11 @@
       border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links { gap: 14px; font-size: 13px; }
+      .brand-ver { display: none; }
     }
 
     @media (max-width: 860px) {
