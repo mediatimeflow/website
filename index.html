@@ -534,9 +534,11 @@
       cursor: zoom-in;
       position: relative;
     }
-    .shot-frame img {
+    .shot-frame img,
+    .shot-frame video {
+      display: block;
       width: 100%;
-      aspect-ratio: 1120 / 665;
+      aspect-ratio: 1120 / 666;
       object-fit: contain;
       background: var(--frame-bg);
       transition: opacity 0.22s ease;
@@ -557,6 +559,11 @@
       padding: 3px 10px;
       border-radius: 999px;
       letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    @keyframes demoPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
     .demo-live-dot {
       width: 6px;
@@ -564,6 +571,66 @@
       border-radius: 50%;
       background: #f59e0b;
       box-shadow: 0 0 6px #f59e0b;
+      animation: demoPulse 1.8s ease-in-out infinite;
+    }
+    .shot-frame.is-paused .demo-live-dot {
+      animation: none;
+      opacity: 0.45;
+      box-shadow: none;
+    }
+    .demo-play-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 15, 18, 0.84);
+      color: #fef3c7;
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 3;
+    }
+    .shot-frame.is-paused .demo-play-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .demo-play-overlay:hover {
+      background: rgba(24, 24, 28, 0.94);
+      transform: translate(-50%, -50%) scale(1.03);
+    }
+    .demo-play-tri { font-size: 12px; color: #f59e0b; }
+    .demo-ctrl-btn {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #efece6;
+      background: rgba(15, 15, 18, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      z-index: 3;
+    }
+    .demo-ctrl-btn:hover {
+      background: rgba(15, 15, 18, 0.92);
+      border-color: rgba(245, 158, 11, 0.6);
     }
     .shot-zoom-tip {
       position: absolute;
@@ -576,6 +643,23 @@
       padding: 4px 10px;
       border-radius: 999px;
       letter-spacing: 0.04em;
+      z-index: 2;
+    }
+    .demo-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .demo-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      transition: width 0.08s linear;
     }
     .shot-caption {
       margin-top: 14px;
@@ -792,13 +876,35 @@
       cursor: zoom-out;
     }
     .img-modal.open { display: flex; }
-    .img-modal img {
+    .img-modal img,
+    .img-modal video {
       max-width: 94vw;
       max-height: 90vh;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      background: #0f0f12;
     }
+    .img-modal video { cursor: auto; }
+    .img-modal [hidden] { display: none; }
+    .img-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      line-height: 1;
+      color: #f4f2ee;
+      background: rgba(24, 24, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+    .img-modal-close:hover { background: rgba(44, 44, 52, 0.95); }
 
     @media (max-width: 1020px) {
       .nav-links { gap: 14px; font-size: 13px; }
@@ -810,7 +916,11 @@
         grid-template-columns: 1fr;
       }
       .support-row { gap: 10px; }
-      .frame-col { position: static; }
+      .frame-col {
+        position: static;
+        order: -1;
+        scroll-margin-top: 76px;
+      }
       .hero { padding: 62px 0 54px; }
       .section { padding: 60px 0; }
     }
@@ -988,11 +1098,28 @@
             </button>
           </div>
 
-          <div class="frame-col">
+          <div class="frame-col" id="demoFrameCol">
             <div class="shot-frame" id="shotFrame" title="點擊放大檢視實機操作動畫" data-i18n-title="tip_zoom">
-              <img id="shotImg" src="demos/demo_01_sovereignty.webp" alt="Media Timeflow v2.14 實機操作動畫演示" />
+              <video
+                id="shotVideo"
+                src="demos/demo_01_sovereignty.mp4"
+                poster="demos/demo_01_sovereignty_poster.jpg"
+                autoplay
+                loop
+                muted
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                aria-label="Media Timeflow v2.14 實機操作動畫演示"
+              ></video>
               <span class="demo-live-badge"><span class="demo-live-dot" aria-hidden="true"></span><span data-i18n="demo_badge">實機操作演示</span></span>
+              <button type="button" class="demo-play-overlay" id="demoPlayOverlay" aria-label="播放實機操作動畫">
+                <span class="demo-play-tri" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg></span>
+                <span id="demoPlayLabel">點擊播放</span>
+              </button>
+              <button type="button" class="demo-ctrl-btn" id="demoToggleBtn" aria-label="暫停／播放"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.7"/><rect x="7" y="1.5" width="3" height="9" rx="0.7"/></svg></button>
               <span class="shot-zoom-tip" data-i18n="shot_zoom">點擊放大</span>
+              <div class="demo-progress" aria-hidden="true"><div class="demo-progress-bar" id="demoProgressBar"></div></div>
             </div>
             <div class="shot-caption">
               <strong id="shotTitle"></strong>
@@ -1269,7 +1396,9 @@
   </footer>
 
   <div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="實機畫面放大預覽">
+    <button type="button" class="img-modal-close" id="imgModalClose" aria-label="關閉">&times;</button>
     <img id="imgModalPic" src="" alt="Media Timeflow 實機放大預覽" />
+    <video id="imgModalVid" autoplay loop muted playsinline webkit-playsinline controls hidden></video>
   </div>
 
   <script>
@@ -1282,32 +1411,32 @@
 
     const DEMOS = {
       zh: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 整齊資料夾", title: "01 · 整齊資料夾 × 安心 5 步驟（選取 → 規則 → 分析 → 執行 → 報表）", note: "實機演練完整 5 步驟：先看容量、選日期命名規則、逐檔比對自動跳過重複、安全複製執行並留下永久 HTML 報告。" },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 智慧整理", title: "02 · 全新「智慧整理」5 步驟（選取 → 主題 → 並排預覽 → 執行 → 報表）", note: "來源硬碟完全不動；AI 幫你找出歪斜照片並排預覽「目前 → 轉正後」，無損轉正且不怕跟舊硬碟重複，隨時可復原。" },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 地名找圖", title: "03 · 上方時間尺 × 古宇利島・東京・香港・澳門・首爾・雪梨跨年找圖", note: "上方時間尺一眼看見歷年出遊高峰，輸入古宇利島、東京、香港、雪梨等地名即可用 1～25 公里找回歷次旅程。" },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D 地球足跡", title: "04 · 3D 地球三級足跡 × 旅途路線 × 附近景點一鍵加標籤", note: "在 3D 地球依「國家 → 城市 → 行政區」層層展開台灣、日本、南韓、香港、澳門、澳洲足跡，小地圖下方點一下即可加景點標籤。" },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi 小管家", title: "05 · 本機選裝 AI × 100% 離線 Sahi 相簿小管家", note: "賞圖、查看開源模型與找 Sahi 聊天全在本機完成不上傳；說白話就能秒找大型影片、旅遊足跡與智慧整理。" }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 整齊資料夾", title: "01 · 整齊資料夾 × 安心 5 步驟（選取 → 規則 → 分析 → 執行 → 報表）", note: "實機演練完整 5 步驟：先看容量、選日期命名規則、逐檔比對自動跳過重複、安全複製執行並留下永久 HTML 報告。" },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 智慧整理", title: "02 · 全新「智慧整理」5 步驟（選取 → 主題 → 並排預覽 → 執行 → 報表）", note: "來源硬碟完全不動；AI 幫你找出歪斜照片並排預覽「目前 → 轉正後」，無損轉正且不怕跟舊硬碟重複，隨時可復原。" },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 地名找圖", title: "03 · 上方時間尺 × 古宇利島・東京・香港・澳門・首爾・雪梨跨年找圖", note: "上方時間尺一眼看見歷年出遊高峰，輸入古宇利島、東京、香港、雪梨等地名即可用 1～25 公里找回歷次旅程。" },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D 地球足跡", title: "04 · 3D 地球三級足跡 × 旅途路線 × 附近景點一鍵加標籤", note: "在 3D 地球依「國家 → 城市 → 行政區」層層展開台灣、日本、南韓、香港、澳門、澳洲足跡，小地圖下方點一下即可加景點標籤。" },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi 小管家", title: "05 · 本機選裝 AI × 100% 離線 Sahi 相簿小管家", note: "賞圖、查看開源模型與找 Sahi 聊天全在本機完成不上傳；說白話就能秒找大型影片、旅遊足跡與智慧整理。" }
       ],
       en: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 Tidy Folders", title: "01 · Neat Folders & Safe 5-Step Flow (Pick → Rule → Check → Run → Report)", note: "See all 5 live steps: check drive space, pick date-based names, skip duplicate files, copy safely, and save an easy-to-read HTML report." },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 Smart Organize", title: "02 · Smart Organize: Fix Sideways Photos Without Breaking Old Backups", note: "Your old drives stay untouched. Preview sideways photos side-by-side, rotate them with zero quality loss, and undo anytime." },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 Place Search", title: "03 · Time Bar & Place Search (Kouri Island, Tokyo, Hong Kong, Seoul & Sydney)", note: "See your busiest travel years on the top time bar, then type a place name to find every photo taken within 1–25 km across all years." },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D Travel Globe", title: "04 · 3D Globe Travel Map & One-Click Spot Tags", note: "Explore trips step by step (Country → City → Area) across Taiwan, Japan, Korea, Hong Kong, Macau & Australia, and tag nearby spots in one click." },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi Helper", title: "05 · Local Optional AI & 100% Offline Sahi Helper", note: "Nothing is uploaded. Check open-source AI add-ons and ask Sahi in plain words to find large videos, travel maps, or tilted photos." }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 Tidy Folders", title: "01 · Neat Folders & Safe 5-Step Flow (Pick → Rule → Check → Run → Report)", note: "See all 5 live steps: check drive space, pick date-based names, skip duplicate files, copy safely, and save an easy-to-read HTML report." },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 Smart Organize", title: "02 · Smart Organize: Fix Sideways Photos Without Breaking Old Backups", note: "Your old drives stay untouched. Preview sideways photos side-by-side, rotate them with zero quality loss, and undo anytime." },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 Place Search", title: "03 · Time Bar & Place Search (Kouri Island, Tokyo, Hong Kong, Seoul & Sydney)", note: "See your busiest travel years on the top time bar, then type a place name to find every photo taken within 1–25 km across all years." },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D Travel Globe", title: "04 · 3D Globe Travel Map & One-Click Spot Tags", note: "Explore trips step by step (Country → City → Area) across Taiwan, Japan, Korea, Hong Kong, Macau & Australia, and tag nearby spots in one click." },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi Helper", title: "05 · Local Optional AI & 100% Offline Sahi Helper", note: "Nothing is uploaded. Check open-source AI add-ons and ask Sahi in plain words to find large videos, travel maps, or tilted photos." }
       ],
       ja: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 きれいな整理", title: "01 · ずっと分かりやすいフォルダ整理（選択 → ルール → 確認 → 実行 → 結果）", note: "容量チェック・日付リネーム・重複スキップ・安全コピー・いつでも開ける HTML レポートまでの5ステップです。" },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 スマート整理", title: "02 · 傾いた写真を直しても旧バックアップと重複しない 5ステップ", note: "元のディスクは一切触りません。傾いた写真を並べて確認し画質そのまま回転、いつでも元に戻せます。" },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 地名で探す", title: "03 · 上部時間バー × 古宇利島・東京・香港・マカオ・ソウル・シドニー検索", note: "時間バーでよく旅した年を眺め、古宇利島・東京・香港・シドニーなどの地名で 1〜25 km の写真を年をまたいで一発検索。" },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D地球マップ", title: "04 · 3D地球の3段階旅マップ × ルート表示 × 周辺スポットタグ付け", note: "台湾・日本・韓国・香港・マカオ・豪州を「国 → 都市 → エリア」でたどり、ミニ地図の下からワンクリックでタグ追加。" },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi 助手", title: "05 · ローカル選配 AI × 100% オフラインの Sahi アシスタント", note: "写真は一切アップロードしません。大きな動画探しや旅マップへの案内まで、ふだんの言葉で PC 内だけで完結します。" }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 きれいな整理", title: "01 · ずっと分かりやすいフォルダ整理（選択 → ルール → 確認 → 実行 → 結果）", note: "容量チェック・日付リネーム・重複スキップ・安全コピー・いつでも開ける HTML レポートまでの5ステップです。" },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 スマート整理", title: "02 · 傾いた写真を直しても旧バックアップと重複しない 5ステップ", note: "元のディスクは一切触りません。傾いた写真を並べて確認し画質そのまま回転、いつでも元に戻せます。" },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 地名で探す", title: "03 · 上部時間バー × 古宇利島・東京・香港・マカオ・ソウル・シドニー検索", note: "時間バーでよく旅した年を眺め、古宇利島・東京・香港・シドニーなどの地名で 1〜25 km の写真を年をまたいで一発検索。" },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D地球マップ", title: "04 · 3D地球の3段階旅マップ × ルート表示 × 周辺スポットタグ付け", note: "台湾・日本・韓国・香港・マカオ・豪州を「国 → 都市 → エリア」でたどり、ミニ地図の下からワンクリックでタグ追加。" },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi 助手", title: "05 · ローカル選配 AI × 100% オフラインの Sahi アシスタント", note: "写真は一切アップロードしません。大きな動画探しや旅マップへの案内まで、ふだんの言葉で PC 内だけで完結します。" }
       ],
       ko: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 깔끔한 폴더", title: "01 · 오래 지나도 한눈에 보이는 폴더 정리 (선택 → 규칙 → 확인 → 실행 → 보고서)", note: "용량 확인, 날짜별 이름 정리, 중복 건너뛰기, 안전 복사와 언제든 열어보는 HTML 보고서까지의 5단계입니다." },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 스마트 정리", title: "02 · 기울어진 사진을 돌려도 옛 백업과 겹치지 않는 5단계", note: "원본 드라이브는 건드리지 않아요. 기울어진 사진을 나란히 보고 화질 손상 없이 돌리며 언제든 되돌릴 수 있습니다." },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 장소 검색", title: "03 · 상단 시간 바 × 코우리섬·도쿄·홍콩·마카오·서울·시드니 추억 찾기", note: "상단 시간 바로 여행이 많았던 해를 보고, 장소 이름과 1~25 km 범위로 여러 해의 사진을 한꺼번에 모아 봅니다." },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D 지구본", title: "04 · 3D 지구본 3단계 여행 지도 × 이동 경로 × 주변 명소 원클릭 태그", note: "대만·일본·한국·홍콩·마카오·호주 여행을 국가 → 도시 → 지역 순으로 펼쳐 보고 미니 지도 아래 명소를 바로 태그합니다." },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi 도우미", title: "05 · 로컬 선택형 AI × 100% 오프라인 Sahi 도우미", note: "사진 업로드는 전혀 없어요. 대용량 영상 찾기나 여행 지도 이동도 편한 말로 내 PC에서 바로 해결합니다." }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 깔끔한 폴더", title: "01 · 오래 지나도 한눈에 보이는 폴더 정리 (선택 → 규칙 → 확인 → 실행 → 보고서)", note: "용량 확인, 날짜별 이름 정리, 중복 건너뛰기, 안전 복사와 언제든 열어보는 HTML 보고서까지의 5단계입니다." },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 스마트 정리", title: "02 · 기울어진 사진을 돌려도 옛 백업과 겹치지 않는 5단계", note: "원본 드라이브는 건드리지 않아요. 기울어진 사진을 나란히 보고 화질 손상 없이 돌리며 언제든 되돌릴 수 있습니다." },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 장소 검색", title: "03 · 상단 시간 바 × 코우리섬·도쿄·홍콩·마카오·서울·시드니 추억 찾기", note: "상단 시간 바로 여행이 많았던 해를 보고, 장소 이름과 1~25 km 범위로 여러 해의 사진을 한꺼번에 모아 봅니다." },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D 지구본", title: "04 · 3D 지구본 3단계 여행 지도 × 이동 경로 × 주변 명소 원클릭 태그", note: "대만·일본·한국·홍콩·마카오·호주 여행을 국가 → 도시 → 지역 순으로 펼쳐 보고 미니 지도 아래 명소를 바로 태그합니다." },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi 도우미", title: "05 · 로컬 선택형 AI × 100% 오프라인 Sahi 도우미", note: "사진 업로드는 전혀 없어요. 대용량 영상 찾기나 여행 지도 이동도 편한 말로 내 PC에서 바로 해결합니다." }
       ]
     };
 
@@ -1643,12 +1772,20 @@
     let curLang = "zh";
     let curKey = "sovereignty";
 
-    const shotImg = document.getElementById("shotImg");
+    const demoFrameCol = document.getElementById("demoFrameCol");
+    const shotFrame = document.getElementById("shotFrame");
+    const shotVideo = document.getElementById("shotVideo");
+    const demoPlayOverlay = document.getElementById("demoPlayOverlay");
+    const demoPlayLabel = document.getElementById("demoPlayLabel");
+    const demoToggleBtn = document.getElementById("demoToggleBtn");
+    const demoProgressBar = document.getElementById("demoProgressBar");
     const shotTitle = document.getElementById("shotTitle");
     const shotNote = document.getElementById("shotNote");
     const shotStrip = document.getElementById("shotStrip");
     const imgModal = document.getElementById("imgModal");
+    const imgModalClose = document.getElementById("imgModalClose");
     const imgModalPic = document.getElementById("imgModalPic");
+    const imgModalVid = document.getElementById("imgModalVid");
     const sahiBubble = document.getElementById("sahiBubble");
     const sahiBubbleText = document.getElementById("sahiBubbleText");
     const sahiBubbleClose = document.getElementById("sahiBubbleClose");
@@ -1664,6 +1801,7 @@
         switched: "已切換為繁體中文。你好，我是 Sahi。",
         copiedEmail: "已複製信箱：support@mediatimeflow.com，歡迎隨時寫信聊聊。",
         zoomAlt: "Media Timeflow v2.14 實機放大預覽",
+        tapToPlay: "點擊播放",
         greetMorning: "早安，我是 Sahi。v2.14 新增了跨碟認親「智慧整理」與景點標籤，一起把相簿整理得清清爽爽吧。",
         greetAfternoon: "午安，我是 Sahi。點點看下方的實機操作步驟動畫，看看古宇利島、東京、首爾、香港、澳門與澳洲雪梨的相簿整理效果吧。",
         greetEvening: "晚安，我是 Sahi。今天拍的照片都好好留在自己硬碟裡了嗎？我都在本機陪你整理。",
@@ -1680,6 +1818,7 @@
         switched: "Switched to English. Hi, I'm Sahi.",
         copiedEmail: "Copied support@mediatimeflow.com — feel free to say hello anytime.",
         zoomAlt: "Media Timeflow v2.14 enlarged preview",
+        tapToPlay: "Tap to play",
         greetMorning: "Good morning, I'm Sahi. v2.14 adds Smart Organize and one-click nearby spot tags!",
         greetAfternoon: "Good afternoon, I'm Sahi. Scroll down to watch short demos from Kouri Island, Tokyo, Seoul, Hong Kong, Macau, Australia & Taiwan.",
         greetEvening: "Good evening, I'm Sahi. Your photos stay right on your own drive—zero uploads, calm and tidy.",
@@ -1696,6 +1835,7 @@
         switched: "日本語に切り替えました。こんにちは、Sahi です。",
         copiedEmail: "support@mediatimeflow.com をコピーしました。",
         zoomAlt: "Media Timeflow v2.14 拡大プレビュー",
+        tapToPlay: "タップして再生",
         greetMorning: "おはようございます、Sahi です。v2.14 ではスマート整理と周辺スポットタグ機能が登場しました！",
         greetAfternoon: "こんにちは、Sahi です。古宇利島・東京・ソウル・香港・マカオ・シドニーのステップ実機デモもぜひご覧ください。",
         greetEvening: "こんばんは、Sahi です。大切な写真は自分のハードディスクに安心して残しましょう。",
@@ -1712,6 +1852,7 @@
         switched: "한국어로 전환했습니다. 안녕하세요, Sahi입니다.",
         copiedEmail: "support@mediatimeflow.com 주소를 복사했습니다.",
         zoomAlt: "Media Timeflow v2.14 확대 미리보기",
+        tapToPlay: "탭하여 재생",
         greetMorning: "좋은 아침이에요, Sahi입니다. v2.14에 스마트 정리와 주변 명소 원클릭 태그가 추가되었어요!",
         greetAfternoon: "안녕하세요, Sahi입니다. 코우리섬·도쿄·서울·홍콩·마카오·시드니 실제 단계별 데모도 구경해 보세요.",
         greetEvening: "편안한 저녁이에요, Sahi입니다. 소중한 원본 사진은 내 하드디스크에 안전히 보관해요.",
@@ -1753,18 +1894,115 @@
       return ui.greetEvening;
     }
 
-    function selectDemo(key) {
+    let userPausedDemo = false;
+    let progressRafId = 0;
+
+    function tickDemoProgress() {
+      if (!shotVideo || !demoProgressBar) return;
+      if (shotVideo.duration > 0) {
+        const pct = Math.min(100, Math.max(0, (shotVideo.currentTime / shotVideo.duration) * 100));
+        demoProgressBar.style.width = pct.toFixed(2) + "%";
+      }
+      if (!shotVideo.paused && !shotVideo.ended) {
+        progressRafId = requestAnimationFrame(tickDemoProgress);
+      } else {
+        progressRafId = 0;
+      }
+    }
+
+    const SVG_PLAY = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>';
+    const SVG_PAUSE = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.7"/><rect x="7" y="1.5" width="3" height="9" rx="0.7"/></svg>';
+
+    function syncDemoPlayUI() {
+      if (!shotFrame || !shotVideo) return;
+      const paused = shotVideo.paused;
+      shotFrame.classList.toggle("is-paused", paused);
+      if (demoToggleBtn) demoToggleBtn.innerHTML = paused ? SVG_PLAY : SVG_PAUSE;
+      if (!paused && !progressRafId) {
+        progressRafId = requestAnimationFrame(tickDemoProgress);
+      } else if (paused && progressRafId) {
+        cancelAnimationFrame(progressRafId);
+        progressRafId = 0;
+      }
+    }
+
+    function tryPlayDemo() {
+      if (!shotVideo) return;
+      shotVideo.muted = true;
+      const p = shotVideo.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          syncDemoPlayUI();
+        }).catch(() => {
+          syncDemoPlayUI();
+        });
+      } else {
+        syncDemoPlayUI();
+      }
+    }
+
+    if (shotVideo) {
+      shotVideo.addEventListener("play", syncDemoPlayUI);
+      shotVideo.addEventListener("playing", syncDemoPlayUI);
+      shotVideo.addEventListener("pause", syncDemoPlayUI);
+      shotVideo.addEventListener("loadedmetadata", tickDemoProgress);
+      if ("IntersectionObserver" in window) {
+        const demoIo = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              if (!userPausedDemo && shotVideo.paused) tryPlayDemo();
+            } else if (!shotVideo.paused) {
+              shotVideo.pause();
+            }
+          });
+        }, { threshold: 0.2 });
+        demoIo.observe(shotVideo);
+      }
+    }
+
+    if (demoPlayOverlay) {
+      demoPlayOverlay.onclick = e => {
+        e.stopPropagation();
+        userPausedDemo = false;
+        tryPlayDemo();
+      };
+    }
+    if (demoToggleBtn) {
+      demoToggleBtn.onclick = e => {
+        e.stopPropagation();
+        if (!shotVideo) return;
+        if (shotVideo.paused) {
+          userPausedDemo = false;
+          tryPlayDemo();
+        } else {
+          userPausedDemo = true;
+          shotVideo.pause();
+        }
+      };
+    }
+
+    function selectDemo(key, fromUser = false) {
       const list = DEMOS[curLang] || DEMOS.zh;
       const item = list.find(s => s.key === key) || list[0];
       curKey = item.key;
-      shotImg.style.opacity = "0.35";
-      setTimeout(() => {
-        shotImg.src = item.src;
-        shotImg.alt = item.title;
-        shotTitle.textContent = item.title;
-        shotNote.textContent = item.note;
-        shotImg.style.opacity = "1";
-      }, 90);
+      shotTitle.textContent = item.title;
+      shotNote.textContent = item.note;
+      if (shotVideo) {
+        const prevSrc = shotVideo.getAttribute("src") || "";
+        shotVideo.setAttribute("aria-label", item.title);
+        if (prevSrc !== item.src) {
+          userPausedDemo = false;
+          shotVideo.poster = item.poster || "";
+          shotVideo.src = item.src;
+          shotVideo.muted = true;
+          shotVideo.load();
+          if (demoProgressBar) demoProgressBar.style.width = "0%";
+          tryPlayDemo();
+        } else if (fromUser) {
+          userPausedDemo = false;
+          tryPlayDemo();
+        }
+      }
       document.querySelectorAll(".feat-btn").forEach(b => {
         const active = b.dataset.feat === curKey;
         b.classList.toggle("active", active);
@@ -1773,6 +2011,9 @@
       document.querySelectorAll(".strip-pill").forEach(b => {
         b.classList.toggle("active", b.dataset.feat === curKey);
       });
+      if (fromUser && window.innerWidth <= 880 && demoFrameCol) {
+        demoFrameCol.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function buildStrip() {
@@ -1783,28 +2024,78 @@
         </button>
       `).join("");
       shotStrip.querySelectorAll(".strip-pill").forEach(b => {
-        b.onclick = () => selectDemo(b.dataset.feat);
+        b.onclick = () => selectDemo(b.dataset.feat, true);
       });
     }
 
     document.querySelectorAll(".feat-btn").forEach(b => {
-      b.onclick = () => selectDemo(b.dataset.feat);
+      b.onclick = () => selectDemo(b.dataset.feat, true);
     });
+
+    function closeZoomModal() {
+      imgModal.classList.remove("open");
+      if (imgModalVid) {
+        imgModalVid.pause();
+        imgModalVid.hidden = true;
+        imgModalVid.removeAttribute("src");
+        imgModalVid.load();
+      }
+      if (imgModalPic) imgModalPic.hidden = false;
+    }
 
     function openZoomModal(imgEl) {
       if (!imgEl || !imgEl.src) return;
       const ui = UI_STR[curLang] || UI_STR.zh;
+      if (imgModalVid) {
+        imgModalVid.pause();
+        imgModalVid.hidden = true;
+      }
+      imgModalPic.hidden = false;
       imgModalPic.src = imgEl.src;
       imgModalPic.alt = imgEl.alt || ui.zoomAlt;
       imgModal.classList.add("open");
     }
-    document.getElementById("shotFrame").onclick = () => openZoomModal(shotImg);
+
+    function openVideoZoomModal() {
+      if (!shotVideo || !imgModalVid) return;
+      const list = DEMOS[curLang] || DEMOS.zh;
+      const item = list.find(s => s.key === curKey) || list[0];
+      imgModalPic.hidden = true;
+      imgModalVid.hidden = false;
+      imgModalVid.poster = item.poster || "";
+      imgModalVid.src = item.src;
+      imgModalVid.muted = true;
+      imgModalVid.load();
+      imgModal.classList.add("open");
+      const p = imgModalVid.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+
+    if (shotFrame) {
+      shotFrame.onclick = () => {
+        if (shotVideo && shotVideo.paused) {
+          userPausedDemo = false;
+          tryPlayDemo();
+          return;
+        }
+        openVideoZoomModal();
+      };
+    }
     document.querySelectorAll(".zoomable-shot").forEach(frame => {
       frame.onclick = () => openZoomModal(frame.querySelector("img"));
     });
-    imgModal.onclick = () => imgModal.classList.remove("open");
+    if (imgModalVid) {
+      imgModalVid.onclick = e => e.stopPropagation();
+    }
+    if (imgModalClose) {
+      imgModalClose.onclick = e => {
+        e.stopPropagation();
+        closeZoomModal();
+      };
+    }
+    imgModal.onclick = closeZoomModal;
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") imgModal.classList.remove("open");
+      if (e.key === "Escape") closeZoomModal();
     });
 
     function setTheme(theme) {
@@ -1830,6 +2121,7 @@
       document.documentElement.lang = ui.htmlLang;
       document.title = ui.pageTitle;
       if (selLang) selLang.value = curLang;
+      if (demoPlayLabel && ui.tapToPlay) demoPlayLabel.textContent = ui.tapToPlay;
       if (persist) {
         try { localStorage.setItem("mtf_web_lang_v1", curLang); } catch (_e) {}
       }
@@ -1846,7 +2138,7 @@
       const isDark = document.body.getAttribute("data-theme") === "dark";
       btnTheme.textContent = isDark ? ui.lightBtn : ui.darkBtn;
       buildStrip();
-      selectDemo(curKey);
+      selectDemo(curKey, false);
     }
 
     let initTheme = "light";
