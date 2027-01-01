@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Media Timeflow (MEOW) — 把最完整的相片與影片留在自己硬碟裡</title>
-  <meta name="description" content="Media Timeflow (MEOW) v2.14 — Windows 免費個人本機相簿與整理工具。雲端備份依然值得，但對原始畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。本機處理、相片絕不上傳，支援跨碟認親智慧整理、3D 地球三級旅遊足跡、地標半徑找圖與離線 Sahi 相簿小管家。" />
+  <meta name="description" content="Media Timeflow (MEOW) v2.15 — Windows 免費個人本機相簿與整理工具。雲端備份依然值得，但對原始畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。本機處理、相片絕不上傳，支援手機免 iTunes 雙視角匯入、iPhone／手機殘留檔健檢、跨碟認親智慧整理、3D 地球三級旅遊足跡與離線 Sahi 相簿小管家。" />
   <meta property="og:title" content="Media Timeflow (MEOW) — 把最完整的相片與影片留在自己硬碟裡" />
   <meta property="og:description" content="雲端備份依然值得，但對原始畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。本機處理、相片絕不上傳。" />
   <meta property="og:type" content="website" />
@@ -534,11 +534,9 @@
       cursor: zoom-in;
       position: relative;
     }
-    .shot-frame img,
-    .shot-frame video {
-      display: block;
+    .shot-frame img {
       width: 100%;
-      aspect-ratio: 1120 / 666;
+      aspect-ratio: 1120 / 665;
       object-fit: contain;
       background: var(--frame-bg);
       transition: opacity 0.22s ease;
@@ -559,11 +557,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       letter-spacing: 0.04em;
-      pointer-events: none;
-    }
-    @keyframes demoPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
     }
     .demo-live-dot {
       width: 6px;
@@ -571,66 +564,6 @@
       border-radius: 50%;
       background: #f59e0b;
       box-shadow: 0 0 6px #f59e0b;
-      animation: demoPulse 1.8s ease-in-out infinite;
-    }
-    .shot-frame.is-paused .demo-live-dot {
-      animation: none;
-      opacity: 0.45;
-      box-shadow: none;
-    }
-    .demo-play-overlay {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: rgba(15, 15, 18, 0.84);
-      color: #fef3c7;
-      border: 1px solid rgba(245, 158, 11, 0.65);
-      backdrop-filter: blur(8px);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 3;
-    }
-    .shot-frame.is-paused .demo-play-overlay {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .demo-play-overlay:hover {
-      background: rgba(24, 24, 28, 0.94);
-      transform: translate(-50%, -50%) scale(1.03);
-    }
-    .demo-play-tri { font-size: 12px; color: #f59e0b; }
-    .demo-ctrl-btn {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: #efece6;
-      background: rgba(15, 15, 18, 0.74);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
-      transition: background 0.15s ease, border-color 0.15s ease;
-      z-index: 3;
-    }
-    .demo-ctrl-btn:hover {
-      background: rgba(15, 15, 18, 0.92);
-      border-color: rgba(245, 158, 11, 0.6);
     }
     .shot-zoom-tip {
       position: absolute;
@@ -643,23 +576,6 @@
       padding: 4px 10px;
       border-radius: 999px;
       letter-spacing: 0.04em;
-      z-index: 2;
-    }
-    .demo-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-      z-index: 4;
-    }
-    .demo-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      transition: width 0.08s linear;
     }
     .shot-caption {
       margin-top: 14px;
@@ -876,35 +792,13 @@
       cursor: zoom-out;
     }
     .img-modal.open { display: flex; }
-    .img-modal img,
-    .img-modal video {
+    .img-modal img {
       max-width: 94vw;
       max-height: 90vh;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
-      background: #0f0f12;
     }
-    .img-modal video { cursor: auto; }
-    .img-modal [hidden] { display: none; }
-    .img-modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      line-height: 1;
-      color: #f4f2ee;
-      background: rgba(24, 24, 28, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      cursor: pointer;
-    }
-    .img-modal-close:hover { background: rgba(44, 44, 52, 0.95); }
 
     @media (max-width: 1020px) {
       .nav-links { gap: 14px; font-size: 13px; }
@@ -916,11 +810,7 @@
         grid-template-columns: 1fr;
       }
       .support-row { gap: 10px; }
-      .frame-col {
-        position: static;
-        order: -1;
-        scroll-margin-top: 76px;
-      }
+      .frame-col { position: static; }
       .hero { padding: 62px 0 54px; }
       .section { padding: 60px 0; }
     }
@@ -935,7 +825,7 @@
           <span class="brand-sahi-dot" aria-hidden="true"></span>
         </span>
         <span><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></span>
-        <span class="brand-ver">v2.14</span>
+        <span class="brand-ver">v2.15</span>
       </a>
       <div class="sahi-bubble" id="sahiBubble" role="status" aria-live="polite" aria-hidden="true">
         <span class="sahi-bubble-tag">Sahi</span>
@@ -980,32 +870,32 @@
           </blockquote>
 
           <p class="hero-desc" data-i18n="hero_desc">
-            把散落手機、相機與舊硬碟的影像，安靜收進井然有序的本機資料夾。自動依時間歸檔、剔除重複、無損轉正歪斜照片；閒暇時打開，就能沿著時間尺與 3D 地球，輕鬆漫遊每一趟旅程。
+            一套寫給喜歡把照片留在自己硬碟裡的本機相簿與整理工具。幫你把多支手機、相機的照片按拍攝時間排整齊，重複檔案不白抄、歪斜照片安心轉正也不會跟舊硬碟重複，再用時間尺與 3D 地球輕鬆回味每一次旅行。
           </p>
 
           <div class="hero-actions">
-            <a href="#download" class="btn btn-primary" data-i18n="hero_cta_dl">免費下載 v2.14</a>
+            <a href="#download" class="btn btn-primary" data-i18n="hero_cta_dl">免費下載 v2.15</a>
             <a href="#features" class="text-link" data-i18n="hero_cta_view">觀看實機操作動畫</a>
           </div>
 
           <details class="release-fold">
-            <summary data-i18n="rel_summary">v2.14 更新重點（2026-12-30）</summary>
+            <summary data-i18n="rel_summary">v2.15 更新重點（2027-01-01）</summary>
             <ul class="release-notes">
-              <li data-i18n="rel_1">全新「智慧整理」4 步驟：一次找出歪斜照片並排確認、無損轉正，並悄悄記下轉正前後的對應，就算拿未轉正的舊硬碟回來比對也不會重複複製。</li>
-              <li data-i18n="rel_2">時間軸更簡單好用：跟縮圖／清單／地圖並列四選一，上方展開一目了然的橫式時間尺。</li>
-              <li data-i18n="rel_3">地名跨年找圖 ＋ 3D 地球三級旅遊足跡：輸入地名（如古宇利島、東京、首爾、香港、澳門、澳洲、台灣）可調 1～25 公里找歷年照片，小地圖下方還可以直接點附近景點加標籤。</li>
-              <li data-i18n="rel_4">五大工具全面換上清楚一致的步驟畫面與柔和光波進度線，執行中會自動鎖定切換防誤觸，所有提示也都改成親切白話。</li>
-              <li data-i18n="rel_5">Sahi 離線相簿小管家同步升級：支援時間軸、旅遊足跡與智慧整理快捷指令。</li>
+              <li data-i18n="rel_1">手機免 iTunes 雙視角匯入 × Sahi 互動引導：Windows 上直接看手機真實縮圖，支援「日期縮圖 ⇄ 檔案總管」切換且勾選 100% 雙向連動，並提供 Sahi 連線／信任引導與解鎖重試。</li>
+              <li data-i18n="rel_2">全新「iPhone／手機殘留檔健檢」：收納在「智慧整理」中，自動抓出手機反覆刪不乾淨的殘留相片與影片，產出含縮圖與分析說明的清理報表。</li>
+              <li data-i18n="rel_3">匯入歸檔 Step 02 一鍵沿用常用規則：自動記憶你的常用歸檔設定，點一下「⚡ 套用常用規則直接分析」就能略過重複點選直接開始分析。</li>
+              <li data-i18n="rel_4">偏好設定大瘦身＋可展開「進階調整」：平時只留 5 項日常設定，進階選項收納至摺疊區；擴充模組下載中關閉視窗也會清楚提醒背景續傳。</li>
+              <li data-i18n="rel_5">細節全面打磨：3D 地球校正雪梨等台灣繁體地名、合併相同手機機型統計、Sahi 遇大量相簿主動顯示等待提醒，並正式上線官方 Facebook 與 Instagram！</li>
             </ul>
           </details>
         </div>
 
         <figure class="hero-visual">
           <div class="hero-photo-frame zoomable-shot" id="heroShotFrame" title="點擊放大檢視實機畫面" data-i18n-title="tip_zoom">
-            <img src="screenshots/v214_hero.webp" alt="Media Timeflow v2.14 實機畫面：3D 地球三級旅遊足跡（台灣・日本・南韓・香港・澳門・澳洲）" />
+            <img src="screenshots/v214_hero.webp" alt="Media Timeflow 實機畫面：3D 地球三級旅遊足跡（台灣・日本・南韓・香港・澳門・澳洲）" />
             <span class="shot-zoom-tip" data-i18n="shot_zoom">點擊放大</span>
           </div>
-          <figcaption class="photo-cap" data-i18n="hero_cap">v2.14 實機畫面 · 3D 地球三級旅遊足跡（台灣・日本・南韓・香港・澳門・澳洲）</figcaption>
+          <figcaption class="photo-cap" data-i18n="hero_cap">實機畫面 · 3D 地球三級旅遊足跡（台灣・日本・南韓・香港・澳門・澳洲）</figcaption>
         </figure>
       </div>
     </section>
@@ -1022,8 +912,8 @@
         <div class="origin-grid">
           <div class="origin-item">
             <span class="origin-idx">01</span>
-            <h3 data-i18n="o1_t">從電腦匯入 iPhone 相片影片常讀取異常，重試也不放心</h3>
-            <p data-i18n="o1_d">傳輸途中常碰到讀取失敗，按重試有時成功、有時還是失敗；失敗取消就得退出重來，就算重試成功也不保證沒事，仍可能混進不完整、打不開的檔案。</p>
+            <h3 data-i18n="o1_t">手機接電腦匯入常常漏檔、壞檔，還不知道少了哪張</h3>
+            <p data-i18n="o1_d">Windows 內建匯入有時會把複製時間誤當拍攝日，甚至表面顯示成功卻混進打不開的壞檔。怕漏掉珍貴畫面，最後只好反覆整包重傳。</p>
           </div>
           <div class="origin-item">
             <span class="origin-idx">02</span>
@@ -1048,10 +938,10 @@
 
         <figure class="editorial-interlude">
           <div class="interlude-frame zoomable-shot" id="originShotFrame" title="點擊放大檢視實機畫面" data-i18n-title="tip_zoom">
-            <img src="screenshots/v214_smart_org.webp" alt="Media Timeflow v2.14 實機畫面：智慧整理 STEP 03 並排預覽雪梨歌劇院・東京鐵塔・古宇利大橋無損轉正" />
+            <img src="screenshots/v214_smart_org.webp" alt="Media Timeflow 實機畫面：智慧整理 STEP 03 並排預覽雪梨歌劇院・東京鐵塔・古宇利大橋無損轉正" />
             <span class="shot-zoom-tip" data-i18n="shot_zoom">點擊放大</span>
           </div>
-          <figcaption class="photo-cap" data-i18n="interlude_cap">v2.14 實機畫面 · 全新「智慧整理」4 步驟畫面（先統計、先預覽、隨時可復原）</figcaption>
+          <figcaption class="photo-cap" data-i18n="interlude_cap">實機畫面 · 「智慧整理」4 步驟畫面（先統計、先預覽、隨時可復原）</figcaption>
         </figure>
       </div>
     </section>
@@ -1098,28 +988,11 @@
             </button>
           </div>
 
-          <div class="frame-col" id="demoFrameCol">
+          <div class="frame-col">
             <div class="shot-frame" id="shotFrame" title="點擊放大檢視實機操作動畫" data-i18n-title="tip_zoom">
-              <video
-                id="shotVideo"
-                src="demos/demo_01_sovereignty.mp4"
-                poster="demos/demo_01_sovereignty_poster.jpg"
-                autoplay
-                loop
-                muted
-                playsinline
-                webkit-playsinline
-                preload="auto"
-                aria-label="Media Timeflow v2.14 實機操作動畫演示"
-              ></video>
+              <img id="shotImg" src="demos/demo_01_sovereignty.webp" alt="Media Timeflow 實機操作動畫演示" />
               <span class="demo-live-badge"><span class="demo-live-dot" aria-hidden="true"></span><span data-i18n="demo_badge">實機操作演示</span></span>
-              <button type="button" class="demo-play-overlay" id="demoPlayOverlay" aria-label="播放實機操作動畫">
-                <span class="demo-play-tri" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg></span>
-                <span id="demoPlayLabel">點擊播放</span>
-              </button>
-              <button type="button" class="demo-ctrl-btn" id="demoToggleBtn" aria-label="暫停／播放"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.7"/><rect x="7" y="1.5" width="3" height="9" rx="0.7"/></svg></button>
               <span class="shot-zoom-tip" data-i18n="shot_zoom">點擊放大</span>
-              <div class="demo-progress" aria-hidden="true"><div class="demo-progress-bar" id="demoProgressBar"></div></div>
             </div>
             <div class="shot-caption">
               <strong id="shotTitle"></strong>
@@ -1224,12 +1097,12 @@
 
         <div class="dl-grid">
           <div class="dl-box">
-            <div class="dl-meta" data-i18n="dl_meta">Windows 10 / 11 (64-bit) · v2.14 (Public Beta) · 綠色單檔版 · 繁中 / 日本語 / 한국어 / EN</div>
-            <div class="dl-name" data-i18n="dl_name">Media Timeflow v2.14 綠色單檔版（Public Beta）</div>
+            <div class="dl-meta" data-i18n="dl_meta">Windows 10 / 11 (64-bit) · v2.15 (Public Beta) · 綠色單檔版 · 繁中 / 日本語 / 한국어 / EN</div>
+            <div class="dl-name" data-i18n="dl_name">Media Timeflow v2.15 綠色單檔版（Public Beta）</div>
             <p class="dl-sub" data-i18n="dl_desc">由 GitHub Releases 提供下載。解壓縮放進單一資料夾即可打開使用，所有設定與本機紀錄都收在一起。</p>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="https://github.com/mediatimeflow/website/releases/download/v2.14/MediaTimeflow_v2.14_Win64.zip" rel="noopener" data-i18n="dl_btn">免費下載 v2.14</a>
-              <a class="text-link" href="https://github.com/mediatimeflow/website/releases/tag/v2.14" target="_blank" rel="noopener" data-i18n="dl_gh">GitHub Releases</a>
+              <a class="btn btn-primary" href="https://github.com/mediatimeflow/website/releases/download/v2.15/MediaTimeflow_v2.15_Win64.zip" rel="noopener" data-i18n="dl_btn">免費下載 v2.15</a>
+              <a class="text-link" href="https://github.com/mediatimeflow/website/releases/tag/v2.15" target="_blank" rel="noopener" data-i18n="dl_gh">GitHub Releases</a>
             </div>
             <p class="dl-footnote" data-i18n="dl_smart">
               首次啟動提醒：本軟體是個人免費作品、未購買昂貴的商業簽章憑證。第一次打開若出現 Windows 藍色保護視窗，點「其他資訊 → 仍要執行」即可正常啟動。
@@ -1240,7 +1113,7 @@
             <li>
               <span class="step-n">01</span>
               <div class="step-body" data-i18n="st_1">
-                <strong>下載壓縮包</strong>：取得 <span class="code-inline">MediaTimeflow_v2.14_Win64.zip</span>。
+                <strong>下載壓縮包</strong>：取得 <span class="code-inline">MediaTimeflow_v2.15_Win64.zip</span>。
               </div>
             </li>
             <li>
@@ -1295,7 +1168,9 @@
 
             <div class="contact-row">
               <button type="button" class="copy-pill" id="btnCopyEmail" title="點擊複製信箱" data-i18n-title="tip_copy_email">support@mediatimeflow.com</button>
-              <a class="text-link" href="mailto:support@mediatimeflow.com?subject=Media%20Timeflow%20v2.14%20Feedback" data-i18n="ct_mail">寄信聯絡</a>
+              <a class="text-link" href="mailto:support@mediatimeflow.com?subject=Media%20Timeflow%20v2.15%20Feedback" data-i18n="ct_mail">寄信聯絡</a>
+              <a class="text-link" href="https://www.facebook.com/mediatimeflow/" target="_blank" rel="noopener">Facebook</a>
+              <a class="text-link" href="https://www.instagram.com/mediatimeflow/" target="_blank" rel="noopener">Instagram</a>
               <a class="text-link" href="https://github.com/mediatimeflow/website/issues" target="_blank" rel="noopener">GitHub Issues</a>
             </div>
           </div>
@@ -1303,10 +1178,9 @@
           <div class="devlog-box">
             <h4 data-i18n="devlog_head">開發者日誌</h4>
             <article class="devlog-entry">
-              <div class="devlog-date">2026/12/30 · v2.14</div>
-              <p data-i18n="devlog_v214_qa">我曾經在軟體開發公司待過一小段時間，擔任 QA 的工作，深知一套軟體的研發，背後所要花費的心力；但這些在有 Antigravity 功力加持的幫助下，以往 QA 要用力除蟲的工作變得自動化了，秒速級偵錯並立即修正程式碼，忍不住讚嘆：Antigravity 你真是太神奇了！</p>
-              <p data-i18n="devlog_v214_1">這一版把大家最常遇到的整理煩惱又往前推進了一大步：新增了「智慧整理」4 步驟，讓你可以放心地把歪斜照片並排預覽、自動轉正，同時來源舊硬碟完全不動，以後再比對也不會重複抄寫。</p>
-              <p data-i18n="devlog_v214_2">我們也把時間軸簡化成四選一檢視、加入了台灣／日本／韓國／香港／澳門／澳洲等地跨年及跨地標找圖、3D 地球三級足跡與小地圖「附近可用景點」一鍵加標籤，並把全軟體上百條生硬的工程字眼全數改寫成親切白話，希望每個人打開就能自然上手。</p>
+              <div class="devlog-date">2027/01/01 · v2.15</div>
+              <p data-i18n="devlog_v215_1">新的一年從解決大家最頭痛的「手機接電腦匯入」開始！這一版不用裝 iTunes 就能在 Windows 上直接看到手機照片的真實縮圖，還做了「日期縮圖 ⇄ 檔案總管」雙視角自由切換、勾選完全雙向連動，加上 Sahi 一步步引導信任連線與解鎖重試，希望不太熟電腦的家人也能安心把手機相片收進硬碟。</p>
+              <p data-i18n="devlog_v215_2">同時也在「智慧整理」加入了「iPhone／手機殘留檔健檢」，替困擾我很久的「明明刪過卻還留在手機裡的舊照片」產出含縮圖的清理報表；並把偏好設定大瘦身、匯入 Step 02 加上「套用常用規則直接分析」捷徑。我們的官方 Facebook 和 Instagram 也一起開張囉，歡迎來追蹤 Sahi！</p>
               <div class="devlog-standing">
                 <p data-i18n="devlog_3">目前仍處於 Public Beta 公開測試階段；整理非常珍貴的原始相片或影片時，建議優先使用「安全複製」模式，確認結果滿意最安心。</p>
                 <p data-i18n="devlog_4">謝謝您喜歡並使用我們的小工具！</p>
@@ -1314,8 +1188,15 @@
               <div class="devlog-sig">— Rex</div>
             </article>
             <details class="devlog-archive">
-              <summary data-i18n="devlog_prev_sum">先前的開發者日誌（v2.13.1 / v2.13.0）</summary>
+              <summary data-i18n="devlog_prev_sum">先前的開發者日誌（v2.14 / v2.13.1 / v2.13.0）</summary>
               <div class="devlog-archive-list">
+                <article class="devlog-entry">
+                  <div class="devlog-date">2026/12/30 · v2.14</div>
+                  <p data-i18n="devlog_v214_qa">我曾經在軟體開發公司待過一小段時間，擔任 QA 的工作，深知一套軟體的研發，背後所要花費的心力；但這些在有 Antigravity 功力加持的幫助下，以往 QA 要用力除蟲的工作變得自動化了，秒速級偵錯並立即修正程式碼，忍不住讚嘆：Antigravity 你真是太神奇了！</p>
+                  <p data-i18n="devlog_v214_1">這一版把大家最常遇到的整理煩惱又往前推進了一大步：新增了「智慧整理」4 步驟，讓你可以放心地把歪斜照片並排預覽、自動轉正，同時來源舊硬碟完全不動，以後再比對也不會重複抄寫。</p>
+                  <p data-i18n="devlog_v214_2">我們也把時間軸簡化成四選一檢視、加入了台灣／日本／韓國／香港／澳門／澳洲等地跨年及跨地標找圖、3D 地球三級足跡與小地圖「附近可用景點」一鍵加標籤，並把全軟體上百條生硬的工程字眼全數改寫成親切白話，希望每個人打開就能自然上手。</p>
+                  <div class="devlog-sig">— Rex</div>
+                </article>
                 <article class="devlog-entry">
                   <div class="devlog-date">2026/12/27 · v2.13.1</div>
                   <p data-i18n="devlog_new_1">這陣子的日常就是不斷地檢查 Bug、清理 Bug，把每一個順手與安心的小細節逐一打磨到位；滑動地圖下方的旅程時間軸時，相片與影片也會在地圖上串出移動路徑。</p>
@@ -1378,9 +1259,9 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <img src="data:image/png;base64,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" alt="Media Timeflow" />
-          <span><strong class="serif"><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></strong> <span data-i18n="footer_tag">· v2.14 · Freeware · 本機處理・相片絕不上傳 · Made in Taiwan</span></span>
+          <span><strong class="serif"><span class="hl">Me</span>dia Timefl<span class="hl">ow</span></strong> <span data-i18n="footer_tag">· v2.15 · Freeware · 本機處理・相片絕不上傳 · Made in Taiwan</span></span>
         </div>
-        <div>© 2026 Rex · Miffy · Sahi · <a href="https://mediatimeflow.com/" class="hl">mediatimeflow.com</a></div>
+        <div>© 2027 Rex · Miffy · Sahi · <a href="https://mediatimeflow.com/" class="hl">mediatimeflow.com</a> · <a href="https://www.facebook.com/mediatimeflow/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/mediatimeflow/" target="_blank" rel="noopener">Instagram</a></div>
       </div>
       <div class="footer-stats" id="footerStats" aria-live="polite" hidden>
         <span class="footer-stat-item"><span data-i18n="stats_today">今日訪客</span> <strong id="statToday">--</strong></span>
@@ -1396,9 +1277,7 @@
   </footer>
 
   <div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="實機畫面放大預覽">
-    <button type="button" class="img-modal-close" id="imgModalClose" aria-label="關閉">&times;</button>
     <img id="imgModalPic" src="" alt="Media Timeflow 實機放大預覽" />
-    <video id="imgModalVid" autoplay loop muted playsinline webkit-playsinline controls hidden></video>
   </div>
 
   <script>
@@ -1411,32 +1290,32 @@
 
     const DEMOS = {
       zh: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 整齊資料夾", title: "01 · 整齊資料夾 × 安心 5 步驟（選取 → 規則 → 分析 → 執行 → 報表）", note: "實機演練完整 5 步驟：先看容量、選日期命名規則、逐檔比對自動跳過重複、安全複製執行並留下永久 HTML 報告。" },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 智慧整理", title: "02 · 全新「智慧整理」5 步驟（選取 → 主題 → 並排預覽 → 執行 → 報表）", note: "來源硬碟完全不動；AI 幫你找出歪斜照片並排預覽「目前 → 轉正後」，無損轉正且不怕跟舊硬碟重複，隨時可復原。" },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 地名找圖", title: "03 · 上方時間尺 × 古宇利島・東京・香港・澳門・首爾・雪梨跨年找圖", note: "上方時間尺一眼看見歷年出遊高峰，輸入古宇利島、東京、香港、雪梨等地名即可用 1～25 公里找回歷次旅程。" },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D 地球足跡", title: "04 · 3D 地球三級足跡 × 旅途路線 × 附近景點一鍵加標籤", note: "在 3D 地球依「國家 → 城市 → 行政區」層層展開台灣、日本、南韓、香港、澳門、澳洲足跡，小地圖下方點一下即可加景點標籤。" },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi 小管家", title: "05 · 本機選裝 AI × 100% 離線 Sahi 相簿小管家", note: "賞圖、查看開源模型與找 Sahi 聊天全在本機完成不上傳；說白話就能秒找大型影片、旅遊足跡與智慧整理。" }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 整齊資料夾", title: "01 · 整齊資料夾 × 安心 5 步驟（選取 → 規則 → 分析 → 執行 → 報表）", note: "實機演練完整 5 步驟：先看容量、選日期命名規則、逐檔比對自動跳過重複、安全複製執行並留下永久 HTML 報告。" },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 智慧整理", title: "02 · 全新「智慧整理」5 步驟（選取 → 主題 → 並排預覽 → 執行 → 報表）", note: "來源硬碟完全不動；AI 幫你找出歪斜照片並排預覽「目前 → 轉正後」，無損轉正且不怕跟舊硬碟重複，隨時可復原。" },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 地名找圖", title: "03 · 上方時間尺 × 古宇利島・東京・香港・澳門・首爾・雪梨跨年找圖", note: "上方時間尺一眼看見歷年出遊高峰，輸入古宇利島、東京、香港、雪梨等地名即可用 1～25 公里找回歷次旅程。" },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D 地球足跡", title: "04 · 3D 地球三級足跡 × 旅途路線 × 附近景點一鍵加標籤", note: "在 3D 地球依「國家 → 城市 → 行政區」層層展開台灣、日本、南韓、香港、澳門、澳洲足跡，小地圖下方點一下即可加景點標籤。" },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi 小管家", title: "05 · 本機選裝 AI × 100% 離線 Sahi 相簿小管家", note: "賞圖、查看開源模型與找 Sahi 聊天全在本機完成不上傳；說白話就能秒找大型影片、旅遊足跡與智慧整理。" }
       ],
       en: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 Tidy Folders", title: "01 · Neat Folders & Safe 5-Step Flow (Pick → Rule → Check → Run → Report)", note: "See all 5 live steps: check drive space, pick date-based names, skip duplicate files, copy safely, and save an easy-to-read HTML report." },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 Smart Organize", title: "02 · Smart Organize: Fix Sideways Photos Without Breaking Old Backups", note: "Your old drives stay untouched. Preview sideways photos side-by-side, rotate them with zero quality loss, and undo anytime." },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 Place Search", title: "03 · Time Bar & Place Search (Kouri Island, Tokyo, Hong Kong, Seoul & Sydney)", note: "See your busiest travel years on the top time bar, then type a place name to find every photo taken within 1–25 km across all years." },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D Travel Globe", title: "04 · 3D Globe Travel Map & One-Click Spot Tags", note: "Explore trips step by step (Country → City → Area) across Taiwan, Japan, Korea, Hong Kong, Macau & Australia, and tag nearby spots in one click." },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi Helper", title: "05 · Local Optional AI & 100% Offline Sahi Helper", note: "Nothing is uploaded. Check open-source AI add-ons and ask Sahi in plain words to find large videos, travel maps, or tilted photos." }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 Tidy Folders", title: "01 · Neat Folders & Safe 5-Step Flow (Pick → Rule → Check → Run → Report)", note: "See all 5 live steps: check drive space, pick date-based names, skip duplicate files, copy safely, and save an easy-to-read HTML report." },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 Smart Organize", title: "02 · Smart Organize: Fix Sideways Photos Without Breaking Old Backups", note: "Your old drives stay untouched. Preview sideways photos side-by-side, rotate them with zero quality loss, and undo anytime." },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 Place Search", title: "03 · Time Bar & Place Search (Kouri Island, Tokyo, Hong Kong, Seoul & Sydney)", note: "See your busiest travel years on the top time bar, then type a place name to find every photo taken within 1–25 km across all years." },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D Travel Globe", title: "04 · 3D Globe Travel Map & One-Click Spot Tags", note: "Explore trips step by step (Country → City → Area) across Taiwan, Japan, Korea, Hong Kong, Macau & Australia, and tag nearby spots in one click." },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi Helper", title: "05 · Local Optional AI & 100% Offline Sahi Helper", note: "Nothing is uploaded. Check open-source AI add-ons and ask Sahi in plain words to find large videos, travel maps, or tilted photos." }
       ],
       ja: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 きれいな整理", title: "01 · ずっと分かりやすいフォルダ整理（選択 → ルール → 確認 → 実行 → 結果）", note: "容量チェック・日付リネーム・重複スキップ・安全コピー・いつでも開ける HTML レポートまでの5ステップです。" },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 スマート整理", title: "02 · 傾いた写真を直しても旧バックアップと重複しない 5ステップ", note: "元のディスクは一切触りません。傾いた写真を並べて確認し画質そのまま回転、いつでも元に戻せます。" },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 地名で探す", title: "03 · 上部時間バー × 古宇利島・東京・香港・マカオ・ソウル・シドニー検索", note: "時間バーでよく旅した年を眺め、古宇利島・東京・香港・シドニーなどの地名で 1〜25 km の写真を年をまたいで一発検索。" },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D地球マップ", title: "04 · 3D地球の3段階旅マップ × ルート表示 × 周辺スポットタグ付け", note: "台湾・日本・韓国・香港・マカオ・豪州を「国 → 都市 → エリア」でたどり、ミニ地図の下からワンクリックでタグ追加。" },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi 助手", title: "05 · ローカル選配 AI × 100% オフラインの Sahi アシスタント", note: "写真は一切アップロードしません。大きな動画探しや旅マップへの案内まで、ふだんの言葉で PC 内だけで完結します。" }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 きれいな整理", title: "01 · ずっと分かりやすいフォルダ整理（選択 → ルール → 確認 → 実行 → 結果）", note: "容量チェック・日付リネーム・重複スキップ・安全コピー・いつでも開ける HTML レポートまでの5ステップです。" },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 スマート整理", title: "02 · 傾いた写真を直しても旧バックアップと重複しない 5ステップ", note: "元のディスクは一切触りません。傾いた写真を並べて確認し画質そのまま回転、いつでも元に戻せます。" },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 地名で探す", title: "03 · 上部時間バー × 古宇利島・東京・香港・マカオ・ソウル・シドニー検索", note: "時間バーでよく旅した年を眺め、古宇利島・東京・香港・シドニーなどの地名で 1〜25 km の写真を年をまたいで一発検索。" },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D地球マップ", title: "04 · 3D地球の3段階旅マップ × ルート表示 × 周辺スポットタグ付け", note: "台湾・日本・韓国・香港・マカオ・豪州を「国 → 都市 → エリア」でたどり、ミニ地図の下からワンクリックでタグ追加。" },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi 助手", title: "05 · ローカル選配 AI × 100% オフラインの Sahi アシスタント", note: "写真は一切アップロードしません。大きな動画探しや旅マップへの案内まで、ふだんの言葉で PC 内だけで完結します。" }
       ],
       ko: [
-        { key: "sovereignty", src: "demos/demo_01_sovereignty.mp4", poster: "demos/demo_01_sovereignty_poster.jpg", pill: "01 깔끔한 폴더", title: "01 · 오래 지나도 한눈에 보이는 폴더 정리 (선택 → 규칙 → 확인 → 실행 → 보고서)", note: "용량 확인, 날짜별 이름 정리, 중복 건너뛰기, 안전 복사와 언제든 열어보는 HTML 보고서까지의 5단계입니다." },
-        { key: "smart_org",   src: "demos/demo_02_smart_organize.mp4", poster: "demos/demo_02_smart_organize_poster.jpg", pill: "02 스마트 정리", title: "02 · 기울어진 사진을 돌려도 옛 백업과 겹치지 않는 5단계", note: "원본 드라이브는 건드리지 않아요. 기울어진 사진을 나란히 보고 화질 손상 없이 돌리며 언제든 되돌릴 수 있습니다." },
-        { key: "geo_search",  src: "demos/demo_03_geo_search.mp4", poster: "demos/demo_03_geo_search_poster.jpg", pill: "03 장소 검색", title: "03 · 상단 시간 바 × 코우리섬·도쿄·홍콩·마카오·서울·시드니 추억 찾기", note: "상단 시간 바로 여행이 많았던 해를 보고, 장소 이름과 1~25 km 범위로 여러 해의 사진을 한꺼번에 모아 봅니다." },
-        { key: "globe_spots", src: "demos/demo_04_globe_spots.mp4", poster: "demos/demo_04_globe_spots_poster.jpg", pill: "04 3D 지구본", title: "04 · 3D 지구본 3단계 여행 지도 × 이동 경로 × 주변 명소 원클릭 태그", note: "대만·일본·한국·홍콩·마카오·호주 여행을 국가 → 도시 → 지역 순으로 펼쳐 보고 미니 지도 아래 명소를 바로 태그합니다." },
-        { key: "sahi",        src: "demos/demo_05_sahi_assistant.mp4", poster: "demos/demo_05_sahi_assistant_poster.jpg", pill: "05 Sahi 도우미", title: "05 · 로컬 선택형 AI × 100% 오프라인 Sahi 도우미", note: "사진 업로드는 전혀 없어요. 대용량 영상 찾기나 여행 지도 이동도 편한 말로 내 PC에서 바로 해결합니다." }
+        { key: "sovereignty", src: "demos/demo_01_sovereignty.webp", pill: "01 깔끔한 폴더", title: "01 · 오래 지나도 한눈에 보이는 폴더 정리 (선택 → 규칙 → 확인 → 실행 → 보고서)", note: "용량 확인, 날짜별 이름 정리, 중복 건너뛰기, 안전 복사와 언제든 열어보는 HTML 보고서까지의 5단계입니다." },
+        { key: "smart_org",   src: "demos/demo_02_smart_organize.webp", pill: "02 스마트 정리", title: "02 · 기울어진 사진을 돌려도 옛 백업과 겹치지 않는 5단계", note: "원본 드라이브는 건드리지 않아요. 기울어진 사진을 나란히 보고 화질 손상 없이 돌리며 언제든 되돌릴 수 있습니다." },
+        { key: "geo_search",  src: "demos/demo_03_geo_search.webp", pill: "03 장소 검색", title: "03 · 상단 시간 바 × 코우리섬·도쿄·홍콩·마카오·서울·시드니 추억 찾기", note: "상단 시간 바로 여행이 많았던 해를 보고, 장소 이름과 1~25 km 범위로 여러 해의 사진을 한꺼번에 모아 봅니다." },
+        { key: "globe_spots", src: "demos/demo_04_globe_spots.webp", pill: "04 3D 지구본", title: "04 · 3D 지구본 3단계 여행 지도 × 이동 경로 × 주변 명소 원클릭 태그", note: "대만·일본·한국·홍콩·마카오·호주 여행을 국가 → 도시 → 지역 순으로 펼쳐 보고 미니 지도 아래 명소를 바로 태그합니다." },
+        { key: "sahi",        src: "demos/demo_05_sahi_assistant.webp", pill: "05 Sahi 도우미", title: "05 · 로컬 선택형 AI × 100% 오프라인 Sahi 도우미", note: "사진 업로드는 전혀 없어요. 대용량 영상 찾기나 여행 지도 이동도 편한 말로 내 PC에서 바로 해결합니다." }
       ]
     };
 
@@ -1445,20 +1324,20 @@
         nav_origin: "Story", nav_feat: "Highlights", nav_support: "Formats", nav_dl: "Download", nav_notes: "About", nav_faq: "FAQ",
         hero_note: "Free for personal use on Windows · Runs on your PC, zero photo uploads · No monthly fees",
         hero_quote: "“Cloud backups are still worth having, yet original quality leaves no room for compromise—keep your fullest photos and videos safely on your own drive.”",
-        hero_desc: "Quietly gather photos and videos scattered across phones, cameras, and old hard drives into neat local folders. Sort automatically by date, skip duplicates, and fix sideways shots with zero quality loss; open it in your spare time to effortlessly roam every trip along the timeline and 3D globe.",
-        hero_cta_dl: "Download v2.14", hero_cta_view: "Watch live demos",
-        rel_summary: "What’s new in v2.14 (2026-12-30)",
-        rel_1: "New 4-step Smart Organize: preview and rotate sideways photos with zero quality loss, while remembering old backup drives so nothing gets copied twice.",
-        rel_2: "Simpler Timeline View: choose from Grid, List, Timeline, or Map in one row, with our easy-to-scan top time bar.",
-        rel_3: "Place Search & 3D Travel Map: search places like Kouri Island, Tokyo, Seoul, Hong Kong, Macau, Australia, or Taiwan within 1–25 km, and tag nearby spots under the mini-map in one click.",
-        rel_4: "All 5 tools now share the same clear step-by-step layout, gentle glowing progress lines, safety locks while tasks run, and friendlier messages everywhere.",
-        rel_5: "Updated offline Sahi helper with quick commands for Timeline, Travel Map, and Smart Organize.",
-        hero_cap: "v2.14 Live Screen · 3D Globe Travel Map (Taiwan · Japan · Korea · Hong Kong · Macau · Australia)",
-        interlude_cap: "v2.14 Live Screen · New 4-Step Smart Organize (Preview First, Undo Anytime)",
+        hero_desc: "A simple, friendly photo & video organizer made for your own hard drive. Sort photos from phones and cameras neatly by date, skip duplicate files, fix sideways shots without breaking old backups, and look back on trips with a timeline and 3D globe.",
+        hero_cta_dl: "Download v2.15", hero_cta_view: "Watch live demos",
+        rel_summary: "What’s new in v2.15 (2027-01-01)",
+        rel_1: "iTunes-free Dual-View Phone Import & Sahi Guide: see live phone thumbnails right on Windows, switch freely between Date Grid and Explorer view with 100% synced selection, plus Sahi trust guidance and unlock retry.",
+        rel_2: "New iPhone / Phone Residual File Health Check: inside Smart Organize, spot stubborn leftover photos & videos on your phone and generate a clear visual cleanup report with thumbnails.",
+        rel_3: "One-Click Quick Analyze in Archive Step 02: remembers your go-to filing rule so you can jump straight into analysis in one click.",
+        rel_4: "Streamlined Preferences & Collapsible Advanced Settings: keeps only 5 everyday toggles up front and tucks advanced options neatly away, plus clearer background download notices.",
+        rel_5: "Refined details across the app: Traditional Chinese place names on the 3D Globe, merged duplicate camera/phone labels, helpful Sahi wait notices for large albums, and our new official Facebook & Instagram pages!",
+        hero_cap: "Live Screen · 3D Globe Travel Map (Taiwan · Japan · Korea · Hong Kong · Macau · Australia)",
+        interlude_cap: "Live Screen · 4-Step Smart Organize (Preview First, Undo Anytime)",
         ori_title: "Why we wanted to make our own local photo & video tool",
         ori_sub: "After years of sorting family photos and videos on hard drives, a few small headaches kept coming back.",
-        o1_t: "Importing iPhone photos & videos on PC often hits read errors",
-        o1_d: "Mid-transfer read errors are a constant headache: retrying works only sometimes, canceling forces you to disconnect and start over, and even a “successful” retry can still leave behind incomplete files that won’t open.",
+        o1_t: "Phone transfers often miss files or leave broken copies behind",
+        o1_d: "Built-in Windows import can mix up dates or say it worked even when broken files slip in—making you copy the whole folder again just to be sure.",
         o2_t: "Saving whole folders “just in case” quietly fills up your drives",
         o2_d: "It’s easy to forget what was already backed up, and matching filenames from different phones make overwriting too scary, so extra copies pile up.",
         o3_t: "Fixing sideways photos takes forever—and confuses old backups",
@@ -1499,17 +1378,17 @@
         sup_gps_d: "Reads GPS locations from photos, RAW files, and phone videos. For cameras without GPS, it can match nearby phone timestamps without changing your original files.",
         dl_title: "Free Download & Simple Setup",
         dl_sub: "Free for personal use—no installer, no ads, no sign-in, no system clutter.",
-        dl_name: "Media Timeflow v2.14 Portable (Win64 · Public Beta)",
+        dl_name: "Media Timeflow v2.15 Portable (Win64 · Public Beta)",
         dl_desc: "Hosted on GitHub Releases. Just unzip into one folder and open—everything stays neatly in one place.",
-        dl_btn: "Download v2.14", dl_gh: "GitHub Releases",
+        dl_btn: "Download v2.15", dl_gh: "GitHub Releases",
         dl_smart: "First-run tip: since this is an independent free app without a paid signing certificate, Windows SmartScreen may pop up once. Click “More info → Run anyway” to start.",
-        st_1: "<strong>Download the ZIP</strong>: get <span class=\"code-inline\">MediaTimeflow_v2.14_Win64.zip</span>.",
+        st_1: "<strong>Download the ZIP</strong>: get <span class=\"code-inline\">MediaTimeflow_v2.15_Win64.zip</span>.",
         st_2: "<strong>Unzip into its own folder</strong>: such as <span class=\"code-inline\">D:\\MediaTimeflow\\</span>. Your settings, reports, and history stay right next to the app (avoid putting it loosely on the Desktop).",
         st_3: "<strong>Add a Desktop shortcut</strong>: right-click <span class=\"code-inline\">MediaTimeflow.exe</span> → Send to Desktop. When updating later, just replace the app file and all your history stays safe.",
         col_title: "About & Developer Notes",
         about_head: "ABOUT US",
         col_p1: "Media Timeflow is an independent side project built slowly in our free time. Instead of waiting for the local photo app we wished existed, we built it piece by piece so your files always stay in your hands.",
-        col_p2: "Media Timeflow is made by Rex (code), Miffy (art), and Sahi (サヒ)—the cat who’s always supervising from the side (now you know why “Meow” is hidden in the app’s name—meow~). We hope Media Timeflow helps you rediscover a nearly forgotten trip and calmly tackle those “To Sort” folders that have been sitting around for years. If you have any suggestions or ideas, we’d love to hear from you anytime.",
+        col_p2: "Media Timeflow is made by Rex (code), Miffy (art), and Sahi—our cat who watches over every line we write (now you know why the name hides “Meow,” meow~). We hope it helps you rediscover a trip you almost forgot, and makes tidying up those years-old “To Sort” folders feel easy and calm. If you have any ideas or feedback, we’d love to hear from you.",
         vis_head: "WHAT WE’RE WORKING ON NEXT (v3.x)",
         vis_1: "Offline Travel Story HTML: turn your trips into a permanent single-file photo diary with map QR codes.",
         vis_2: "Local-Only People Timeline: group family moments right on your PC without ever uploading faces.",
@@ -1517,12 +1396,14 @@
         vis_4: "Gentle Sahi animations to keep you company while organizing.",
         ct_mail: "Send email",
         devlog_head: "DEVELOPER LOG",
+        devlog_v215_1: "Starting the new year by tackling the biggest phone-to-PC headache! v2.15 shows live phone thumbnails on Windows without iTunes, lets you switch between Date Grid and Explorer view with 100% synced selection, and adds Sahi’s step-by-step trust guide and unlock retry so anyone in the family can back up with ease.",
+        devlog_v215_2: "We also added an iPhone / Phone Residual File Health Check inside Smart Organize (producing a clear thumbnail report for stubborn leftover files), streamlined Preferences, and added a one-click Quick Analyze shortcut in Archive Step 02. Our official Facebook & Instagram pages are now live too—come say hi to Sahi!",
         devlog_v214_1: "v2.14 solves a big local photo headache: Smart Organize lets you preview and fix sideways photos in 4 clear steps while remembering old backup drives so rotated photos never get copied twice.",
         devlog_v214_2: "We also made Timeline a simple 4-way switch, added cross-year & place search across Taiwan, Japan, Korea, Hong Kong, Macau & Australia plus 3D globe travel tiers and one-click nearby spot tags, and rewrote technical labels into everyday language.",
         devlog_v214_qa: "I once spent a short while working as a QA tester at a software company, so I know firsthand how much effort goes into building an app. With Antigravity by my side, all that heavy bug-hunting has become automated—spotting issues in seconds and fixing the code right away. I can’t help marveling: Antigravity, you are truly amazing!",
         devlog_3: "We’re still in Public Beta—when sorting precious photos or videos, we suggest trying Safe Copy mode first for total peace of mind.",
         devlog_4: "Thank you for using and supporting our little tool!",
-        devlog_prev_sum: "Earlier notes (v2.13.1 / v2.13.0)",
+        devlog_prev_sum: "Earlier notes (v2.14 / v2.13.1 / v2.13.0)",
         devlog_new_1: "Spent weeks squashing small bugs and added moving travel lines as you slide along the map.",
         devlog_1: "Added Japanese and Korean first since they’re our favorite places to visit, and upgraded Map View into a 3D Globe!",
         faq_head: "Frequently Asked Questions",
@@ -1542,8 +1423,8 @@
         fmt_macos: "macOS (Planned)",
         fmt_vid_gps: "MOV / MP4 Phone Video GPS",
         fmt_cam_gps: "Match phone time for non-GPS cameras",
-        dl_meta: "Windows 10 / 11 (64-bit) · v2.14 (Public Beta) · Portable · EN / 繁中 / 日本語 / 한국어",
-        footer_tag: "· v2.14 · Freeware · Runs on your PC, zero uploads · Made in Taiwan",
+        dl_meta: "Windows 10 / 11 (64-bit) · v2.15 (Public Beta) · Portable · EN / 繁中 / 日本語 / 한국어",
+        footer_tag: "· v2.15 · Freeware · Runs on your PC, zero uploads · Made in Taiwan",
         tip_sahi_hi: "Say hi to Sahi", tip_theme: "Switch light / dark theme", tip_lang: "Choose language",
         tip_sahi_click: "Click Sahi", tip_zoom: "Click to zoom", tip_copy_email: "Click to copy email",
         footer_legal: "Disclaimer: Independent freeware for personal use. All third-party OS, open-source project, and format names belong to their respective owners."
@@ -1552,20 +1433,20 @@
         nav_origin: "きっかけ", nav_feat: "5つの工夫", nav_support: "対応形式", nav_dl: "ダウンロード", nav_notes: "あとがき", nav_faq: "Q&A",
         hero_note: "Windows 個人無料 · パソコン内で完結・写真アップロードなし · 月額なし",
         hero_quote: "「クラウドバックアップは今も大切です。ただ、最高の画質を残したい気持ちだけは妥協できない——いちばん完全な写真と動画を、自分のハードディスクにきちんと残そう。」",
-        hero_desc: "スマホやカメラ、古いハードディスクに散らばった写真や動画を、すっきり整った自分のフォルダへ静かに収めます。撮影日ごとの自動整理、重複スキップ、傾いた写真の無劣化回転までこなし、ゆったりした時間に開けば時間バーと 3D 地球でどの旅も気軽に巡れます。",
-        hero_cta_dl: "v2.14 を無料ダウンロード", hero_cta_view: "実機操作デモを見る",
-        rel_summary: "v2.14 の新しいポイント（2026-12-30）",
-        rel_1: "新しい「スマート整理」4ステップ：傾いた写真を並べて確認し、画質そのまま回転。回転前後を自動で覚えているので、古いディスクと比べても重複コピーしません。",
-        rel_2: "タイムラインがもっとシンプルに：サムネイル／リスト／タイムライン／マップの4択になり、上に分かりやすい時間バーが広がります。",
-        rel_3: "地名で過去の旅を検索＆3D地球マップ：古宇利島・東京・ソウル・香港・マカオ・豪州・台湾などを 1〜25 km で年をまたいで探せて、ミニ地図の下から周辺スポットをワンクリックでタグ追加できます。",
-        rel_4: "5つの整理ツールを分かりやすい同じ手順画面と穏やかな光ラインに統一。処理中の誤操作ロックや、やさしい言い回しへの見直しも完了しました。",
-        rel_5: "オフラインの Sahi アシスタントもタイムライン・旅マップ・スマート整理に対応しました。",
-        hero_cap: "v2.14 実機画面 · 3D地球 3段階旅マップ（台湾・日本・韓国・香港・マカオ・オーストラリア）",
-        interlude_cap: "v2.14 実機画面 · 新しい「スマート整理」4ステップ画面（事前確認・いつでも復元）",
+        hero_desc: "大切な写真や動画を自分のハードディスクにきれいに残すための整理ツールです。スマホやカメラの写真を撮影日ごとにまとめ、重複コピーを防ぎ、傾いた写真を直しても旧バックアップと重複しません。時間バーと 3D 地球で旅の思い出を楽しく振り返れます。",
+        hero_cta_dl: "v2.15 を無料ダウンロード", hero_cta_view: "実機操作デモを見る",
+        rel_summary: "v2.15 の新しいポイント（2027-01-01）",
+        rel_1: "iTunes 不要のスマホ2画面取り込み × Sahi ガイド：Windows 上で実サムネイルを直接表示し、「日付サムネイル ⇄ エクスプローラー」切替と選択の完全連動、接続・信頼ガイドと再試行に対応しました。",
+        rel_2: "新しい「iPhone／スマホ残留ファイル診断」：スマート整理から消し残った古い写真・動画を見つけ出し、サムネイル付きのわかりやすい整理レポートを作成します。",
+        rel_3: "整理 Step 02「いつものルールで即分析」：よく使うフォルダ規則を記憶し、ワンクリックで分析へ直行できるショートカットを追加しました。",
+        rel_4: "環境設定をすっきり整理＋折りたたみ「詳細調整」：普段使う5項目だけを表示し、詳細設定は折りたたみに収納。拡張ダウンロード中のバックグラウンド継続案内も追加。",
+        rel_5: "細部の磨き上げ：3D地球の地名表記修正、同一機種名の統合、大量アルバム時の Sahi 待機メッセージ追加、そして公式 Facebook・Instagram も開設しました！",
+        hero_cap: "実機画面 · 3D地球 3段階旅マップ（台湾・日本・韓国・香港・マカオ・オーストラリア）",
+        interlude_cap: "実機画面 · 「スマート整理」4ステップ画面（事前確認・いつでも復元）",
         ori_title: "なぜ自分の手でローカル写真・動画整理ツールを作りたかったのか",
         ori_sub: "何十年もの写真や動画をハードディスクで整理するたび、小さな不安と手間が積み重なっていました。",
-        o1_t: "PC への iPhone 写真・動画取り込みで読み取りエラーが起きる",
-        o1_d: "取り込み中に読み取りエラーが出ると、再試行しても成功したり失敗したり。キャンセルすれば最初からやり直しになり、成功しても不完全で開けないファイルが混ざることがあります。",
+        o1_t: "スマホからの取り込みは抜け漏れや破損が分かりにくい",
+        o1_d: "Windows 標準の取り込みでは日時がずれたり、成功と出ても開けない破損ファイルが混ざることがあり、何度もやり直す羽目になります。",
         o2_t: "消えるのが怖くて丸ごと再保存し、容量がどんどん減る",
         o2_d: "どれを保存済みか分からなくなり、別カメラの同名ファイル上書きも怖くて、重複ファイルが静かに容量を圧迫します。",
         o3_t: "傾いた写真の修正が大変で、直すと旧バックアップとズレる",
@@ -1606,17 +1487,17 @@
         sup_gps_d: "写真・RAW・スマホ動画の GPS を読み込み可能。GPS のないカメラ写真も同時刻のスマホ写真から場所を補完できます（元ファイル無変更）。",
         dl_title: "無料ダウンロードと簡単な始め方",
         dl_sub: "個人利用無料（Freeware）・インストール不要・広告なし・ログイン不要。",
-        dl_name: "Media Timeflow v2.14 ポータブル版（Public Beta）",
+        dl_name: "Media Timeflow v2.15 ポータブル版（Public Beta）",
         dl_desc: "GitHub Releases より配布。1つのフォルダに解凍するだけで設定も履歴もきれいに収まります。",
-        dl_btn: "v2.14 を無料ダウンロード", dl_gh: "GitHub Releases",
+        dl_btn: "v2.15 を無料ダウンロード", dl_gh: "GitHub Releases",
         dl_smart: "初回起動のご案内：商用証明書を持たない個人フリーウェアのため Windows の確認画面が出ることがあります。「詳細情報 → 実行」で起動できます。",
-        st_1: "<strong>ZIP をダウンロード</strong>：<span class=\"code-inline\">MediaTimeflow_v2.14_Win64.zip</span> を取得します。",
+        st_1: "<strong>ZIP をダウンロード</strong>：<span class=\"code-inline\">MediaTimeflow_v2.15_Win64.zip</span> を取得します。",
         st_2: "<strong>専用フォルダに展開</strong>：<span class=\"code-inline\">D:\\MediaTimeflow\\</span> などの固定フォルダへ解凍してください（デスクトップ直置きは非推奨）。",
         st_3: "<strong>ショートカットを作成</strong>：<span class=\"code-inline\">MediaTimeflow.exe</span> を右クリックしてデスクトップへ送る。将来の更新も上書きだけで履歴を保てます。",
         col_title: "制作メモと開発者ログ",
         about_head: "私たちについて",
         col_p1: "Media Timeflow は余暇の時間で少しずつ磨き上げている独立ツールです。大切な写真を自分の手元で気持ちよく管理できるよう丁寧に作りました。",
-        col_p2: "プログラム担当の Rex、アート担当の Miffy、そしていつも隣で見守る猫の Sahi（サヒ）で Media Timeflow チームを組んでいます（アプリ名に「Meow」が隠れている理由、もうお分かりですよね、にゃ〜）。Media Timeflow が忘れかけていた旅の思い出との再会を手伝い、何年も置いたままの「あとで整理」フォルダを気楽に片づける助けになれば嬉しいです。ご意見やアイデアがあれば、いつでも気軽にメールで聞かせてください。",
+        col_p2: "プログラム担当の Rex、デザイン担当の Miffy、そしていつも隣で見守る猫のサヒ（Sahi）で Media Timeflow チームを組んでいます（名前にこっそり Meow が隠れている理由、もうわかりましたよね、にゃ〜）。忘れかけていた旅の思い出を見つけたり、何年も眠っていた「整理待ち」フォルダを気持ちよく片付けるお手伝いができれば嬉しいです。ご意見やアイデアがあれば、いつでも気軽にメールしてください。",
         vis_head: "次のステップ計画（v3.x）",
         vis_1: "オフライン旅日記 HTML：旅の思い出と再訪 QR を1つの保存ファイルに自動編集。",
         vis_2: "完全ローカル人物タイムライン：顔データをクラウドへ送らず家族の成長をPC内で整理。",
@@ -1624,12 +1505,14 @@
         vis_4: "さりげない Sahi の小さなアニメーション。",
         ct_mail: "メールで連絡",
         devlog_head: "開発者ログ",
+        devlog_v215_1: "新しい年は多くの方が悩む「スマホから PC への取り込み」から！v2.15 では iTunes なしでも Windows 上でスマホ写真の実サムネイルが見られ、「日付サムネイル ⇄ エクスプローラー」切替と選択の完全連動、Sahi のやさしい接続ガイドとロック解除後の再試行に対応しました。",
+        devlog_v215_2: "さらに「スマート整理」に「iPhone／スマホ残留ファイル診断」を追加し、なかなか消え残る写真・動画をサムネイル付きレポートで整理しやすくしました。設定画面のスリム化や Step 02 の即分析ショートカットに加え、公式 Facebook・Instagram もオープンしました！",
         devlog_v214_1: "v2.14 では「スマート整理」4ステップを追加し、元ディスクに触れずに傾いた写真を並べて確認・画質そのまま回転でき、旧バックアップとも重複しなくなりました。",
         devlog_v214_2: "タイムラインをすっきり4択にまとめ、台湾・日本・韓国・香港・マカオ・オーストラリアなどの年またぎ＆地名検索や3D地球3段階マップ、ミニ地図の周辺スポットタグ付け、全画面のやさしい表現への見直しも行っています。",
         devlog_v214_qa: "以前、ソフトウェア開発会社で少しだけ QA（品質保証）を担当していたことがあり、ソフトを一つ作り上げる裏側の大変さはよく知っています。でも Antigravity の力のおかげで、かつて必死に取り組んでいたバグ探しや検証が自動化され、ほんの数秒で原因を見つけてコードを直してくれます。思わず「Antigravity、本当にすごい！」と感嘆してしまいます。",
         devlog_3: "現在は Public Beta（公開テスト）段階です。大切な写真や動画を整理する際は、まず「安全コピー」モードのご利用をおすすめします。",
         devlog_4: "いつもご愛用いただきありがとうございます！",
-        devlog_prev_sum: "過去の開発者ログ（v2.13.1 / v2.13.0）",
+        devlog_prev_sum: "過去の開発者ログ（v2.14 / v2.13.1 / v2.13.0）",
         devlog_new_1: "細かな不具合を丁寧に直し、地図上で旅の移動ルートが描かれるようになりました。",
         devlog_1: "大好きな旅行先である日本・韓国語を最初に追加し、マップ表示を 3D 地球モードへ進化させました！",
         faq_head: "よくある質問",
@@ -1649,8 +1532,8 @@
         fmt_macos: "macOS（予定）",
         fmt_vid_gps: "MOV / MP4 スマホ動画位置情報",
         fmt_cam_gps: "GPS非搭載カメラの時刻補完",
-        dl_meta: "Windows 10 / 11 (64-bit) · v2.14 (Public Beta) · ポータブル版 · 日本語 / 繁中 / 한국어 / EN",
-        footer_tag: "· v2.14 · Freeware · PC内完結・アップロードなし · Made in Taiwan",
+        dl_meta: "Windows 10 / 11 (64-bit) · v2.15 (Public Beta) · ポータブル版 · 日本語 / 繁中 / 한국어 / EN",
+        footer_tag: "· v2.15 · Freeware · PC内完結・アップロードなし · Made in Taiwan",
         tip_sahi_hi: "Sahi にあいさつする", tip_theme: "ライト／ダーク切替", tip_lang: "言語を切り替え",
         tip_sahi_click: "Sahi をクリック", tip_zoom: "クリックで拡大", tip_copy_email: "クリックでメールアドレスをコピー",
         footer_legal: "免責事項：個人利用向けの独立フリーウェアです。記載の OS・オープンソース・形式名称は各権利者に帰属します。"
@@ -1659,20 +1542,20 @@
         nav_origin: "시작", nav_feat: "5가지 기능", nav_support: "지원 형식", nav_dl: "다운로드", nav_notes: "소개", nav_faq: "FAQ",
         hero_note: "Windows 개인 무료 · 내 PC에서만 실행·사진 업로드 없음 · 월 구독료 없음",
         hero_quote: "“클라우드 백업은 여전히 가치 있지만, 최상의 원본 화질을 지키고 싶은 마음만은 타협할 수 없습니다—가장 온전한 사진과 영상을 내 하드디스크에 차분히 보관하세요.”",
-        hero_desc: "스마트폰과 카메라, 옛 하드디스크에 흩어져 있던 사진과 영상을 깔끔하게 정돈된 내 폴더로 차분히 모아 줍니다. 촬영일별 자동 정리, 중복 제외, 기울어진 사진의 무손실 회전까지 마친 뒤, 여유로운 시간에 열어 시간 바와 3D 지구본으로 모든 여행을 가볍게 거닐어 보세요.",
-        hero_cta_dl: "v2.14 무료 다운로드", hero_cta_view: "실제 동작 데모 보기",
-        rel_summary: "v2.14 새로운 점 (2026-12-30)",
-        rel_1: "새로운 ‘스마트 정리’ 4단계: 기울어진 사진을 나란히 보고 화질 손상 없이 돌리며, 전후를 기억해 옛 백업 드라이브와 비교해도 중복 복사되지 않습니다.",
-        rel_2: "더 간편해진 타임라인: 썸네일/목록/타임라인/지도 4단 전환으로 정리하고 위쪽에 한눈에 보이는 시간 바를 놓았습니다.",
-        rel_3: "장소 검색 & 3D 지구본 3단계 여행 지도: 코우리섬·도쿄·서울·홍콩·마카오·호주·대만 등을 1~25 km 범위로 연도 상관없이 찾고, 미니 지도 아래에서 주변 명소를 원클릭 태그할 수 있습니다.",
-        rel_4: "5가지 도구를 모두 같은 알기 쉬운 단계 화면과 은은한 진행선으로 통일하고, 작업 중 실수 방지 잠금과 친절한 안내 문구로 다듬었습니다.",
-        rel_5: "100% 오프라인 Sahi 도우미도 타임라인·여행 지도·스마트 정리를 바로 도와줍니다.",
-        hero_cap: "v2.14 실제 화면 · 3D 지구본 3단계 여행 지도 (대만·일본·한국·홍콩·마카오·호주)",
-        interlude_cap: "v2.14 실제 화면 · 새로운 ‘스마트 정리’ 4단계 화면 (미리보기·언제든 되돌리기)",
+        hero_desc: "소중한 사진과 영상을 내 하드디스크에 깔끔히 간직할 수 있게 만든 정리 도구입니다. 스마트폰과 카메라 사진을 날짜별로 모으고, 중복 복사를 막으며, 기울어진 사진을 돌려도 옛 백업과 겹치지 않습니다. 시간 바와 3D 지구본으로 여행을 편하게 돌아보세요.",
+        hero_cta_dl: "v2.15 무료 다운로드", hero_cta_view: "실제 동작 데모 보기",
+        rel_summary: "v2.15 새로운 점 (2027-01-01)",
+        rel_1: "iTunes 없는 스마트폰 듀얼 뷰 가져오기 × Sahi 가이드: Windows에서 실제 썸네일을 바로 보고 ‘날짜 썸네일 ⇄ 탐색기’ 전환과 선택 100% 연동, 신뢰 연결 안내와 잠금 해제 재시도를 지원합니다.",
+        rel_2: "새로운 ‘iPhone·스마트폰 잔류 파일 진단’: 스마트 정리에서 잘 지워지지 않던 오래된 사진·영상을 찾아 썸네일이 포함된 정리 보고서로 보여 줍니다.",
+        rel_3: "가져오기 Step 02 자주 쓰는 규칙 원클릭 분석: 자주 쓰는 정리 규칙을 기억해 한 번만 눌러 바로 분석을 시작할 수 있습니다.",
+        rel_4: "설정 화면 슬림화 + 펼침형 ‘고급 조정’: 평소 꼭 쓰는 5가지만 남기고 고급 항목은 접어 두었으며, 확장 모듈 다운로드 중 창을 닫을 때 백그라운드 진행 안내도 더했습니다.",
+        rel_5: "꼼꼼한 디테일 개선: 3D 지구본 지명 교정, 동일 스마트폰 기종 통합, 대량 앨범 분석 시 Sahi 대기 안내 추가, 그리고 공식 Facebook·Instagram도 오픈했습니다!",
+        hero_cap: "실제 화면 · 3D 지구본 3단계 여행 지도 (대만·일본·한국·홍콩·마카오·호주)",
+        interlude_cap: "실제 화면 · ‘스마트 정리’ 4단계 화면 (미리보기·언제든 되돌리기)",
         ori_title: "왜 직접 로컬 사진·영상 정리 도구를 만들고 싶었을까",
         ori_sub: "오랜 세월 하드디스크 속 가족 사진과 영상을 정리하며 반복되는 작고 피곤한 걱정들을 해결하고 싶었습니다.",
-        o1_t: "PC로 iPhone 사진·영상을 가져올 때 읽기 오류가 자주 발생함",
-        o1_d: "가져오는 도중 읽기 오류가 나면 다시 시도해도 성공할 때와 실패할 때가 갈리고, 취소하면 처음부터 다시 해야 합니다. 심지어 성공해도 불완전해서 열리지 않는 파일이 섞일 수 있습니다.",
+        o1_t: "스마트폰 가져오기는 누락이나 손상 파일을 알아채기 어려움",
+        o1_d: "Windows 기본 가져오기는 날짜가 어긋나거나 성공으로 떠도 열리지 않는 손상 파일이 섞여 여러 번 되풀이하게 됩니다.",
         o2_t: "혹시 몰라 통째로 다시 백업하다 용량이 계속 줄어듦",
         o2_d: "무엇을 백업했는지 헷갈리고 다른 카메라의 동명이파일을 덮어쓰기도 망설여져 중복 파일이 디스크를 채웁니다.",
         o3_t: "기울어진 사진 정리가 번거롭고, 돌리면 옛 백업과 달라짐",
@@ -1713,17 +1596,17 @@
         sup_gps_d: "사진·RAW·스마트폰 영상의 GPS를 읽으며, GPS가 없는 카메라 사진도 같은 시간대 스마트폰 사진으로 위치를 추정합니다(원본 무변경).",
         dl_title: "무료 다운로드 및 간편한 시작",
         dl_sub: "개인 무료(Freeware) · 무설치 · 광고 없음 · 로그인 없음 · 시스템 오염 없음.",
-        dl_name: "Media Timeflow v2.14 포터블 단일판 (Public Beta)",
+        dl_name: "Media Timeflow v2.15 포터블 단일판 (Public Beta)",
         dl_desc: "GitHub Releases에서 안전하게 내려받을 수 있습니다. 한 폴더에 풀어 바로 실행하세요.",
-        dl_btn: "v2.14 무료 다운로드", dl_gh: "GitHub Releases",
+        dl_btn: "v2.15 무료 다운로드", dl_gh: "GitHub Releases",
         dl_smart: "첫 실행 안내: 상용 인증서가 없는 개인 무료 프로젝트이므로 Windows 보호 안내가 뜰 수 있습니다. ‘추가 정보 → 실행’으로 시작하세요.",
-        st_1: "<strong>압축 파일 다운로드</strong>: <span class=\"code-inline\">MediaTimeflow_v2.14_Win64.zip</span>을 받습니다.",
+        st_1: "<strong>압축 파일 다운로드</strong>: <span class=\"code-inline\">MediaTimeflow_v2.15_Win64.zip</span>을 받습니다.",
         st_2: "<strong>전용 폴더에 압축 해제</strong>: <span class=\"code-inline\">D:\\MediaTimeflow\\</span> 같은 고정 폴더에 풀어 주세요(바탕화면 직접 배치 비권장).",
         st_3: "<strong>바탕화면 바로가기 만들기</strong>: <span class=\"code-inline\">MediaTimeflow.exe</span> 우클릭 → 바탕 화면에 바로 가기 만들기. 추후 업데이트 시 덮어쓰기만 하면 모든 기록이 유지됩니다.",
         col_title: "소개 및 개발자 일지",
         about_head: "소개",
         col_p1: "Media Timeflow는 틈틈이 다듬어 온 독립 프로젝트입니다. 소중한 사진의 관리권을 내 손에 되돌리고 정리의 걱정을 덜기 위해 차근차근 만들었습니다.",
-        col_p2: "개발을 맡은 Rex, 아트를 맡은 Miffy, 그리고 언제나 곁에서 감독하는 고양이 Sahi(サヒ)가 모여 Media Timeflow 팀을 이루고 있습니다(앱 이름에 ‘Meow’가 숨어 있는 이유, 이제 아시겠죠? 야옹~). Media Timeflow가 잊고 지내던 여행의 기억을 되찾아 주고, 몇 년째 묵혀 둔 ‘정리 예정’ 폴더를 한결 편하고 여유롭게 정리하는 데 도움이 되길 바랍니다. 의견이나 아이디어가 있다면 언제든 편하게 메일로 들려주세요.",
+        col_p2: "개발을 맡은 Rex, 아트를 맡은 Miffy, 그리고 언제나 곁에서 감독하는 고양이 Sahi(사히)가 모여 Media Timeflow 팀을 이루고 있습니다(이름 속에 ‘Meow’가 숨어 있는 이유, 이제 아시겠죠? 야옹~). 잊고 지내던 여행의 기억을 다시 찾고, 몇 년째 쌓여 있던 ‘정리할 사진’ 폴더를 한결 편하고 여유롭게 정리하는 데 도움이 되길 바랍니다. 제안이나 아이디어가 있다면 언제든 편하게 메일로 이야기해 주세요.",
         vis_head: "다음 계획 (v3.x)",
         vis_1: "오프라인 여행기 HTML: 여행 추억과 길안내 QR을 영구 보관 가능한 단일 파일로 자동 편집.",
         vis_2: "로컬 전용 인물 타임라인: 얼굴 업로드 없이 PC 안에서 가족의 성장 기록 정리.",
@@ -1731,12 +1614,14 @@
         vis_4: "은은한 Sahi 작은 애니메이션.",
         ct_mail: "이메일 문의",
         devlog_head: "개발자 일지",
+        devlog_v215_1: "새해 첫 업데이트는 많은 분들이 힘들어하던 ‘스마트폰 PC 가져오기’ 해결부터 시작했습니다! v2.15에서는 iTunes 없이도 Windows에서 실제 사진 썸네일을 바로 볼 수 있고, ‘날짜 썸네일 ⇄ 탐색기’ 전환과 선택 100% 연동, Sahi의 친절한 신뢰 연결 가이드와 잠금 해제 재시도까지 담았습니다.",
+        devlog_v215_2: "스마트 정리에 ‘iPhone·스마트폰 잔류 파일 진단’을 더해 오래 남아 지워지지 않던 파일들을 썸네일 보고서로 쉽게 정리할 수 있게 했고, 설정 화면 슬림화와 Step 02 원클릭 분석도 추가했습니다. 공식 Facebook과 Instagram도 함께 오픈했으니 놀러 오세요!",
         devlog_v214_1: "v2.14에서는 4단계 ‘스마트 정리’를 더해, 원본 드라이브를 건드리지 않고도 기울어진 사진을 미리 보고 화질 손상 없이 돌리며 옛 백업과도 겹치지 않게 되었습니다.",
         devlog_v214_2: "타임라인 4단 전환, 대만·일본·한국·홍콩·마카오·호주 등 연도·장소 검색, 3D 지구본 3단계 여행 지도, 미니 지도 주변 명소 원클릭 태그와 친절한 안내 문구 개선까지 함께 담았습니다.",
         devlog_v214_qa: "예전에 소프트웨어 개발 회사에서 잠시 QA 일을 맡았던 적이 있어, 프로그램 하나를 만드는 데 얼마나 많은 수고가 들어가는지 잘 알고 있습니다. 그런데 Antigravity의 도움 덕분에 예전에 온 힘을 쏟아 찾던 버그 잡기가 자동화되어, 몇 초 만에 오류를 찾아내고 코드를 바로 고쳐 줍니다. 절로 감탄이 나옵니다—Antigravity, 정말 놀라워요!",
         devlog_3: "현재 Public Beta 공개 테스트 단계입니다. 소중한 원본 사진·영상을 정리할 때는 ‘안전 복사’ 모드를 먼저 권장합니다.",
         devlog_4: "저희 도구를 아껴 주셔서 진심으로 감사합니다!",
-        devlog_prev_sum: "이전 개발자 일지 (v2.13.1 / v2.13.0)",
+        devlog_prev_sum: "이전 개발자 일지 (v2.14 / v2.13.1 / v2.13.0)",
         devlog_new_1: "작은 버그들을 꼼꼼히 잡고, 지도 위에서 여행 이동 경로가 그려지도록 다듬었습니다.",
         devlog_1: "가장 좋아하는 여행지인 일본어·한국어를 먼저 추가하고 지도 모드를 3D 지구본으로 업그레이드했습니다!",
         faq_head: "자주 묻는 질문",
@@ -1756,8 +1641,8 @@
         fmt_macos: "macOS (예정)",
         fmt_vid_gps: "MOV / MP4 스마트폰 영상 GPS",
         fmt_cam_gps: "GPS 없는 카메라 시간 기준 위치 추정",
-        dl_meta: "Windows 10 / 11 (64-bit) · v2.14 (Public Beta) · 포터블 단일판 · 한국어 / 繁中 / 日本語 / EN",
-        footer_tag: "· v2.14 · Freeware · 내 PC 실행·업로드 없음 · Made in Taiwan",
+        dl_meta: "Windows 10 / 11 (64-bit) · v2.15 (Public Beta) · 포터블 단일판 · 한국어 / 繁中 / 日本語 / EN",
+        footer_tag: "· v2.15 · Freeware · 내 PC 실행·업로드 없음 · Made in Taiwan",
         tip_sahi_hi: "Sahi에게 인사하기", tip_theme: "라이트 / 다크 모드 전환", tip_lang: "언어 선택",
         tip_sahi_click: "Sahi 클릭", tip_zoom: "클릭하여 확대", tip_copy_email: "클릭하여 이메일 복사",
         footer_legal: "면책 고지: 개인용 무료 독립 프로젝트입니다. 언급된 운영체제·오픈소스·형식 명칭의 권리는 각 소유자에게 있습니다."
@@ -1772,20 +1657,12 @@
     let curLang = "zh";
     let curKey = "sovereignty";
 
-    const demoFrameCol = document.getElementById("demoFrameCol");
-    const shotFrame = document.getElementById("shotFrame");
-    const shotVideo = document.getElementById("shotVideo");
-    const demoPlayOverlay = document.getElementById("demoPlayOverlay");
-    const demoPlayLabel = document.getElementById("demoPlayLabel");
-    const demoToggleBtn = document.getElementById("demoToggleBtn");
-    const demoProgressBar = document.getElementById("demoProgressBar");
+    const shotImg = document.getElementById("shotImg");
     const shotTitle = document.getElementById("shotTitle");
     const shotNote = document.getElementById("shotNote");
     const shotStrip = document.getElementById("shotStrip");
     const imgModal = document.getElementById("imgModal");
-    const imgModalClose = document.getElementById("imgModalClose");
     const imgModalPic = document.getElementById("imgModalPic");
-    const imgModalVid = document.getElementById("imgModalVid");
     const sahiBubble = document.getElementById("sahiBubble");
     const sahiBubbleText = document.getElementById("sahiBubbleText");
     const sahiBubbleClose = document.getElementById("sahiBubbleClose");
@@ -1800,9 +1677,8 @@
         darkBtn: "暗房模式", lightBtn: "象牙紙模式",
         switched: "已切換為繁體中文。你好，我是 Sahi。",
         copiedEmail: "已複製信箱：support@mediatimeflow.com，歡迎隨時寫信聊聊。",
-        zoomAlt: "Media Timeflow v2.14 實機放大預覽",
-        tapToPlay: "點擊播放",
-        greetMorning: "早安，我是 Sahi。v2.14 新增了跨碟認親「智慧整理」與景點標籤，一起把相簿整理得清清爽爽吧。",
+        zoomAlt: "Media Timeflow v2.15 實機放大預覽",
+        greetMorning: "早安，我是 Sahi。v2.15 新增了免 iTunes 手機雙視角匯入與殘留檔健檢，一起把相簿整理得清清爽爽吧。",
         greetAfternoon: "午安，我是 Sahi。點點看下方的實機操作步驟動畫，看看古宇利島、東京、首爾、香港、澳門與澳洲雪梨的相簿整理效果吧。",
         greetEvening: "晚安，我是 Sahi。今天拍的照片都好好留在自己硬碟裡了嗎？我都在本機陪你整理。",
         sahiLines: [
@@ -1817,9 +1693,8 @@
         darkBtn: "Darkroom", lightBtn: "Ivory Paper",
         switched: "Switched to English. Hi, I'm Sahi.",
         copiedEmail: "Copied support@mediatimeflow.com — feel free to say hello anytime.",
-        zoomAlt: "Media Timeflow v2.14 enlarged preview",
-        tapToPlay: "Tap to play",
-        greetMorning: "Good morning, I'm Sahi. v2.14 adds Smart Organize and one-click nearby spot tags!",
+        zoomAlt: "Media Timeflow v2.15 enlarged preview",
+        greetMorning: "Good morning, I'm Sahi. v2.15 adds iTunes-free dual-view phone import and residual file health check!",
         greetAfternoon: "Good afternoon, I'm Sahi. Scroll down to watch short demos from Kouri Island, Tokyo, Seoul, Hong Kong, Macau, Australia & Taiwan.",
         greetEvening: "Good evening, I'm Sahi. Your photos stay right on your own drive—zero uploads, calm and tidy.",
         sahiLines: [
@@ -1834,9 +1709,8 @@
         darkBtn: "暗室モード", lightBtn: "生成り紙",
         switched: "日本語に切り替えました。こんにちは、Sahi です。",
         copiedEmail: "support@mediatimeflow.com をコピーしました。",
-        zoomAlt: "Media Timeflow v2.14 拡大プレビュー",
-        tapToPlay: "タップして再生",
-        greetMorning: "おはようございます、Sahi です。v2.14 ではスマート整理と周辺スポットタグ機能が登場しました！",
+        zoomAlt: "Media Timeflow v2.15 拡大プレビュー",
+        greetMorning: "おはようございます、Sahi です。v2.15 では iTunes 不要のスマホ2画面取り込みと残留ファイル診断が登場しました！",
         greetAfternoon: "こんにちは、Sahi です。古宇利島・東京・ソウル・香港・マカオ・シドニーのステップ実機デモもぜひご覧ください。",
         greetEvening: "こんばんは、Sahi です。大切な写真は自分のハードディスクに安心して残しましょう。",
         sahiLines: [
@@ -1851,9 +1725,8 @@
         darkBtn: "암실 모드", lightBtn: "상아지 모드",
         switched: "한국어로 전환했습니다. 안녕하세요, Sahi입니다.",
         copiedEmail: "support@mediatimeflow.com 주소를 복사했습니다.",
-        zoomAlt: "Media Timeflow v2.14 확대 미리보기",
-        tapToPlay: "탭하여 재생",
-        greetMorning: "좋은 아침이에요, Sahi입니다. v2.14에 스마트 정리와 주변 명소 원클릭 태그가 추가되었어요!",
+        zoomAlt: "Media Timeflow v2.15 확대 미리보기",
+        greetMorning: "좋은 아침이에요, Sahi입니다. v2.15에 iTunes 없는 스마트폰 듀얼 뷰 가져오기와 잔류 파일 진단이 추가되었어요!",
         greetAfternoon: "안녕하세요, Sahi입니다. 코우리섬·도쿄·서울·홍콩·마카오·시드니 실제 단계별 데모도 구경해 보세요.",
         greetEvening: "편안한 저녁이에요, Sahi입니다. 소중한 원본 사진은 내 하드디스크에 안전히 보관해요.",
         sahiLines: [
@@ -1894,115 +1767,18 @@
       return ui.greetEvening;
     }
 
-    let userPausedDemo = false;
-    let progressRafId = 0;
-
-    function tickDemoProgress() {
-      if (!shotVideo || !demoProgressBar) return;
-      if (shotVideo.duration > 0) {
-        const pct = Math.min(100, Math.max(0, (shotVideo.currentTime / shotVideo.duration) * 100));
-        demoProgressBar.style.width = pct.toFixed(2) + "%";
-      }
-      if (!shotVideo.paused && !shotVideo.ended) {
-        progressRafId = requestAnimationFrame(tickDemoProgress);
-      } else {
-        progressRafId = 0;
-      }
-    }
-
-    const SVG_PLAY = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>';
-    const SVG_PAUSE = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.7"/><rect x="7" y="1.5" width="3" height="9" rx="0.7"/></svg>';
-
-    function syncDemoPlayUI() {
-      if (!shotFrame || !shotVideo) return;
-      const paused = shotVideo.paused;
-      shotFrame.classList.toggle("is-paused", paused);
-      if (demoToggleBtn) demoToggleBtn.innerHTML = paused ? SVG_PLAY : SVG_PAUSE;
-      if (!paused && !progressRafId) {
-        progressRafId = requestAnimationFrame(tickDemoProgress);
-      } else if (paused && progressRafId) {
-        cancelAnimationFrame(progressRafId);
-        progressRafId = 0;
-      }
-    }
-
-    function tryPlayDemo() {
-      if (!shotVideo) return;
-      shotVideo.muted = true;
-      const p = shotVideo.play();
-      if (p && typeof p.then === "function") {
-        p.then(() => {
-          syncDemoPlayUI();
-        }).catch(() => {
-          syncDemoPlayUI();
-        });
-      } else {
-        syncDemoPlayUI();
-      }
-    }
-
-    if (shotVideo) {
-      shotVideo.addEventListener("play", syncDemoPlayUI);
-      shotVideo.addEventListener("playing", syncDemoPlayUI);
-      shotVideo.addEventListener("pause", syncDemoPlayUI);
-      shotVideo.addEventListener("loadedmetadata", tickDemoProgress);
-      if ("IntersectionObserver" in window) {
-        const demoIo = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              if (!userPausedDemo && shotVideo.paused) tryPlayDemo();
-            } else if (!shotVideo.paused) {
-              shotVideo.pause();
-            }
-          });
-        }, { threshold: 0.2 });
-        demoIo.observe(shotVideo);
-      }
-    }
-
-    if (demoPlayOverlay) {
-      demoPlayOverlay.onclick = e => {
-        e.stopPropagation();
-        userPausedDemo = false;
-        tryPlayDemo();
-      };
-    }
-    if (demoToggleBtn) {
-      demoToggleBtn.onclick = e => {
-        e.stopPropagation();
-        if (!shotVideo) return;
-        if (shotVideo.paused) {
-          userPausedDemo = false;
-          tryPlayDemo();
-        } else {
-          userPausedDemo = true;
-          shotVideo.pause();
-        }
-      };
-    }
-
-    function selectDemo(key, fromUser = false) {
+    function selectDemo(key) {
       const list = DEMOS[curLang] || DEMOS.zh;
       const item = list.find(s => s.key === key) || list[0];
       curKey = item.key;
-      shotTitle.textContent = item.title;
-      shotNote.textContent = item.note;
-      if (shotVideo) {
-        const prevSrc = shotVideo.getAttribute("src") || "";
-        shotVideo.setAttribute("aria-label", item.title);
-        if (prevSrc !== item.src) {
-          userPausedDemo = false;
-          shotVideo.poster = item.poster || "";
-          shotVideo.src = item.src;
-          shotVideo.muted = true;
-          shotVideo.load();
-          if (demoProgressBar) demoProgressBar.style.width = "0%";
-          tryPlayDemo();
-        } else if (fromUser) {
-          userPausedDemo = false;
-          tryPlayDemo();
-        }
-      }
+      shotImg.style.opacity = "0.35";
+      setTimeout(() => {
+        shotImg.src = item.src;
+        shotImg.alt = item.title;
+        shotTitle.textContent = item.title;
+        shotNote.textContent = item.note;
+        shotImg.style.opacity = "1";
+      }, 90);
       document.querySelectorAll(".feat-btn").forEach(b => {
         const active = b.dataset.feat === curKey;
         b.classList.toggle("active", active);
@@ -2011,9 +1787,6 @@
       document.querySelectorAll(".strip-pill").forEach(b => {
         b.classList.toggle("active", b.dataset.feat === curKey);
       });
-      if (fromUser && window.innerWidth <= 880 && demoFrameCol) {
-        demoFrameCol.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
     }
 
     function buildStrip() {
@@ -2024,78 +1797,28 @@
         </button>
       `).join("");
       shotStrip.querySelectorAll(".strip-pill").forEach(b => {
-        b.onclick = () => selectDemo(b.dataset.feat, true);
+        b.onclick = () => selectDemo(b.dataset.feat);
       });
     }
 
     document.querySelectorAll(".feat-btn").forEach(b => {
-      b.onclick = () => selectDemo(b.dataset.feat, true);
+      b.onclick = () => selectDemo(b.dataset.feat);
     });
-
-    function closeZoomModal() {
-      imgModal.classList.remove("open");
-      if (imgModalVid) {
-        imgModalVid.pause();
-        imgModalVid.hidden = true;
-        imgModalVid.removeAttribute("src");
-        imgModalVid.load();
-      }
-      if (imgModalPic) imgModalPic.hidden = false;
-    }
 
     function openZoomModal(imgEl) {
       if (!imgEl || !imgEl.src) return;
       const ui = UI_STR[curLang] || UI_STR.zh;
-      if (imgModalVid) {
-        imgModalVid.pause();
-        imgModalVid.hidden = true;
-      }
-      imgModalPic.hidden = false;
       imgModalPic.src = imgEl.src;
       imgModalPic.alt = imgEl.alt || ui.zoomAlt;
       imgModal.classList.add("open");
     }
-
-    function openVideoZoomModal() {
-      if (!shotVideo || !imgModalVid) return;
-      const list = DEMOS[curLang] || DEMOS.zh;
-      const item = list.find(s => s.key === curKey) || list[0];
-      imgModalPic.hidden = true;
-      imgModalVid.hidden = false;
-      imgModalVid.poster = item.poster || "";
-      imgModalVid.src = item.src;
-      imgModalVid.muted = true;
-      imgModalVid.load();
-      imgModal.classList.add("open");
-      const p = imgModalVid.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    }
-
-    if (shotFrame) {
-      shotFrame.onclick = () => {
-        if (shotVideo && shotVideo.paused) {
-          userPausedDemo = false;
-          tryPlayDemo();
-          return;
-        }
-        openVideoZoomModal();
-      };
-    }
+    document.getElementById("shotFrame").onclick = () => openZoomModal(shotImg);
     document.querySelectorAll(".zoomable-shot").forEach(frame => {
       frame.onclick = () => openZoomModal(frame.querySelector("img"));
     });
-    if (imgModalVid) {
-      imgModalVid.onclick = e => e.stopPropagation();
-    }
-    if (imgModalClose) {
-      imgModalClose.onclick = e => {
-        e.stopPropagation();
-        closeZoomModal();
-      };
-    }
-    imgModal.onclick = closeZoomModal;
+    imgModal.onclick = () => imgModal.classList.remove("open");
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeZoomModal();
+      if (e.key === "Escape") imgModal.classList.remove("open");
     });
 
     function setTheme(theme) {
@@ -2121,7 +1844,6 @@
       document.documentElement.lang = ui.htmlLang;
       document.title = ui.pageTitle;
       if (selLang) selLang.value = curLang;
-      if (demoPlayLabel && ui.tapToPlay) demoPlayLabel.textContent = ui.tapToPlay;
       if (persist) {
         try { localStorage.setItem("mtf_web_lang_v1", curLang); } catch (_e) {}
       }
@@ -2138,7 +1860,7 @@
       const isDark = document.body.getAttribute("data-theme") === "dark";
       btnTheme.textContent = isDark ? ui.lightBtn : ui.darkBtn;
       buildStrip();
-      selectDemo(curKey, false);
+      selectDemo(curKey);
     }
 
     let initTheme = "light";
