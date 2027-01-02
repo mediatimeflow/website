@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Media Timeflow (MEOW) — 把最完整的相片與影片留在自己硬碟裡</title>
-  <meta name="description" content="Media Timeflow (MEOW) v2.16.0 — Windows 免費個人本機相簿與整理工具。雲端備份依然值得，但對原始畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。本機處理、相片絕不上傳，支援出國時區與拍攝時間健檢、跨碟救回損毀照片、防壞檔覆蓋守護、手機免 iTunes 雙視角匯入與 3D 地球三級旅遊足跡。" />
+  <meta name="description" content="Media Timeflow (MEOW) v2.16.1 — Windows 免費個人本機相簿與整理工具。雲端備份依然值得，但對原始畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。本機處理、相片絕不上傳，支援出國時區與拍攝時間健檢、跨碟救回損毀照片、防壞檔覆蓋守護、手機免 iTunes 雙視角匯入與 3D 地球三級旅遊足跡。" />
   <meta property="og:title" content="Media Timeflow (MEOW) — 把最完整的相片與影片留在自己硬碟裡" />
   <meta property="og:description" content="雲端備份依然值得，但對原始畫質的堅持不能妥協——把最完整的相片與影片，好好留在自己的硬碟裡。本機處理、相片絕不上傳。" />
   <meta property="og:type" content="website" />
@@ -860,7 +860,11 @@
         grid-template-columns: 1fr;
       }
       .support-row { gap: 10px; }
-      .frame-col { position: static; }
+      .frame-col {
+        position: static;
+        order: -1;
+        scroll-margin-top: 76px;
+      }
       .hero { padding: 62px 0 54px; }
       .section { padding: 60px 0; }
     }
@@ -921,7 +925,7 @@
           </blockquote>
 
           <p class="hero-desc" data-i18n="hero_desc">
-            一套寫給喜歡把照片留在自己硬碟裡的本機相簿與整理工具。幫你把多支手機、相機的照片按拍攝時間排整齊，重複檔案不白抄、歪斜照片安心轉正也不會跟舊硬碟重複，再用時間尺與 3D 地球輕鬆回味每一次旅行。
+            把散落手機、相機與舊硬碟的影像，安靜收進井然有序的本機資料夾。自動依時間歸檔、剔除重複、無損轉正歪斜照片；閒暇時打開，就能沿著時間尺與 3D 地球，輕鬆漫遊每一趟旅程。
           </p>
 
           <div class="hero-actions">
@@ -963,8 +967,8 @@
         <div class="origin-grid">
           <div class="origin-item">
             <span class="origin-idx">01</span>
-            <h3 data-i18n="o1_t">手機接電腦匯入常常漏檔、壞檔，還不知道少了哪張</h3>
-            <p data-i18n="o1_d">Windows 內建匯入有時會把複製時間誤當拍攝日，甚至表面顯示成功卻混進打不開的壞檔。怕漏掉珍貴畫面，最後只好反覆整包重傳。</p>
+            <h3 data-i18n="o1_t">從電腦匯入 iPhone 相片影片常讀取異常，重試也不放心</h3>
+            <p data-i18n="o1_d">傳輸途中常碰到讀取失敗，按重試有時成功、有時還是失敗；失敗取消就得退出重來，就算重試成功也不保證沒事，仍可能混進不完整、打不開的檔案。</p>
           </div>
           <div class="origin-item">
             <span class="origin-idx">02</span>
@@ -1439,9 +1443,9 @@
         nav_origin: "Story", nav_feat: "Highlights", nav_support: "Formats", nav_dl: "Download", nav_notes: "About", nav_faq: "FAQ",
         hero_note: "Free for personal use on Windows · Runs on your PC, zero photo uploads · No monthly fees",
         hero_quote: "“Cloud backups are still worth having, yet original quality leaves no room for compromise—keep your fullest photos and videos safely on your own drive.”",
-        hero_desc: "A simple, friendly photo & video organizer made for your own hard drive. Sort photos from phones and cameras neatly by date, skip duplicate files, fix sideways shots without breaking old backups, and look back on trips with a timeline and 3D globe.",
+        hero_desc: "Quietly gather photos and videos scattered across phones, cameras, and old hard drives into neat local folders. Sort automatically by date, skip duplicates, and fix sideways shots with zero quality loss; open it in your spare time to effortlessly roam every trip along the timeline and 3D globe.",
         hero_cta_dl: "Download v2.16.1", hero_cta_view: "Watch live demos",
-        rel_summary: "What’s new in v2.16.0 (2027-01-02)",
+        rel_summary: "What’s new in v2.16.1 (2027-01-02)",
         rel_1: "New Travel Timezone & Clock Audit: inside Smart Organize, cross-checks phone GPS, dual-camera visual pairs, and sunrise/sunset lighting to pinpoint forgotten travel timezones (e.g. Tokyo +1h), reset clocks, AM/PM flips, month shifts, and software resave dates—read-only with 1-click undo.",
         rel_2: "New Cross-Drive Corrupted Photo Healer (Single-Bay Swap Ready): remembers broken or 0 KB files caught during archiving and rapidly hunts healthy originals across old backup drives; stages locally when the main drive is swapped out and auto-delivers once reconnected.",
         rel_3: "Sync Health Gate: verifies media decoding before overwriting so a broken file can never overwrite a healthy original—and healthy copies can automatically heal corrupted counterparts.",
@@ -1451,8 +1455,8 @@
         interlude_cap: "Live Screen · 4-Step Smart Organize (Preview First, Undo Anytime)",
         ori_title: "Why we wanted to make our own local photo & video tool",
         ori_sub: "After years of sorting family photos and videos on hard drives, a few small headaches kept coming back.",
-        o1_t: "Phone transfers often miss files or leave broken copies behind",
-        o1_d: "Built-in Windows import can mix up dates or say it worked even when broken files slip in—making you copy the whole folder again just to be sure.",
+        o1_t: "Importing iPhone photos & videos on PC often hits read errors",
+        o1_d: "Mid-transfer read errors are a constant headache: retrying works only sometimes, canceling forces you to disconnect and start over, and even a “successful” retry can still leave behind incomplete files that won’t open.",
         o2_t: "Saving whole folders “just in case” quietly fills up your drives",
         o2_d: "It’s easy to forget what was already backed up, and matching filenames from different phones make overwriting too scary, so extra copies pile up.",
         o3_t: "Fixing sideways photos takes forever—and confuses old backups",
@@ -1584,7 +1588,7 @@
         nav_origin: "きっかけ", nav_feat: "5つの工夫", nav_support: "対応形式", nav_dl: "ダウンロード", nav_notes: "あとがき", nav_faq: "Q&A",
         hero_note: "Windows 個人無料 · パソコン内で完結・写真アップロードなし · 月額なし",
         hero_quote: "「クラウドバックアップは今も大切です。ただ、最高の画質を残したい気持ちだけは妥協できない——いちばん完全な写真と動画を、自分のハードディスクにきちんと残そう。」",
-        hero_desc: "大切な写真や動画を自分のハードディスクにきれいに残すための整理ツールです。スマホやカメラの写真を撮影日ごとにまとめ、重複コピーを防ぎ、傾いた写真を直しても旧バックアップと重複しません。時間バーと 3D 地球で旅の思い出を楽しく振り返れます。",
+        hero_desc: "スマホやカメラ、古いハードディスクに散らばった写真や動画を、すっきり整った自分のフォルダへ静かに収めます。撮影日ごとの自動整理、重複スキップ、傾いた写真の無劣化回転までこなし、ゆったりした時間に開けば時間バーと 3D 地球でどの旅も気軽に巡れます。",
         hero_cta_dl: "v2.16.1 を無料ダウンロード", hero_cta_view: "実機操作デモを見る",
         rel_summary: "v2.16.1 の新しいポイント（2027-01-02）",
         rel_1: "新しい「海外タイムゾーン・撮影時刻診断」：スマート整理で同行スマホの位置情報・同シーン比較・日の出日の入り光量から海外時差設定忘れ（東京+1時間など）や時計リセット、AM/PM逆転、月ズレを自動抽出。元ファイル無変更・ワンクリック復元対応。",
@@ -1596,8 +1600,8 @@
         interlude_cap: "実機画面 · 「スマート整理」4ステップ画面（事前確認・いつでも復元）",
         ori_title: "なぜ自分の手でローカル写真・動画整理ツールを作りたかったのか",
         ori_sub: "何十年もの写真や動画をハードディスクで整理するたび、小さな不安と手間が積み重なっていました。",
-        o1_t: "スマホからの取り込みは抜け漏れや破損が分かりにくい",
-        o1_d: "Windows 標準の取り込みでは日時がずれたり、成功と出ても開けない破損ファイルが混ざることがあり、何度もやり直す羽目になります。",
+        o1_t: "PC への iPhone 写真・動画取り込みで読み取りエラーが起きる",
+        o1_d: "取り込み中に読み取りエラーが出ると、再試行しても成功したり失敗したり。キャンセルすれば最初からやり直しになり、成功しても不完全で開けないファイルが混ざることがあります。",
         o2_t: "消えるのが怖くて丸ごと再保存し、容量がどんどん減る",
         o2_d: "どれを保存済みか分からなくなり、別カメラの同名ファイル上書きも怖くて、重複ファイルが静かに容量を圧迫します。",
         o3_t: "傾いた写真の修正が大変で、直すと旧バックアップとズレる",
@@ -1729,7 +1733,7 @@
         nav_origin: "시작", nav_feat: "5가지 기능", nav_support: "지원 형식", nav_dl: "다운로드", nav_notes: "소개", nav_faq: "FAQ",
         hero_note: "Windows 개인 무료 · 내 PC에서만 실행·사진 업로드 없음 · 월 구독료 없음",
         hero_quote: "“클라우드 백업은 여전히 가치 있지만, 최상의 원본 화질을 지키고 싶은 마음만은 타협할 수 없습니다—가장 온전한 사진과 영상을 내 하드디스크에 차분히 보관하세요.”",
-        hero_desc: "소중한 사진과 영상을 내 하드디스크에 깔끔히 간직할 수 있게 만든 정리 도구입니다. 스마트폰과 카메라 사진을 날짜별로 모으고, 중복 복사를 막으며, 기울어진 사진을 돌려도 옛 백업과 겹치지 않습니다. 시간 바와 3D 지구본으로 여행을 편하게 돌아보세요.",
+        hero_desc: "스마트폰과 카메라, 옛 하드디스크에 흩어져 있던 사진과 영상을 깔끔하게 정돈된 내 폴더로 차분히 모아 줍니다. 촬영일별 자동 정리, 중복 제외, 기울어진 사진의 무손실 회전까지 마친 뒤, 여유로운 시간에 열어 시간 바와 3D 지구본으로 모든 여행을 가볍게 거닐어 보세요.",
         hero_cta_dl: "v2.16.1 무료 다운로드", hero_cta_view: "실제 동작 데모 보기",
         rel_summary: "v2.16.1 새로운 점 (2027-01-02)",
         rel_1: "새로운 ‘해외 시간대 및 촬영 시각 진단’: 스마트 정리에서 동행 스마트폰 GPS·동일 장면 비교·일출일몰 광량으로 해외 시차 미변경(도쿄 +1시간 등), 시계 초기화, AM/PM 반전, 월 오설정을 자동 추출하며 원본 무변경·원클릭 복원을 지원합니다.",
@@ -1741,8 +1745,8 @@
         interlude_cap: "실제 화면 · ‘스마트 정리’ 4단계 화면 (미리보기·언제든 되돌리기)",
         ori_title: "왜 직접 로컬 사진·영상 정리 도구를 만들고 싶었을까",
         ori_sub: "오랜 세월 하드디스크 속 가족 사진과 영상을 정리하며 반복되는 작고 피곤한 걱정들을 해결하고 싶었습니다.",
-        o1_t: "스마트폰 가져오기는 누락이나 손상 파일을 알아채기 어려움",
-        o1_d: "Windows 기본 가져오기는 날짜가 어긋나거나 성공으로 떠도 열리지 않는 손상 파일이 섞여 여러 번 되풀이하게 됩니다.",
+        o1_t: "PC로 iPhone 사진·영상을 가져올 때 읽기 오류가 자주 발생함",
+        o1_d: "가져오는 도중 읽기 오류가 나면 다시 시도해도 성공할 때와 실패할 때가 갈리고, 취소하면 처음부터 다시 해야 합니다. 심지어 성공해도 불완전해서 열리지 않는 파일이 섞일 수 있습니다.",
         o2_t: "혹시 몰라 통째로 다시 백업하다 용량이 계속 줄어듦",
         o2_d: "무엇을 백업했는지 헷갈리고 다른 카메라의 동명이파일을 덮어쓰기도 망설여져 중복 파일이 디스크를 채웁니다.",
         o3_t: "기울어진 사진 정리가 번거롭고, 돌리면 옛 백업과 달라짐",
